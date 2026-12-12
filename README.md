@@ -6,8 +6,8 @@ An OpenBSD desktop with a choice of three window managers on one shared base:
 - **i3**, tiling: the stock OpenBSD i3 config with minimal changes, and a minimal i3status bar at the top.
 - **dwm**, tiling, with **st**: both built from `src/` with their patches and installed into `~/.local`.
 
-The three window managers use the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a dark red accent (`#cc241d`).
-The terminal and the other apps still use the calm palette (gray with a Tango blue accent) and the 16 Tango ANSI colors.
+Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`).
+The terminal uses the 16 Gruvbox dark ANSI colors.
 
 **Rule:** everything lives in `$HOME` and is applied with `stow`. Nothing is installed outside `$HOME`
 except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are yours.
