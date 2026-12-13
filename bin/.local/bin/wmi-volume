@@ -17,13 +17,13 @@ OpenBSD)
 	esac ;;
 FreeBSD)
 	# mixer(8) from base, new syntax since FreeBSD 14 (control.property=value, 0.0-1.0)
-	# TODO(freebsd): unverified on 15.0 (man page not checked): relative +/- values and mute=toggle
+	# mixer(8) on FreeBSD 15: relative values take +/-, and mute takes toggle
 	case "$1" in
 	up)   mixer vol.volume=+0.10 >/dev/null ;;
 	down) mixer vol.volume=-0.10 >/dev/null ;;
 	mute) mixer vol.mute=toggle >/dev/null ;;
-	# TODO(freebsd): unverified: recording control name (rec, mic) depends on the card
-	micmute) mixer rec.mute=toggle >/dev/null ;;
+	# the ThinkPad T420 records from the mic control (checked 2026-12-13)
+	micmute) mixer mic.mute=toggle >/dev/null ;;
 	*)    usage ;;
 	esac ;;
 *)

@@ -112,6 +112,7 @@ bind-key 4S-e           quit
 bind-key XF86AudioRaiseVolume  "sh -c '$HOME/.local/bin/wmi-volume up'"
 bind-key XF86AudioLowerVolume  "sh -c '$HOME/.local/bin/wmi-volume down'"
 bind-key XF86AudioMute         "sh -c '$HOME/.local/bin/wmi-volume mute'"
+bind-key XF86AudioMicMute      "sh -c '$HOME/.local/bin/wmi-volume micmute'"
 bind-key XF86MonBrightnessUp   "sh -c '$HOME/.local/bin/wmi-brightness up'"
 bind-key XF86MonBrightnessDown "sh -c '$HOME/.local/bin/wmi-brightness down'"
 bind-key Print                 "scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'"
