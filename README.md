@@ -249,6 +249,15 @@ echo 'hw.acpi.lid_switch_state=S3' >> /etc/sysctl.conf
 Not done yet, and marked `TODO(freebsd)` in the files:
 
 - Locking before suspend: OpenBSD uses `/etc/apm/suspend`; on FreeBSD `/etc/rc.suspend` (or a devd rule) is the candidate, untested.
-- `backlight(8)` as a normal user may need a devfs rule; the `mixer(8)` `+0.10`/`toggle` syntax is unchecked on 15.
+- `backlight(8)` as a normal user may need a devfs rule.
+
+### Fixes found on a ThinkPad T420 (FreeBSD 15.1)
+
+| Problem | Cause | Fix |
+| --- | --- | --- |
+| Wi-Fi associated with an IP, but no name resolves (`ntpd`: "Name could not be resolved") | `local_unbound` enabled in the installer: `/etc/resolv.conf` points at `127.0.0.1` and `/etc/resolvconf.conf` has `libc="NO"`, so the router's DNS never reaches `resolv.conf` | `sysrc local_unbound_enable=NO`, `service local_unbound onestop`, remove `/etc/resolvconf.conf`, `resolvconf -u` |
+| The internal mic records nothing | the mic is not a recording source | `mixer mic.recsrc=add` and `mixer mic=80%`; test with `cat /dev/dsp > /tmp/t.raw`, then `cat /tmp/t.raw > /dev/dsp` |
+| The mic works in the shell but not in Firefox | Firefox's audio backend | `about:config`: create the string `media.cubeb.backend` = `oss`, restart Firefox (`about:support`, section Media, shows the backend in use) |
+| The mic mute key does nothing | the T420 records from `mic`, not `rec` | `wmi-volume micmute` toggles `mic.mute` |
 
 Test in a VM first, not on the daily machine.
