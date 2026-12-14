@@ -1,5 +1,5 @@
 # ~/.config/cmus/rc - cmus in the Gruvbox dark palette
-# The numbers are terminal colors (xterm in Gruvbox dark, from ~/.Xresources):
+# The numbers are terminal colors (Alacritty and xterm in Gruvbox dark):
 #   -1 terminal background, 0 #282828, 3 #d79921 (accent), 7 #a89984, 8 #928374, 9 #fb4934 (errors), 15 #ebdbb2
 # Music: ':add <your music folder>' (once), then 5 to browse the files.
 

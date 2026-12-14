@@ -7,7 +7,7 @@ An OpenBSD desktop with a choice of three window managers on one shared base:
 - **dwm**, tiling, with **st**: both built from `src/` with their patches and installed into `~/.local`.
 
 Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`).
-The terminal uses the 16 Gruvbox dark ANSI colors.
+The main terminal is Alacritty (`~/.config/alacritty/alacritty.toml`), with the 16 Gruvbox dark ANSI colors; xterm stays as a fallback with the same palette.
 
 **Rule:** everything lives in `$HOME` and is applied with `stow`. Nothing is installed outside `$HOME`
 except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are yours.
@@ -54,6 +54,7 @@ Each folder is a stow package, except `src/`. The base is shared; one folder per
 | `cwm` | `~/.cwmrc` | cwm: look, groups, menus and **every key** |
 | `i3` | `~/.config/i3/config`, `~/.config/i3status/config` | i3 and its bar |
 | `dwm` | `~/.local/bin/dwm-status` | The dwm bar (cpu, memory, volume, battery, date) |
+| `alacritty` | `~/.config/alacritty/alacritty.toml` | The main terminal (Gruvbox dark, Ctrl+Shift+C/V copy and paste) |
 | `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
 | `dunst` | `~/.config/dunst/dunstrc` | Notifications |
 | `copyq` | `~/.config/copyq/calm.ini` | Theme; apply once with `copyq loadTheme ~/.config/copyq/calm.ini` |
@@ -91,7 +92,7 @@ doas rcctl enable apmd && doas rcctl start apmd
 After editing `~/.cwmrc`: `cwm -n -c ~/.cwmrc` tests it, `Super+Shift+r` reloads.
 
 **Auto groups:** CopyQ is in every group, Firefox always opens in group 3
-and cmus (`xterm -name cmus`, from the menu) in group 4. A window that "vanished" is probably there.
+and cmus (`alacritty --class cmus,Alacritty`, from the menu) in group 4. A window that "vanished" is probably there.
 
 **Battery:** `Super+i` shows the charge. Suspending on low battery needs `/etc`, so it stays out of
 the repo and is optional: `doas rcctl enable apmd && doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.

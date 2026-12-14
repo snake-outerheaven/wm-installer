@@ -39,6 +39,7 @@ static const Rule rules[] = {
 	 *	WM_NAME(STRING) = title
 	 */
 	/* class      instance    title            tags mask  isfloating  isterminal  noswallow  monitor */
+	{ "Alacritty", NULL,      NULL,            0,         0,          1,           0,        -1 },
 	{ "St",       NULL,       NULL,            0,         0,          1,           0,        -1 },
 	{ NULL,       NULL,       "Event Tester",  0,         0,          0,           1,        -1 }, /* xev */
 };
@@ -84,14 +85,14 @@ static const Layout layouts[] = {
 
 /* commands */
 static const char *dmenucmd[] = { "dmenu_run", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
-static const char *termcmd[]  = { "st", NULL };
-/* scratchpad: a floating st that shows and hides with Alt+` */
+static const char *termcmd[]  = { "alacritty", NULL };
+/* scratchpad: a floating alacritty that shows and hides with Alt+` */
 static const char scratchpadname[] = "scratchpad";
-static const char *scratchpadcmd[] = { "st", "-t", scratchpadname, "-g", "110x30", NULL };
+static const char *scratchpadcmd[] = { "alacritty", "-T", scratchpadname, "-o", "window.dimensions.columns=110", "-o", "window.dimensions.lines=30", NULL };
 
 /* programs */
 static const char *browsercmd[] = { "firefox", NULL };
-static const char *filescmd[]   = { "st", "-e", "ranger", NULL };
+static const char *filescmd[]   = { "alacritty", "-e", "ranger", NULL };
 static const char *clipcmd[]    = { "copyq", "toggle", NULL };
 
 /* print, lock, volume and brightness: the same commands as .cwmrc and the i3 config */
