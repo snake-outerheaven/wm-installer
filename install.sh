@@ -92,7 +92,7 @@ packages() {
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
-DOTS="$WM bin x11 dunst copyq gtk tmux cmus mpv zathura"
+DOTS="$WM bin x11 alacritty dunst copyq gtk tmux cmus mpv zathura"
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 

@@ -26,15 +26,17 @@ color selfont        "#282828"
 # ---------------------------------------------------------------- rules
 autogroup 0 "copyq"             # group 0 = visible in all
 autogroup 3 "firefox"           # browser always in group III
-autogroup 4 "cmus,XTerm"        # music in group IV (xterm -name cmus)
+autogroup 4 "cmus,Alacritty"    # music in group IV (alacritty --class cmus,Alacritty)
 
 # ---------------------------------------------------------------- program menu
 # Super+/  or  middle click on the background
+command term     alacritty    # what bind-key terminal opens
+command alacritty alacritty
 command xterm    xterm
 command firefox  firefox
-command files    "xterm -e ranger"
-command music    "xterm -name cmus -e cmus"
-command htop     "xterm -e htop"
+command files    "alacritty -e ranger"
+command music    "alacritty --class cmus,Alacritty -e cmus"
+command htop     "alacritty -e htop"
 
 # ---------------------------------------------------------------- keyboard
 unbind-key all          # start from zero: only what is below counts
