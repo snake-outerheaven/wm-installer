@@ -48,7 +48,7 @@ bind-key 4S-w           menu-window-hidden  # janelas escondidas
 bind-key 4-s            menu-ssh            # hosts do ~/.ssh/known_hosts
 bind-key 4-v            "copyq toggle"
 bind-key 4-i            "sh -c 'notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | vol $(sndioctl -n output.level 2>/dev/null) | bat $(apm -l 2>/dev/null)%\"'"               # hora, data, volume e bateria (sem barra)
-bind-key 4-g            "sh -c 'notify-send -t 2000 \"Grupo $(xprop -root _NET_CURRENT_DESKTOP | cut -d= -f2)\"'"   # grupo atual (sem barra)
+bind-key 4-g            "sh -c 'set -- I II III IV V VI VII VIII IX; n=$(xprop -root _NET_CURRENT_DESKTOP | cut -d= -f2); [ \"$n\" -ge 1 ] && shift $((n - 1)); notify-send -t 2000 \"Grupo $1\"'"   # grupo atual, em algarismos romanos (sem barra)
 
 # janela
 bind-key 4S-q           window-close
