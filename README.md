@@ -145,7 +145,7 @@ from the `x11/i3` and `x11/i3status` ports). Checked in the ports tree: `i3-4.25
 | | `gaps inner 6` | A small gap between windows, like `gap 6` in cwm |
 | | `Super+v` CopyQ, `Super+Shift+x` lock | Same keys as cwm; vertical split moved to `Super+Shift+v` |
 | | `Print` / `Super+Print` | Same scrot commands as cwm, to `~/Downloads` |
-| `~/.config/i3status/config` | Free space on `/home`, load, temperature, battery (`apm`), volume, `dd/mm HH:MM`; no network | Only the system essentials |
+| `~/.config/i3status/config` | Free space on `/home`, load, battery (`apm`), volume, `dd/mm HH:MM`; no network | Only the system essentials |
 
 Keys are the i3 defaults with Super. Full reference: <https://i3wm.org/docs/userguide.html>.
 
