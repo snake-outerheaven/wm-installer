@@ -105,7 +105,7 @@ the repo and is optional: `doas rcctl enable apmd && doas rcctl set apmd flags -
 | `Super+Tab` | Switch window (cwm menu) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Cycle the windows of the group |
 | `Super+/` | Program menu |
-| `Super+w` / `Super+Shift+w` | Find a window / hidden windows |
+| `Super+Tab` / `Super+Shift+w` | Find a window / hidden windows (Super+w now opens Firefox) |
 | `Super+s` | SSH to a host in `known_hosts` |
 | `Super+v` | CopyQ history |
 | `Super+i` | Time, date, volume and battery in a notification |
