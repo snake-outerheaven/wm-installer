@@ -259,5 +259,23 @@ Not done yet, and marked `TODO(freebsd)` in the files:
 | The internal mic records nothing | the mic is not a recording source | `mixer mic.recsrc=add` and `mixer mic=80%`; test with `cat /dev/dsp > /tmp/t.raw`, then `cat /tmp/t.raw > /dev/dsp` |
 | The mic works in the shell but not in Firefox | Firefox's audio backend | `about:config`: create the string `media.cubeb.backend` = `oss`, restart Firefox (`about:support`, section Media, shows the backend in use) |
 | The mic mute key does nothing | the T420 records from `mic`, not `rec` | `wmi-volume micmute` toggles `mic.mute` |
+| `pkg update` hangs at "Updating FreeBSD-ports repository catalogue" | the first full catalogue is large; or a network that announces IPv6 but does not route it | wait for it; if `sudo pkg -4 update -f` is faster, keep IPv4 with `IP_VERSION = 4;` in `/usr/local/etc/pkg.conf` |
+
+
+### Packages from `latest` instead of `quarterly`
+
+`quarterly` gets security fixes between quarterly branches; `latest` follows the ports tree almost daily.
+Override the official repository in your own file (never edit `/etc/pkg/FreeBSD.conf`):
+
+```sh
+sudo mkdir -p /usr/local/etc/pkg/repos
+echo 'FreeBSD-ports: { url: "pkg+https://pkg.FreeBSD.org/${ABI}/latest" }' | sudo tee /usr/local/etc/pkg/repos/FreeBSD.conf
+pkg -vv | grep -A3 'FreeBSD-ports:'     # must show .../latest
+sudo bectl create antes-do-latest        # a boot environment to go back to
+sudo pkg update -f && sudo pkg upgrade
+```
+
+The file must end in `.conf` and the URL needs dots, not commas (on an ABNT2 keyboard the keypad key may type a comma).
+`FreeBSD-ports-kmods` (kernel modules such as `drm-kmod`) stays on its default so it keeps matching the kernel.
 
 Test in a VM first, not on the daily machine.
