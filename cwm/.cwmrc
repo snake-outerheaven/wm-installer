@@ -50,7 +50,7 @@ bind-key 4S-w           menu-window-hidden  # hidden windows
 bind-key 4-s            menu-ssh            # hosts from ~/.ssh/known_hosts
 bind-key 4-v            "copyq toggle"
 bind-key 4-i            "sh -c 'notify-send -t 5000 \"$(date +%H:%M)\" \"$(date +%d/%m) | vol $(sndioctl -n output.level 2>/dev/null) | bat $(apm -l 2>/dev/null)%\"'"               # time, date, volume and battery (no bar)
-bind-key 4-g            "sh -c 'notify-send -t 2000 \"Group $(xprop -root _NET_CURRENT_DESKTOP | cut -d= -f2)\"'"   # current group (no bar)
+bind-key 4-g            "sh -c 'set -- I II III IV V VI VII VIII IX; n=$(xprop -root _NET_CURRENT_DESKTOP | cut -d= -f2); [ \"$n\" -ge 1 ] && shift $((n - 1)); notify-send -t 2000 \"Group $1\"'"   # current group, in roman numerals (no bar)
 
 # window
 bind-key 4S-q           window-close
