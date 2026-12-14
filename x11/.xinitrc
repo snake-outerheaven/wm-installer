@@ -30,7 +30,7 @@ command -v dunst >/dev/null && dunst &
 command -v copyq >/dev/null && copyq &
 
 # lock after 5 idle minutes; -no turns off locking from the screen corner
-[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 262626" &
+[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 282828" &
 
 # window manager: written by install.sh; cwm (in base) if unset or not installed
 conf=${XDG_CONFIG_HOME:-$HOME/.config}
