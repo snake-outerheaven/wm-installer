@@ -3,9 +3,8 @@
 #
 # Same bar as ./config (OpenBSD); only the modules that read the OS differ.
 # The i3 bar picks this file when uname -s is FreeBSD.
-# TODO(freebsd): unverified against i3status(1): cpu_temperature default path
-# (sysctl dev.cpu.N.temperature, needs coretemp(4) or amdtemp(4)), battery via
-# acpi sysctls, volume via OSS /dev/mixer.
+# TODO(freebsd): unverified against i3status(1): battery via acpi sysctls,
+# volume via OSS /dev/mixer.
 
 general {
         output_format = "i3bar"
@@ -15,7 +14,6 @@ general {
 
 order += "disk /home"
 order += "load"
-order += "cpu_temperature 0"
 order += "battery all"
 order += "volume master"
 order += "tztime local"
@@ -28,10 +26,6 @@ load {
         format = "load %1min"
 }
 
-cpu_temperature 0 {
-        # no path: the default sysctl dev.cpu.0.temperature
-        format = "cpu %degrees°C"
-}
 
 battery all {
         # on FreeBSD it reads acpi_battery(4) sysctls; turns red below 15%
