@@ -25,8 +25,6 @@ color selfont        "#282828"
 
 # ---------------------------------------------------------------- rules
 autogroup 0 "copyq"             # group 0 = visible in all
-autogroup 3 "firefox"           # browser always in group III
-autogroup 4 "cmus,Alacritty"    # music in group IV (alacritty --class cmus,Alacritty)
 
 # ---------------------------------------------------------------- program menu
 # Super+/  or  middle click on the background
@@ -35,7 +33,7 @@ command alacritty alacritty
 command xterm    xterm
 command firefox  firefox
 command files    "alacritty -e ranger"
-command music    "alacritty --class cmus,Alacritty -e cmus"
+command music    "alacritty -e cmus"
 command htop     "alacritty -e htop"
 
 # ---------------------------------------------------------------- keyboard
@@ -46,7 +44,9 @@ bind-key 4-Return       terminal
 bind-key 4-d            menu-exec           # cwm launcher: searches the whole $PATH (no dmenu)
 bind-key 4-Tab          menu-window         # open windows, with search
 bind-key 4-slash        menu-cmd            # "command" menu above
-bind-key 4-w            menu-window         # find a window by name
+bind-key 4-w            firefox             # web (Alt+w in dwm)
+bind-key 4-e            "alacritty -e ranger"   # files (Alt+e in dwm)
+bind-key 4-o            "alacritty -e cmus"     # music
 bind-key 4S-w           menu-window-hidden  # hidden windows
 bind-key 4-s            menu-ssh            # hosts from ~/.ssh/known_hosts
 bind-key 4-v            "copyq toggle"
@@ -106,7 +106,7 @@ bind-key 4-Right        group-cycle
 bind-key 4-Left         group-rcycle
 
 # session
-bind-key 4S-x           "/usr/local/bin/i3lock -c 262626"
+bind-key 4S-x           "/usr/local/bin/i3lock -c 282828"
 bind-key 4S-r           restart
 bind-key 4S-e           quit
 

@@ -92,8 +92,8 @@ doas rcctl enable apmd && doas rcctl start apmd
 
 After editing `~/.cwmrc`: `cwm -n -c ~/.cwmrc` tests it, `Super+Shift+r` reloads.
 
-**Auto groups:** CopyQ is in every group, Firefox always opens in group 3
-and cmus (`alacritty --class cmus,Alacritty`, from the menu) in group 4. A window that "vanished" is probably there.
+**Auto groups:** only CopyQ, which shows in every group. Other programs open in the current group.
+**App keys:** Super+w Firefox, Super+e ranger, Super+o cmus (find a window by name: Super+Tab).
 
 **Battery:** `Super+i` shows the charge. Suspending on low battery needs `/etc`, so it stays out of
 the repo and is optional: `doas rcctl enable apmd && doas rcctl set apmd flags -A -z 10 && doas rcctl restart apmd`.

@@ -9,7 +9,7 @@ case "$(uname -s)" in
 OpenBSD)
 	# xidle from base; -no turns off locking from the screen corner
 	# exec: the process stays named xidle, so `pkill -USR1 -x xidle` (README, apm suspend) still works
-	exec xidle -no -timeout 300 -program "$LOCK -c 262626" ;;
+	exec xidle -no -timeout 300 -program "$LOCK -c 282828" ;;
 FreeBSD)
 	# no xidle: the X screensaver timer fires after 300 s and xss-lock runs i3lock;
 	# -n keeps i3lock in the foreground so xss-lock knows when it is unlocked
@@ -18,7 +18,7 @@ FreeBSD)
 	# xset is installed (not in lib/freebsd.sh: also pulled in by xorg)
 	command -v xss-lock >/dev/null || exit 0
 	xset s 300 300
-	exec xss-lock -- "$LOCK" -n -c 262626 ;;
+	exec xss-lock -- "$LOCK" -n -c 282828 ;;
 *)
 	exit 0 ;;
 esac

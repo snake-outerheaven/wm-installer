@@ -98,11 +98,12 @@ static const char *clipcmd[]    = { "copyq", "toggle", NULL };
 /* print, lock, volume and brightness: the same commands as .cwmrc and the i3 config */
 static const char *printcmd[]  = { "scrot", "-e", "mkdir -p ~/Downloads && mv $f ~/Downloads/", NULL };
 static const char *printacmd[] = { "scrot", "-s", "-e", "mkdir -p ~/Downloads && mv $f ~/Downloads/", NULL };
-static const char *lockcmd[]   = { "/usr/local/bin/i3lock", "-c", "262626", NULL };
+static const char *lockcmd[]   = { "/usr/local/bin/i3lock", "-c", "282828", NULL };
 /* volume and brightness: wmi-* helpers in ~/.local/bin (bin package), OpenBSD or FreeBSD */
 static const char *volup[]     = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" up", NULL };
 static const char *voldown[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" down", NULL };
 static const char *volmute[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" mute", NULL };
+static const char *micmute[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-volume\" micmute", NULL };
 static const char *luzup[]     = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-brightness\" up", NULL };
 static const char *luzdown[]   = { "/bin/sh", "-c", "exec \"$HOME/.local/bin/wmi-brightness\" down", NULL };
 
@@ -130,6 +131,7 @@ static const Key keys[] = {
 	{ 0,              XF86XK_AudioRaiseVolume, spawn,          {.v = volup } },
 	{ 0,              XF86XK_AudioLowerVolume, spawn,          {.v = voldown } },
 	{ 0,              XF86XK_AudioMute,        spawn,          {.v = volmute } },
+	{ 0,              XF86XK_AudioMicMute,     spawn,          {.v = micmute } },
 	{ 0,              XF86XK_MonBrightnessUp,  spawn,          {.v = luzup } },
 	{ 0,              XF86XK_MonBrightnessDown,spawn,          {.v = luzdown } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
