@@ -60,7 +60,7 @@ checks() {
 P_SESSION="alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
 P_FONTS="go-fonts noto-fonts noto-cjk noto-emoji"
 P_THEME="gnome-themes-extra papirus-icon-theme"
-P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf"
+P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice"
 P_EXTRAS="vim fastfetch curl lsblk"
 case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;
