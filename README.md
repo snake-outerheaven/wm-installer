@@ -47,7 +47,8 @@ At the end, `xdg-user-dirs-update` creates the user folders (Documents, Download
 ## Xfce
 
 `install-xfce.sh` installs `xfce xfce-extras` with the same fonts, theme, apps and extras, and only
-the application dotfiles (alacritty, tmux, cmus, mpv, zathura). No window manager pieces.
+these dotfiles with `stow`: x11, alacritty, tmux, cmus, mpv, zathura. It writes `xfce` to
+`~/.config/wm-installer/wm`, and `~/.xinitrc` starts Xfce from it. No window manager pieces.
 
 ```sh
 sh install-xfce.sh -n   # dry run

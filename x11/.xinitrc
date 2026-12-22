@@ -12,6 +12,12 @@ if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-launch >/dev/null; 
 	eval "$(dbus-launch --sh-syntax --exit-with-session)"
 fi
 
+conf=${XDG_CONFIG_HOME:-$HOME/.config}
+wm=$(cat "$conf/wm-installer/wm" 2>/dev/null || cat "$conf/cwm-config/wm" 2>/dev/null)
+
+# Xfce (sh install-xfce.sh) brings its own notifications, wallpaper and lock
+[ "$wm" = xfce ] && command -v startxfce4 >/dev/null && exec startxfce4
+
 # X colors (xterm, xclock...)
 [ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
 
@@ -33,8 +39,6 @@ command -v copyq >/dev/null && copyq &
 [ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 282828" &
 
 # window manager: written by install.sh; cwm (in base) if unset or not installed
-conf=${XDG_CONFIG_HOME:-$HOME/.config}
-wm=$(cat "$conf/wm-installer/wm" 2>/dev/null || cat "$conf/cwm-config/wm" 2>/dev/null)
 case "$wm" in
 i3|dwm) command -v "$wm" >/dev/null || wm=cwm ;;
 *)      wm=cwm ;;

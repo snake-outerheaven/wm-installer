@@ -22,6 +22,7 @@ fi
 # -P: physical path, the same one readlink -f returns further down
 REPO=$(cd "$(dirname "$0")" && pwd -P)
 BACKUP="$HOME/.wm-installer-backup-$(date +%Y%m%d-%H%M%S)"
+WMFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/wm"
 
 msg()  { printf '==> %s\n' "$*"; }
 warn() { printf '!!  %s\n' "$*" >&2; }
@@ -84,11 +85,11 @@ packages() {
 
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder in the repo is a stow package
-#    only the application ones: the session, GTK and X files are left to Xfce
+#    x11 (the session files) and the application ones; GTK settings are left to Xfce
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
-DOTS="alacritty tmux cmus mpv zathura"
+DOTS="x11 alacritty tmux cmus mpv zathura"
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 
@@ -136,16 +137,14 @@ dotfiles() {
 }
 
 # ---------------------------------------------------------------------------
-# 4. session: ~/.xsession is what xenodm runs; written only if you have none
+# 4. choice: ~/.xinitrc reads this file and starts Xfce
 # ---------------------------------------------------------------------------
-session() {
-	if [ -e "$HOME/.xsession" ] || [ -L "$HOME/.xsession" ]; then
-		warn "~/.xsession already exists and was left alone: make it end with 'exec startxfce4'"
-		return
+choice() {
+	msg "desktop: xfce (in ${WMFILE#"$HOME"/})"
+	[ "$DRYRUN" -eq 1 ] && { printf '    [dry run] echo xfce > %s\n' "$WMFILE"; return; }
+	if ! { mkdir -p "$(dirname "$WMFILE")" && echo xfce > "$WMFILE"; }; then
+		warn "could not write $WMFILE: the session will start cwm"; FAILED="$FAILED (choice)"
 	fi
-	msg "session: ~/.xsession runs startxfce4"
-	[ "$DRYRUN" -eq 1 ] && return
-	echo 'exec startxfce4' > "$HOME/.xsession" || FAILED="$FAILED (xsession)"
 }
 
 # ---------------------------------------------------------------------------
@@ -185,6 +184,6 @@ summary() {
 checks
 packages
 dotfiles
-session
+choice
 folders
 summary
