@@ -48,6 +48,8 @@ At the end, `xdg-user-dirs-update` creates the user folders (Documents, Download
 
 `sh install.sh xfce` installs the `xfce` and `xfce-extras` meta-packages (OpenBSD has no
 `xfce4-goodies`), firefox, htop and libreoffice, and stows only `x11` and `tmux`.
+It also downloads the Puffy icons of [Chicago95](https://github.com/grassmunk/Chicago95)
+into `~/.icons` and selects the theme (an existing Xfce configuration is not overwritten).
 Enable the message bus once:
 
 ```sh
