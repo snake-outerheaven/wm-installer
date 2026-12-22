@@ -70,7 +70,7 @@ cwm) P_WM="" ;;
 # Xfce brings its own terminal, notifications, lock, wallpaper and viewers
 xfce)	P_WM="xfce xfce-extras"
 	P_SESSION="stow git libnotify xclip xdg-utils xdg-user-dirs"
-	P_APPS="firefox ranger htop libreoffice"
+	P_APPS="firefox htop libreoffice"
 	P_THEME="$P_THEME chicago95-theme" ;;	# the rice: pick it in Settings > Appearance
 esac
 

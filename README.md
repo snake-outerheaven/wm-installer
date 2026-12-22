@@ -47,7 +47,7 @@ At the end, `xdg-user-dirs-update` creates the user folders (Documents, Download
 ## Xfce
 
 `sh install.sh xfce` installs the `xfce` and `xfce-extras` meta-packages (OpenBSD has no
-`xfce4-goodies`), firefox, ranger, htop and libreoffice, and stows only `x11` and `tmux`.
+`xfce4-goodies`), firefox, htop and libreoffice, and stows only `x11` and `tmux`.
 Enable the message bus once:
 
 ```sh
