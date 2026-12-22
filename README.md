@@ -14,7 +14,7 @@ except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are 
 
 ## Install
 
-`install.sh` installs the window manager desktops (for Xfce, see below). It installs the missing packages, applies the dotfiles
+`install.sh` installs the window manager desktops (and Xfce, see below). It installs the missing packages, applies the dotfiles
 and records which window manager the session starts.
 
 ```sh
@@ -46,13 +46,11 @@ At the end, `xdg-user-dirs-update` creates the user folders (Documents, Download
 
 ## Xfce
 
-`install-xfce.sh` installs `xfce xfce-extras` with the same fonts, theme, apps and extras, and only
-these dotfiles with `stow`: x11, tmux, cmus, mpv, zathura. It writes `xfce` to
-`~/.config/wm-installer/wm`, and `~/.xinitrc` starts Xfce from it. No window manager pieces.
+`sh install.sh xfce` installs the `xfce` and `xfce-extras` meta-packages (OpenBSD has no
+`xfce4-goodies`), firefox, ranger, htop and libreoffice, and stows only `x11` and `tmux`.
+Enable the message bus once:
 
 ```sh
-sh install-xfce.sh -n   # dry run
-sh install-xfce.sh
 doas rcctl enable messagebus && doas rcctl start messagebus
 ```
 

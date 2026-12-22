@@ -1,9 +1,10 @@
 #!/bin/sh
-# install.sh - installs the OpenBSD desktop with cwm, i3 or dwm
+# install.sh - installs the OpenBSD desktop with cwm, i3, dwm or Xfce
 #
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
 #   sh install.sh i3        the same, with i3
 #   sh install.sh dwm       the same, with dwm and st (built from src/ into ~/.local)
+#   sh install.sh xfce      Xfce (xfce + xfce-extras), a full desktop environment
 #   sh install.sh -n i3     only show what it would do (nothing changes)
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
@@ -14,7 +15,7 @@
 
 set -u
 
-usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm\n' >&2; exit 2; }
+usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm|xfce\n' >&2; exit 2; }
 
 DRYRUN=0
 if [ "${1:-}" = -n ]; then
@@ -24,7 +25,7 @@ fi
 [ $# -eq 1 ] || usage
 WM=$1
 case "$WM" in
-cwm|i3|dwm) ;;
+cwm|i3|dwm|xfce) ;;
 *) usage ;;
 esac
 
@@ -66,6 +67,10 @@ case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;
 dwm) P_WM="dmenu" ;;
 cwm) P_WM="" ;;
+# Xfce brings its own terminal, notifications, lock, wallpaper and viewers
+xfce)	P_WM="xfce xfce-extras"
+	P_SESSION="stow git libnotify xclip xdg-utils xdg-user-dirs"
+	P_APPS="firefox ranger htop libreoffice" ;;
 esac
 
 FAILED=""
@@ -105,6 +110,7 @@ packages() {
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
 DOTS="$WM x11 alacritty dunst copyq gtk tmux cmus mpv zathura"
+[ "$WM" = xfce ] && DOTS="x11 tmux"	# GTK and application settings are left to Xfce
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 
@@ -210,6 +216,7 @@ summary() {
 	if [ "$DRYRUN" -eq 1 ]; then
 		msg "dry run: nothing was changed"
 	fi
+	[ "$WM" = xfce ] && msg "by hand, once: doas rcctl enable messagebus && doas rcctl start messagebus"
 	if [ -n "$FAILED" ]; then
 		warn "not installed:$FAILED (run it again or install by hand)"
 		exit 1
