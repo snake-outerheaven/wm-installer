@@ -14,7 +14,7 @@ except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are 
 
 ## Install
 
-`install.sh` is the only installer. It installs the missing packages, applies the dotfiles
+`install.sh` installs the window manager desktops (for Xfce, see below). It installs the missing packages, applies the dotfiles
 and records which window manager the session starts.
 
 ```sh
@@ -43,6 +43,17 @@ again with the other name and restart X.
 `cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` and `sndioctl` are already in base.
 A file of yours where a link should go is moved to `~/.wm-installer-backup-DATE`; nothing is deleted.
 At the end, `xdg-user-dirs-update` creates the user folders (Documents, Downloads, Pictures...) in the `$LANG` language.
+
+## Xfce
+
+`install-xfce.sh` installs `xfce xfce-extras` with the same fonts, theme, apps and extras, and only
+the application dotfiles (alacritty, tmux, cmus, mpv, zathura). No window manager pieces.
+
+```sh
+sh install-xfce.sh -n   # dry run
+sh install-xfce.sh
+doas rcctl enable messagebus && doas rcctl start messagebus
+```
 
 ## Layout
 
