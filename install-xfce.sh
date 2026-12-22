@@ -47,7 +47,7 @@ checks() {
 # 2. packages (xfce and xfce-extras are the two OpenBSD meta-packages)
 # ---------------------------------------------------------------------------
 P_DESKTOP="xfce xfce-extras"
-P_SESSION="alacritty stow git libnotify xclip xdg-utils xdg-user-dirs"
+P_SESSION="stow git libnotify xclip xdg-utils xdg-user-dirs"
 P_FONTS="go-fonts noto-fonts noto-cjk noto-emoji"
 P_THEME="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice"
@@ -89,7 +89,7 @@ packages() {
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
-DOTS="x11 alacritty tmux cmus mpv zathura"
+DOTS="x11 tmux cmus mpv zathura"
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 
