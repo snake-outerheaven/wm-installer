@@ -21,7 +21,7 @@ FAILS=0
 
 # programs that would talk to the running session, or that only need to be seen starting
 mkdir "$T/bin"
-for c in dunst copyq xidle dwm-status i3status; do printf '#!/bin/sh\nexit 0\n' >"$T/bin/$c"; done
+for c in dunst copyq xidle i3status; do printf '#!/bin/sh\nexit 0\n' >"$T/bin/$c"; done
 printf '#!/bin/sh\necho started >>"$HOME/terminal"\n' >"$T/bin/alacritty"
 printf '#!/bin/sh\nfor a; do :; done; [ -f "$a" ] && echo "$a" >"$HOME/feh"\n' >"$T/bin/feh"
 chmod +x "$T/bin"/*
@@ -53,7 +53,7 @@ session() {	# $1 = what is written as the choice, $2 = the WM that must run, the
 	check "$choice: a window opens" waitfor visible probe
 }
 
-for wm in ${1:-cwm i3 dwm amiwm}; do
+for wm in ${1:-cwm i3 amiwm}; do
 	command -v "$wm" >/dev/null || { echo "skip  $wm is not installed"; continue; }
 	session "$wm" "$wm" "$wm" x11
 	if [ "$wm" = amiwm ]; then

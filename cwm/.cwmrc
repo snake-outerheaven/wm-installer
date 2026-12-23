@@ -43,8 +43,8 @@ bind-key 4-Return       terminal
 bind-key 4-d            menu-exec           # cwm launcher: searches the whole $PATH (no dmenu)
 bind-key 4-Tab          menu-window         # open windows, with search
 bind-key 4-slash        menu-cmd            # "command" menu above
-bind-key 4-w            firefox             # web (Alt+w in dwm)
-bind-key 4-e            "alacritty -e ranger"   # files (Alt+e in dwm)
+bind-key 4-w            firefox             # web
+bind-key 4-e            "alacritty -e ranger"   # files
 bind-key 4-o            "alacritty -e cmus"     # music
 bind-key 4S-w           menu-window-hidden  # hidden windows
 bind-key 4-s            menu-ssh            # hosts from ~/.ssh/known_hosts

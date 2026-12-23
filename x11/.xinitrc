@@ -1,10 +1,10 @@
 #!/bin/sh
 # ~/.xinitrc - X session on OpenBSD (startx; xenodm's ~/.xsession reads this file)
 # Shared by all window managers: everything that starts with the session lives here,
-# and the last line runs the one chosen with `sh install.sh cwm|i3|dwm|amiwm`.
+# and the last line runs the one chosen with `sh install.sh cwm|i3|amiwm`.
 # Every optional program is guarded: if it is missing, the session starts anyway.
 
-# dwm and st are built into ~/.local/bin by install.sh (dwm-status and amiwm-wallpaper are there too)
+# amiwm-wallpaper lives in ~/.local/bin
 export PATH="$HOME/.local/bin:$PATH"
 
 # session D-Bus bus (dunst and copyq need it)
@@ -16,7 +16,7 @@ conf=${XDG_CONFIG_HOME:-$HOME/.config}
 wm=$(cat "$conf/wm-installer/wm" 2>/dev/null || cat "$conf/cwm-config/wm" 2>/dev/null)
 # cwm (in base) if unset or not installed
 case "$wm" in
-i3|dwm|amiwm) command -v "$wm" >/dev/null || wm=cwm ;;
+i3|amiwm) command -v "$wm" >/dev/null || wm=cwm ;;
 *) wm=cwm ;;
 esac
 

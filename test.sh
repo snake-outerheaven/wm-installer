@@ -36,7 +36,7 @@ rc() { want=$1; shift; inst "$@"; [ $? -eq "$want" ]; }
 same() { [ "$1" = "$2" ]; }
 
 new
-for wm in cwm i3 dwm amiwm cwm; do
+for wm in cwm i3 amiwm cwm; do
 	check "install $wm" rc 0 "$wm"
 	check "$wm is the choice" same "$(cat "$HOME/.config/wm-installer/wm")" "$wm"
 done
@@ -75,7 +75,7 @@ check "amiwm from ports" rc 0 amiwm
 check "second run does not build again" rc 0 amiwm
 check "only one build" same "$(grep -c amiwm "$PKGS")" 1
 
-for args in "" xfce -n "cwm i3"; do
+for args in "" dwm -n "cwm i3"; do
 	# shellcheck disable=SC2086 # split on purpose
 	check "usage error: '$args'" rc 2 $args
 done

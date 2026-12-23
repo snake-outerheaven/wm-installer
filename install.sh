@@ -1,9 +1,8 @@
 #!/bin/sh
-# install.sh - installs the OpenBSD desktop with cwm, i3, dwm or amiwm
+# install.sh - installs the OpenBSD desktop with cwm, i3 or amiwm
 #
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
 #   sh install.sh i3        the same, with i3
-#   sh install.sh dwm       the same, with dwm and st (built from src/ into ~/.local)
 #   sh install.sh amiwm     the same, with amiwm (built from /usr/ports: it has no package)
 #   sh install.sh -n i3     only show what it would do (nothing changes)
 #
@@ -15,7 +14,7 @@
 
 set -u
 
-usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm|amiwm\n' >&2; exit 2; }
+usage() { printf 'usage: sh install.sh [-n] cwm|i3|amiwm\n' >&2; exit 2; }
 
 DRYRUN=0
 if [ "${1:-}" = -n ]; then
@@ -25,7 +24,7 @@ fi
 [ $# -eq 1 ] || usage
 WM=$1
 case "$WM" in
-cwm|i3|dwm|amiwm) ;;
+cwm|i3|amiwm) ;;
 *) usage ;;
 esac
 
@@ -33,7 +32,6 @@ esac
 REPO=$(CDPATH='' cd "$(dirname "$0")" && pwd -P) || exit 1
 BACKUP="$HOME/.wm-installer-backup-$(date +%Y%m%d-%H%M%S)"
 WMFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/wm"
-LOCAL="$HOME/.local"
 PORTSDIR="${PORTSDIR:-/usr/ports}"
 
 msg()  { printf '==> %s\n' "$*"; }
@@ -66,7 +64,6 @@ P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice"
 P_EXTRAS="vim fastfetch curl lsblk"
 case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;
-dwm) P_WM="dmenu" ;;
 cwm) P_WM="" ;;
 amiwm) P_WM="ImageMagick" ;;	# for the wallpaper; amiwm itself comes from port()
 esac
@@ -117,7 +114,7 @@ port() {
 
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder in the repo is a stow package
-#    the base is shared; the WM folder (cwm, i3, dwm or amiwm) is added on top
+#    the base is shared; the WM folder (cwm, i3 or amiwm) is added on top
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
@@ -169,29 +166,7 @@ dotfiles() {
 }
 
 # ---------------------------------------------------------------------------
-# 4. dwm only: build dwm and st from src/ and install them into ~/.local
-#    (no doas: binaries in ~/.local/bin, man pages in ~/.local/man, terminfo in ~/.terminfo)
-#    ~/.xinitrc puts ~/.local/bin first in $PATH, so this st wins over the st package
-# ---------------------------------------------------------------------------
-build() {
-	[ "$WM" = dwm ] || return 0
-	for prog in dwm st; do
-		msg "building $prog into ${LOCAL#"$HOME"/}"
-		if [ "$DRYRUN" -eq 1 ]; then
-			printf '    [dry run] make -C src/%s clean all install PREFIX=%s\n' "$prog" "$LOCAL"
-			continue
-		fi
-		if ! { make -C "$REPO/src/$prog" clean all >/dev/null &&
-		    make -C "$REPO/src/$prog" PREFIX="$LOCAL" install >/dev/null; }; then
-			warn "$prog did not build: run make -C src/$prog to see why"
-			FAILED="$FAILED ($prog)"
-		fi
-		make -C "$REPO/src/$prog" clean >/dev/null 2>&1
-	done
-}
-
-# ---------------------------------------------------------------------------
-# 5. window manager choice: ~/.xinitrc reads this file
+# 4. window manager choice: ~/.xinitrc reads this file
 # ---------------------------------------------------------------------------
 choice() {
 	msg "window manager: $WM (in ${WMFILE#"$HOME"/})"
@@ -202,7 +177,7 @@ choice() {
 }
 
 # ---------------------------------------------------------------------------
-# 6. user folders (Documents, Downloads, Pictures...) in the $LANG language
+# 5. user folders (Documents, Downloads, Pictures...) in the $LANG language
 #    xdg-user-dirs-update creates the missing ones and writes
 #    ~/.config/user-dirs.dirs; folders that already exist are left alone
 # ---------------------------------------------------------------------------
@@ -238,7 +213,6 @@ checks
 packages
 port
 dotfiles
-build
 choice
 folders
 summary

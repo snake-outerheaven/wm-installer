@@ -1,10 +1,9 @@
 # wm-installer
 
-An OpenBSD desktop with a choice of four window managers on one shared base:
+An OpenBSD desktop with a choice of three window managers on one shared base:
 
 - **cwm**, floating (from base): no bar, no compositor, every key in `~/.cwmrc`.
 - **i3**, tiling: the stock OpenBSD i3 config with minimal changes, and a minimal i3status bar at the top.
-- **dwm**, tiling, with **st**: both built from `src/` with their patches and installed into `~/.local`.
 - **amiwm**, floating: an Amiga Workbench look, driven by menus and the mouse; built from ports.
 
 Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`).
@@ -26,7 +25,6 @@ cd ~/wm-installer
 sh install.sh -n cwm    # dry run: shows what it would do, nothing changes
 sh install.sh cwm       # install and apply, with cwm
 sh install.sh i3        # or with i3
-sh install.sh dwm       # or with dwm and st
 sh install.sh amiwm     # or with amiwm (needs /usr/ports, see below)
 ```
 
@@ -41,7 +39,6 @@ To update: `git pull`, then run the installer again with your WM.
 |---|---|
 | Session | `alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
 | i3 only | `i3 i3status dmenu` |
-| dwm only | `dmenu` (dwm and st are built from `src/`) |
 | amiwm only | `ImageMagick` (wallpaper); amiwm is built from ports |
 | Fonts | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (accents, CJK and emoji in Firefox) |
 | Theme | `gnome-themes-extra papirus-icon-theme` |
@@ -54,14 +51,12 @@ At the end, `xdg-user-dirs-update` creates the user folders (Documents, Download
 
 ## Layout
 
-Each folder is a stow package, except `src/`. The base is shared; one folder per window manager sits on top.
-`src/` holds the dwm and st sources and their patches: `install.sh dwm` builds them, it never stows them.
+Each folder is a stow package. The base is shared; one folder per window manager sits on top.
 
 | Package | Goes to | What for |
 |---|---|---|
 | `cwm` | `~/.cwmrc` | cwm: look, groups, menus and **every key** |
 | `i3` | `~/.config/i3/config`, `~/.config/i3status/config` | i3 and its bar |
-| `dwm` | `~/.local/bin/dwm-status` | The dwm bar (cpu, memory, volume, battery, date) |
 | `amiwm` | `~/.amiwmrc`, `~/.local/bin/amiwm-wallpaper` | Look, Tools menu and wallpaper |
 | `alacritty` | `~/.config/alacritty/alacritty.toml` | The main terminal (Gruvbox dark, Ctrl+Shift+C/V copy and paste) |
 | `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources`, the default wallpaper | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
@@ -81,7 +76,6 @@ mkdir -p ~/.config/wm-installer && echo cwm > ~/.config/wm-installer/wm
 
 If a file of yours is already in place, `stow` warns and leaves it alone: move yours first.
 Undo a package: `stow -D cwm`, then move your files back from the backup folder.
-For dwm and st, also `make -C src/dwm PREFIX=~/.local uninstall` (and the same for `src/st`).
 
 **Wallpaper:** pick one once with `feh --bg-fill path/to/image`. feh writes `~/.fehbg`
 (outside the repo) and `.xinitrc` runs it on every `startx`. Without `~/.fehbg` it uses
@@ -152,8 +146,8 @@ from the `x11/i3` and `x11/i3status` ports). Checked in the ports tree: `i3-4.25
 | | Volume keys use `sndioctl` | The default uses `pactl` (PulseAudio); OpenBSD has sndio in base |
 | | `dmenu_run`, window and bar colors | Gruvbox dark palette |
 | | `Super+Enter` runs `alacritty` | The main terminal, instead of `i3-sensible-terminal` |
-| | Roman workspace names, `strip_workspace_numbers yes` | I to X, as in dwm |
-| | Brightness keys use `xbacklight` | Same as cwm and dwm |
+| | Roman workspace names, `strip_workspace_numbers yes` | I to X |
+| | Brightness keys use `xbacklight` | Same as cwm |
 | | `position top` in `bar` | Bar at the top |
 | | `default_border pixel 2` | No title bars, just the border |
 | | `gaps inner 6` | A small gap between windows, like `gap 6` in cwm |
@@ -162,49 +156,6 @@ from the `x11/i3` and `x11/i3status` ports). Checked in the ports tree: `i3-4.25
 | `~/.config/i3status/config` | Free space on `/home`, load, battery (`apm`), volume, `dd/mm HH:MM`; no network | Only the system essentials |
 
 Keys are the i3 defaults with Super. Full reference: <https://i3wm.org/docs/userguide.html>.
-
-## dwm
-
-dwm 6.4 and st 0.9.3 (base [st-flexipatch](https://github.com/bakkeby/st-flexipatch)) live in `src/`,
-with the diffs that made them in `src/patches/`. `sh install.sh dwm` builds both with `make` and installs
-them into `~/.local` (no doas); `~/.xinitrc` puts `~/.local/bin` first in `$PATH`, so this st wins over
-the st package. To change something, edit `src/dwm/config.h` or `src/st/config.h` and run the installer again.
-
-No key opens st: start it from dmenu.
-
-dwm patches: hide_vacant_tags, pertag, vanitygaps, attachbottom, swallow, togglefullscreen, systray, cyclelayouts, movestack,
-scratchpad, autostart. st patches: scrollback (also with the mouse), reflow, keyboard select (vi mode),
-boxdraw, clipboard, anysize, xresources (so st takes its colors from `~/.Xresources`).
-
-Workspaces are I to IX. `dwm-status` writes the bar every 5 seconds; with no battery (a desktop) the battery
-block and the low battery warnings disappear. `dwm-status -1` prints the line once to test it.
-
-dwm keeps its own modifier, **Alt** (`Mod1`); Super+Alt changes the gaps.
-
-| Key | Action |
-|---|---|
-| `Alt+Shift+Enter` | Terminal (Alacritty) |
-| ``Alt+` `` | Scratchpad: a floating Alacritty that shows and hides |
-| `Alt+p` | dmenu |
-| `Alt+w` / `Alt+e` / `Alt+v` | Firefox / ranger / CopyQ history |
-| `Alt+j` / `Alt+k` | Focus next / previous window |
-| `Alt+Shift+j` / `Alt+Shift+k` | Move the window down / up the stack |
-| `Alt+Enter` | Swap with the master |
-| `Alt+h` / `Alt+l` | Shrink / grow the master area |
-| `Alt+i` / `Alt+d` | More / fewer windows in the master area |
-| `Alt+t` / `Alt+m` / `Alt+f` | Tile / monocle / floating layout |
-| `Alt+Ctrl+,` / `Alt+Ctrl+.` | Cycle through the 14 layouts |
-| `Alt+Space` / `Alt+Shift+Space` | Previous layout / toggle floating |
-| `Alt+y` | Fullscreen |
-| `Alt+b` | Show / hide the bar |
-| `Alt+1..9` / `Alt+Shift+1..9` | Go to workspace / send window (`Alt+0`: all) |
-| `Alt+Tab` | Previous workspace |
-| `Alt+Shift+c` | Close window |
-| `Print` / `Alt+Print` | Screenshot of the screen / an area (`scrot`, to `~/Downloads`) |
-| Volume and brightness keys | `sndioctl` / `xbacklight` |
-| `Alt+Shift+x` / `Alt+Shift+q` | Lock / quit dwm |
-| `Super+Alt+0` / `Super+Alt+Shift+0` | Toggle gaps / default gaps |
-| `Alt` + left / middle / right drag | Move / toggle floating / resize |
 
 ## amiwm
 
