@@ -83,6 +83,11 @@ for wm in ${1:-cwm i3 amiwm}; do
 			xterm -T second -e sleep 60 & PIDS="$! $PIDS"
 			waitfor visible second
 			check "amiwm: the bar button changes the screen" same "$(screen_of second)" "Workbench II"
+			# Screens menu, first item
+			xdotool mousemove 700 8 mousedown 3; sleep 1
+			xdotool mousemove 300 8; sleep 1
+			xdotool mousemove 300 26; sleep 1; xdotool mouseup 3; sleep 1
+			check "amiwm: Screens > New Screen makes one" same "$(xwininfo -root -children | grep -c '"New Screen"')" 1
 			check "amiwm: still running" running amiwm
 			# Tools menu, last item
 			xdotool mousemove 300 8 mousedown 3; sleep 1

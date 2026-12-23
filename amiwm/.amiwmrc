@@ -24,6 +24,9 @@ Focus Sloppy
 TitleBarClock Yes
 TitleClockFormat 30 "%d/%m  %H:%M"
 
+# "Screens" menu in the top bar: New Screen / Delete Screen (keep it above the Screen lines)
+ScreenMenu Yes
+
 # workspaces: the button at the right end of the top bar goes to the next one,
 # and a new window opens in the one you are looking at
 Screen "Workbench"
