@@ -1,6 +1,6 @@
 #!/bin/sh
 # ~/.xinitrc - X session on OpenBSD (startx; xenodm's ~/.xsession reads this file)
-# Shared by both window managers: everything that starts with the session lives here,
+# Shared by all window managers: everything that starts with the session lives here,
 # and the last line runs the one chosen with `sh install.sh cwm|i3|dwm`.
 # Every optional program is guarded: if it is missing, the session starts anyway.
 
@@ -14,9 +14,6 @@ fi
 
 conf=${XDG_CONFIG_HOME:-$HOME/.config}
 wm=$(cat "$conf/wm-installer/wm" 2>/dev/null || cat "$conf/cwm-config/wm" 2>/dev/null)
-
-# Xfce (sh install-xfce.sh) brings its own notifications, wallpaper and lock
-[ "$wm" = xfce ] && command -v startxfce4 >/dev/null && exec startxfce4
 
 # X colors (xterm, xclock...)
 [ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"

@@ -1,10 +1,9 @@
 #!/bin/sh
-# install.sh - installs the OpenBSD desktop with cwm, i3, dwm or Xfce
+# install.sh - installs the OpenBSD desktop with cwm, i3 or dwm
 #
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
 #   sh install.sh i3        the same, with i3
 #   sh install.sh dwm       the same, with dwm and st (built from src/ into ~/.local)
-#   sh install.sh xfce      Xfce (xfce + xfce-extras), a full desktop environment
 #   sh install.sh -n i3     only show what it would do (nothing changes)
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
@@ -15,7 +14,7 @@
 
 set -u
 
-usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm|xfce\n' >&2; exit 2; }
+usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm\n' >&2; exit 2; }
 
 DRYRUN=0
 if [ "${1:-}" = -n ]; then
@@ -25,7 +24,7 @@ fi
 [ $# -eq 1 ] || usage
 WM=$1
 case "$WM" in
-cwm|i3|dwm|xfce) ;;
+cwm|i3|dwm) ;;
 *) usage ;;
 esac
 
@@ -67,11 +66,6 @@ case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;
 dwm) P_WM="dmenu" ;;
 cwm) P_WM="" ;;
-# Xfce brings its own terminal, notifications, lock, wallpaper and viewers
-xfce)	P_WM="xfce xfce-extras"
-	P_SESSION="stow git libnotify xclip xdg-utils xdg-user-dirs"
-	P_APPS="firefox htop libreoffice"
-	P_THEME="$P_THEME chicago95-theme" ;;	# the rice, applied by rice()
 esac
 
 FAILED=""
@@ -111,7 +105,6 @@ packages() {
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
 DOTS="$WM x11 alacritty dunst copyq gtk tmux cmus mpv zathura"
-[ "$WM" = xfce ] && DOTS="x11 tmux"	# GTK and application settings are left to Xfce
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 
@@ -208,69 +201,6 @@ folders() {
 }
 
 # ---------------------------------------------------------------------------
-# 7. Xfce only: Puffy icons (from upstream Chicago95) and the theme selection
-#    a failure here is reported, and nothing of yours is overwritten
-# ---------------------------------------------------------------------------
-rice() {
-	[ "$WM" = xfce ] || return 0
-	icons="$HOME/.icons/Chicago95-puffy"
-	if [ -d "$icons" ]; then
-		msg "icons: Chicago95-puffy already there"
-	elif [ "$DRYRUN" -eq 1 ]; then
-		msg "icons: Chicago95-puffy would be downloaded into ~/.icons"
-	else
-		msg "icons: downloading Chicago95-puffy"
-		tmp=$(mktemp -d) || { FAILED="$FAILED (puffy icons)"; return; }
-		if git clone -q --depth 1 --filter=blob:none --sparse \
-		    https://github.com/grassmunk/Chicago95.git "$tmp/c95" &&
-		    git -C "$tmp/c95" sparse-checkout set Icons/Chicago95-puffy &&
-		    mkdir -p "$HOME/.icons" &&
-		    cp -R "$tmp/c95/Icons/Chicago95-puffy" "$icons"; then
-			:
-		else
-			warn "could not download the Puffy icons"; FAILED="$FAILED (puffy icons)"
-		fi
-		rm -rf "${tmp:?}"
-		[ -d "$icons" ] || return
-	fi
-
-	# inside a running session xfconf-query applies it; before the first one, write the files
-	if [ -n "${DISPLAY:-}" ] && [ -n "${DBUS_SESSION_BUS_ADDRESS:-}" ] &&
-	    command -v xfconf-query >/dev/null; then
-		msg "theme: applying Chicago95 to the running session"
-		run xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s Chicago95
-		run xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s Chicago95-puffy
-		run xfconf-query -c xfwm4 -p /general/theme -n -t string -s Chicago95
-		return
-	fi
-	xml="${XDG_CONFIG_HOME:-$HOME/.config}/xfce4/xfconf/xfce-perchannel-xml"
-	if [ -e "$xml/xsettings.xml" ] || [ -e "$xml/xfwm4.xml" ]; then
-		msg "theme: Xfce is already configured; pick Chicago95 and Puffy in Settings > Appearance"
-		return
-	fi
-	msg "theme: Chicago95 with Puffy icons"
-	[ "$DRYRUN" -eq 1 ] && return
-	mkdir -p "$xml" || { FAILED="$FAILED (theme)"; return; }
-	cat > "$xml/xsettings.xml" <<'XML'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xsettings" version="1.0">
-  <property name="Net" type="empty">
-    <property name="ThemeName" type="string" value="Chicago95"/>
-    <property name="IconThemeName" type="string" value="Chicago95-puffy"/>
-  </property>
-</channel>
-XML
-	cat > "$xml/xfwm4.xml" <<'XML'
-<?xml version="1.0" encoding="UTF-8"?>
-<channel name="xfwm4" version="1.0">
-  <property name="general" type="empty">
-    <property name="theme" type="string" value="Chicago95"/>
-  </property>
-</channel>
-XML
-}
-
-# ---------------------------------------------------------------------------
 # summary
 # ---------------------------------------------------------------------------
 summary() {
@@ -280,7 +210,6 @@ summary() {
 	if [ "$DRYRUN" -eq 1 ]; then
 		msg "dry run: nothing was changed"
 	fi
-	[ "$WM" = xfce ] && msg "by hand, once: doas rcctl enable messagebus && doas rcctl start messagebus"
 	if [ -n "$FAILED" ]; then
 		warn "not installed:$FAILED (run it again or install by hand)"
 		exit 1
@@ -294,5 +223,4 @@ dotfiles
 build
 choice
 folders
-rice
 summary

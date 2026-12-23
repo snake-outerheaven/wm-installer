@@ -14,7 +14,7 @@ except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are 
 
 ## Install
 
-`install.sh` installs the window manager desktops (and Xfce, see below). It installs the missing packages, applies the dotfiles
+`install.sh` installs the missing packages, applies the dotfiles
 and records which window manager the session starts.
 
 ```sh
@@ -37,24 +37,12 @@ again with the other name and restart X.
 | dwm only | `dmenu` (dwm and st are built from `src/`) |
 | Fonts | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (accents, CJK and emoji in Firefox) |
 | Theme | `gnome-themes-extra papirus-icon-theme` |
-| Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf` |
+| Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice` |
 | Extras | `vim fastfetch curl lsblk` |
 
 `cwm`, `xterm`, `xidle`, `xsetroot`, `xprop`, `xbacklight` and `sndioctl` are already in base.
 A file of yours where a link should go is moved to `~/.wm-installer-backup-DATE`; nothing is deleted.
 At the end, `xdg-user-dirs-update` creates the user folders (Documents, Downloads, Pictures...) in the `$LANG` language.
-
-## Xfce
-
-`sh install.sh xfce` installs the `xfce` and `xfce-extras` meta-packages (OpenBSD has no
-`xfce4-goodies`), firefox, htop and libreoffice, and stows only `x11` and `tmux`.
-It also downloads the Puffy icons of [Chicago95](https://github.com/grassmunk/Chicago95)
-into `~/.icons` and selects the theme (an existing Xfce configuration is not overwritten).
-Enable the message bus once:
-
-```sh
-doas rcctl enable messagebus && doas rcctl start messagebus
-```
 
 ## Layout
 
