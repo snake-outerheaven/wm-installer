@@ -18,4 +18,4 @@ if [ -z "$b" ] || [ ! "$b" -nt "$HOME/.xmonad/xmonad.hs" ] || [ ! "$b" -nt "$(co
 	    'xmonad --recompile || { echo "Build failed (no network?). Press Enter."; read -r _; }'
 fi
 [ -n "$(xmonad_bin)" ] || return	# never built: cwm
-exec xmonad
+exec "$(xmonad_bin)"	# not `xmonad`: it would try to compile again

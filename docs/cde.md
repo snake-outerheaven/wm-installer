@@ -14,8 +14,10 @@ The port asks for these; the installer does none of them.
 
 Security cost: two old daemons run **as root** and listen on the network, and both have a
 history of remote root holes (dtspcd: CERT CA-2001-31; rpc.cmsd: CA-1999-08). portmap
-opens one more port. Keep pf blocking them from outside, or do not do this on a machine
-in an untrusted network. `rpc.ttdbserver` is not needed: leave it out.
+opens one more port. OpenBSD's default `pf.conf` does **not** block them (it has a plain `pass`).
+Before step 3, add at its end `block in on ! lo0`, then `pass in inet6 proto icmp6`, and, if
+you use ssh to get in, `pass in proto tcp to port ssh`; load it with `doas pfctl -f /etc/pf.conf`
+(rules not tested here). Do not do this on a machine in an untrusted network. `rpc.ttdbserver` is not needed: leave it out.
 
 | Key or mouse | Action |
 |---|---|
@@ -40,4 +42,4 @@ in an untrusted network. `rpc.ttdbserver` is not needed: leave it out.
 - `~/.dtprofile` is not shipped: CDE creates it, without sourcing `~/.profile`. Keep it so
   if your profile runs `startx`.
 - Do not append Xsession to `~/.xinitrc`, as the port README suggests: it already runs it.
-- The wallpaper is the installer's default one, not the one in the start file.
+- The wallpaper is set 12 seconds after login, because dtwm covers the background while it starts.

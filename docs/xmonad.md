@@ -19,7 +19,7 @@ Haskell tiling in Gruvbox dark: three columns (master in the middle), gaps, lemo
 ## First start
 There is no package of the Haskell libraries: `ghc` and `cabal-install` compile `~/.xmonad/xmonad.hs`
 with xmonad and xmonad-contrib downloaded from Hackage. The first `startx` does it in a plain xterm
-(network needed, takes long). If it fails, cwm starts; to retry: `cd ~/.xmonad && cabal update && xmonad --recompile`.
+(network needed, takes long). If it fails, the last build that worked starts, or cwm if there is none; to retry: `cd ~/.xmonad && cabal update && xmonad --recompile`.
 
 ## Limits
 - Tested on Linux only, with xmonad 0.17.2, contrib 0.17.1 and GHC 9.4.7, compiled by `ghc` alone.

@@ -1,6 +1,6 @@
 # mate: theme, wallpaper, panel launcher, keys, workspaces and logout (1280x720)
 # without a system bus and outside OpenBSD: services complain, and Ubuntu adds its own noise
-ignore='Could not connect: No such file|system_bus_socket|system bus|settings-overlay|No such schema .(net\.launchpad|org\.mate\.pluma)'
+ignore='Could not connect(:| to (ConsoleKit|Systemd):)|system_bus_socket|system bus|settings-overlay|No such schema .(net\.launchpad|org\.mate\.pluma)'
 pixel() { import -window root -crop "1x1+$1+$2" -depth 8 txt:- | grep -q "#$3"; }
 # a corner without windows or icons must look like the wallpaper file
 picture() {

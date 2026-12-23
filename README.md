@@ -136,7 +136,8 @@ CopyQ's theme is applied once with `copyq loadTheme ~/.config/copyq/calm.ini`.
 (1920x1080, Gruvbox colors) are in `~/.local/share/wm-installer/wallpapers`.
 Don't use graphical theme tools (lxappearance): they write over the stow links, inside the repo.
 
-**Auto lock:** xidle runs `i3lock` after 5 idle minutes, in every WM.
+**Auto lock:** xidle runs `i3lock` after 5 idle minutes in every X11 window manager, GNOME, LXQt and CDE.
+MATE, Xfce, KDE and Lumina use their own screensaver, and the script below does nothing there: lock before suspending.
 To lock before suspending too (lid closed, `zzz`), that needs `/etc`, so it is optional and by hand:
 
 ```sh

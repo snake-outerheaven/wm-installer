@@ -28,7 +28,7 @@ so run `sh ~/.config/gnome/setup.sh` once inside the session, and no idle i3lock
 
 `~/.config/gnome/settings.ini` is loaded into dconf only while `~/.config/gnome/loaded`
 is missing. Your later changes in Settings stay. It overwrites the same keys of an older
-GNOME setup of yours.
+GNOME setup of yours, saved first in `~/.config/gnome/before-wm-installer.dconf`.
 
 ## Limits
 

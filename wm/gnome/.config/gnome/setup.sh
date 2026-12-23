@@ -3,5 +3,6 @@
 dir=${XDG_CONFIG_HOME:-$HOME/.config}/gnome
 [ -e "$dir/loaded" ] && exit 0
 command -v dconf >/dev/null || exit 0
-dconf dump / >"$dir/before-wm-installer.dconf"	# yours: dconf load / < it
+[ -e "$dir/before-wm-installer.dconf" ] ||
+	dconf dump / >"$dir/before-wm-installer.dconf"	# yours: dconf load / < it
 sed "s|@HOME@|$HOME|g" "$dir/settings.ini" | dconf load / && : >"$dir/loaded"

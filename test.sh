@@ -26,7 +26,8 @@ mkdir -p "$PORTSDIR/x11/amiwm"
 
 new() { N=$((N + 1)); HOME="$T/ho me$N"; export HOME; mkdir "$HOME"; : >"$PKGS"; }
 inst() { "${SH:-sh}" "$T/re po/install.sh" "$@" >"$T/out" 2>&1; }
-state() { (cd "$HOME" && ls -laR . && find . -type f -exec cksum {} +) | cksum; }
+# names, modes, links and contents; not the times, or it fails when the minute changes
+state() { (cd "$HOME" && ls -laR . | awk '{ $6 = $7 = $8 = ""; print }' && find . -type f -exec cksum {} +) | cksum; }
 saved() { cat "$HOME"/.wm-installer-backup-*/"$1" 2>/dev/null; }
 check() {	# $1 = description, the rest = a command that must succeed
 	what=$1; shift
@@ -94,6 +95,15 @@ check "old links: the other WM's too" test -e "$HOME/.config/i3/config"
 new; mkdir "$HOME/.config"; echo file >"$HOME/.config/zathura"
 check "conflict in the base fails" rc 1 i3
 check "conflict in the base leaves no links" same "$(find "$HOME" -type l)" ""
+
+# a desktop's start file runs before the rest of ~/.xinitrc, but can use wallpaper()
+new; inst cwm
+fake feh 'for a; do :; done; echo "$a" >"$HOME/feh"'
+fake xrdb 'exit 0'
+s="$HOME/.config/wm-installer/start"; echo fake >"$HOME/.config/wm-installer/wm"
+printf '# wallpaper: 03-dunas\nwallpaper\nexit 0\n' >"$s/fake.de"
+sh "$HOME/.xinitrc" >/dev/null 2>&1
+check "a desktop can set its wallpaper" grep -q 'wallpapers/03-dunas.png' "$HOME/feh"
 
 # every window manager and desktop: its description, and one after the other in the same $HOME
 new; inst -l; names=$(awk '{ print $1 ":" $2 }' "$T/out")
