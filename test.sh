@@ -17,11 +17,12 @@ fake() { printf '#!/bin/sh\n%s\n' "$2" >"$T/bin/$1"; chmod +x "$T/bin/$1"; }
 fake uname 'echo OpenBSD'
 fake id 'echo 1000'
 fake doas '"$@"'
-fake make 'exit 0'
+fake make 'case "$*" in *x11/amiwm*) echo amiwm-0.22.2 >>"$PKGS" ;; esac'
 fake xdg-user-dirs-update 'exit 0'
 fake pkg_add 'for p; do [ "$p" = "${BADPKG:-}" ] || echo "$p-1.0" >>"$PKGS"; done'
 fake pkg_info 'while read -r l; do case "$l" in $2) exit 0 ;; esac; done <"$PKGS"; exit 1'
-export PATH="$T/bin:$PATH" PKGS="$T/pkgs"
+export PATH="$T/bin:$PATH" PKGS="$T/pkgs" PORTSDIR="$T/ports"
+mkdir -p "$PORTSDIR/x11/amiwm"
 
 new() { N=$((N + 1)); HOME="$T/ho me$N"; export HOME; mkdir "$HOME"; : >"$PKGS"; }
 inst() { "${SH:-sh}" "$T/re po/install.sh" "$@" >"$T/out" 2>&1; }
@@ -35,7 +36,7 @@ rc() { want=$1; shift; inst "$@"; [ $? -eq "$want" ]; }
 same() { [ "$1" = "$2" ]; }
 
 new
-for wm in cwm i3 dwm cwm; do
+for wm in cwm i3 dwm amiwm cwm; do
 	check "install $wm" rc 0 "$wm"
 	check "$wm is the choice" same "$(cat "$HOME/.config/wm-installer/wm")" "$wm"
 done
@@ -64,6 +65,15 @@ new; BADPKG=firefox; export BADPKG
 check "a missing package fails" rc 1 cwm
 check "and is named" grep -q 'not installed: firefox' "$T/out"
 unset BADPKG
+
+new; rmdir "$PORTSDIR/x11/amiwm"
+check "amiwm without a ports tree fails" rc 1 amiwm
+check "and says where to get one" grep -q 'faq/ports' "$T/out"
+check "but the dotfiles are applied" test -L "$HOME/.amiwmrc"
+mkdir "$PORTSDIR/x11/amiwm"
+check "amiwm from ports" rc 0 amiwm
+check "second run does not build again" rc 0 amiwm
+check "only one build" same "$(grep -c amiwm "$PKGS")" 1
 
 for args in "" xfce -n "cwm i3"; do
 	# shellcheck disable=SC2086 # split on purpose

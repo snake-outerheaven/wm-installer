@@ -1,0 +1,43 @@
+# ~/.amiwmrc - amiwm: an Amiga Workbench look in Gruvbox dark (stowed by wm-installer)
+# The OpenBSD port ships no Keyboard or Background module, so there are no global keys,
+# and ~/.local/bin/amiwm-wallpaper sets the picture.
+
+# fonts: core X fonts from base, no package needed
+ScreenFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+IconFont   "-misc-fixed-medium-r-normal--13-120-75-75-c-70-iso8859-1"
+
+DetailPen        "#ebdbb2"
+BlockPen         "#282828"
+TextPen          "#ebdbb2"
+ShinePen         "#a89984"
+ShadowPen        "#1d2021"
+FillPen          "#d79921"
+FillTextPen      "#282828"
+BackgroundPen    "#504945"
+HighlightTextPen "#fabd2f"
+BarDetailPen     "#ebdbb2"
+BarBlockPen      "#3c3836"
+BarTrimPen       "#d79921"
+
+SizeBorder Both
+Focus Sloppy
+TitleBarClock Yes
+TitleClockFormat 30 "%d/%m  %H:%M"
+
+Screen "Workbench"
+
+# Tools menu: hold the right button on the top bar.
+# The letters work with Alt after a click on the backdrop (programs keep Alt to themselves).
+ToolItem "Terminal"  "alacritty" "T"
+ToolItem "Firefox"   "firefox" "F"
+ToolItem "Files"     "alacritty -e ranger" "R"
+ToolItem "Music"     "alacritty -e cmus" ""
+ToolItem "Clipboard" "copyq toggle" "V"
+ToolItem Separator
+ToolItem "Volume" {
+	ToolItem "Up"   "sndioctl -q output.level=+0.1" ""
+	ToolItem "Down" "sndioctl -q output.level=-0.1" ""
+	ToolItem "Mute" "sndioctl -q output.mute=!" ""
+}
+ToolItem "Screenshot" "scrot -d 1 -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'" "P"
+ToolItem "Lock"       "/usr/local/bin/i3lock -c 282828" "L"

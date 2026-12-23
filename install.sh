@@ -1,9 +1,10 @@
 #!/bin/sh
-# install.sh - installs the OpenBSD desktop with cwm, i3 or dwm
+# install.sh - installs the OpenBSD desktop with cwm, i3, dwm or amiwm
 #
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
 #   sh install.sh i3        the same, with i3
 #   sh install.sh dwm       the same, with dwm and st (built from src/ into ~/.local)
+#   sh install.sh amiwm     the same, with amiwm (built from /usr/ports: it has no package)
 #   sh install.sh -n i3     only show what it would do (nothing changes)
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
@@ -14,7 +15,7 @@
 
 set -u
 
-usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm\n' >&2; exit 2; }
+usage() { printf 'usage: sh install.sh [-n] cwm|i3|dwm|amiwm\n' >&2; exit 2; }
 
 DRYRUN=0
 if [ "${1:-}" = -n ]; then
@@ -24,7 +25,7 @@ fi
 [ $# -eq 1 ] || usage
 WM=$1
 case "$WM" in
-cwm|i3|dwm) ;;
+cwm|i3|dwm|amiwm) ;;
 *) usage ;;
 esac
 
@@ -33,6 +34,7 @@ REPO=$(CDPATH='' cd "$(dirname "$0")" && pwd -P) || exit 1
 BACKUP="$HOME/.wm-installer-backup-$(date +%Y%m%d-%H%M%S)"
 WMFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/wm"
 LOCAL="$HOME/.local"
+PORTSDIR="${PORTSDIR:-/usr/ports}"
 
 msg()  { printf '==> %s\n' "$*"; }
 warn() { printf '!!  %s\n' "$*" >&2; }
@@ -66,6 +68,7 @@ case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;
 dwm) P_WM="dmenu" ;;
 cwm) P_WM="" ;;
+amiwm) P_WM="ImageMagick" ;;	# for the wallpaper; amiwm itself comes from port()
 esac
 
 FAILED=""
@@ -98,9 +101,23 @@ packages() {
 	done
 }
 
+# amiwm only: its license keeps it out of the package mirrors, so build it from ports.
+# Without a ports tree this only says how to get one; ~/.xinitrc starts cwm meanwhile.
+port() {
+	[ "$WM" = amiwm ] || return 0
+	pkg_info -e 'amiwm-*' >/dev/null 2>&1 && { msg "amiwm: installed"; return; }
+	if [ ! -d "$PORTSDIR/x11/amiwm" ]; then
+		warn "amiwm has no package and $PORTSDIR is missing: see https://www.openbsd.org/faq/ports/ports.html"
+		FAILED="$FAILED amiwm"
+		return
+	fi
+	msg "amiwm: building it from $PORTSDIR"
+	run doas make -C "$PORTSDIR/x11/amiwm" install || { warn "amiwm did not build"; FAILED="$FAILED amiwm"; }
+}
+
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder in the repo is a stow package
-#    the base is shared; the WM folder (cwm, i3 or dwm) is added on top
+#    the base is shared; the WM folder (cwm, i3, dwm or amiwm) is added on top
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
@@ -219,6 +236,7 @@ summary() {
 
 checks
 packages
+port
 dotfiles
 build
 choice

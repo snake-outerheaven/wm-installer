@@ -1,0 +1,22 @@
+#!/bin/sh
+# amiwm-wallpaper - puts a picture on the amiwm backdrop
+# amiwm covers the root with its own window ("Workbench" in ~/.amiwmrc), so feh would
+# paint behind it. ~/.xinitrc starts this, before amiwm: it waits for the window.
+#
+# Usage:  amiwm-wallpaper [image]    default: ~/.wallpaper.png, else the one that comes with it
+
+img=${1:-$HOME/.wallpaper.png}
+[ -f "$img" ] || img="$HOME/.local/share/amiwm/wallpaper.png"
+command -v display >/dev/null || exit 1	# ImageMagick
+
+n=0
+while [ "$n" -lt 20 ]; do
+	win=$(xwininfo -root -children 2>/dev/null | awk '/"Workbench"/ { print $1; exit }')
+	if [ -n "$win" ]; then
+		size=$(xdpyinfo | awk '/dimensions:/ { print $2; exit }')
+		exec display -window "$win" -resize "$size!" "$img"
+	fi
+	n=$((n + 1))
+	sleep 1
+done
+exit 1

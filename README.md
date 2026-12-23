@@ -1,10 +1,11 @@
 # wm-installer
 
-An OpenBSD desktop with a choice of three window managers on one shared base:
+An OpenBSD desktop with a choice of four window managers on one shared base:
 
 - **cwm**, floating (from base): no bar, no compositor, every key in `~/.cwmrc`.
 - **i3**, tiling: the stock OpenBSD i3 config with minimal changes, and a minimal i3status bar at the top.
 - **dwm**, tiling, with **st**: both built from `src/` with their patches and installed into `~/.local`.
+- **amiwm**, floating: an Amiga Workbench look, driven by menus and the mouse; built from ports.
 
 Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`).
 The main terminal is Alacritty (`~/.config/alacritty/alacritty.toml`), with the 16 Gruvbox dark ANSI colors; xterm stays as a fallback with the same palette.
@@ -26,19 +27,22 @@ sh install.sh -n cwm    # dry run: shows what it would do, nothing changes
 sh install.sh cwm       # install and apply, with cwm
 sh install.sh i3        # or with i3
 sh install.sh dwm       # or with dwm and st
+sh install.sh amiwm     # or with amiwm (needs /usr/ports, see below)
 ```
 
 The choice goes to `~/.config/wm-installer/wm`, and the last line of `~/.xinitrc` runs it
 (cwm if the file is missing or the chosen WM is not installed). To switch, run the installer
 again with the other name and restart X.
 To update: `git pull`, then run the installer again with your WM.
-`sh test.sh` tests the installer in a temporary `$HOME` (it needs `stow`).
+`sh test.sh` tests the installer in a temporary `$HOME` (it needs `stow`);
+`sh test-session.sh` starts each installed WM on a virtual screen (Xvfb).
 
 | Group | Packages |
 |---|---|
 | Session | `alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
 | i3 only | `i3 i3status dmenu` |
 | dwm only | `dmenu` (dwm and st are built from `src/`) |
+| amiwm only | `ImageMagick` (wallpaper); amiwm is built from ports |
 | Fonts | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (accents, CJK and emoji in Firefox) |
 | Theme | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice` |
@@ -58,6 +62,7 @@ Each folder is a stow package, except `src/`. The base is shared; one folder per
 | `cwm` | `~/.cwmrc` | cwm: look, groups, menus and **every key** |
 | `i3` | `~/.config/i3/config`, `~/.config/i3status/config` | i3 and its bar |
 | `dwm` | `~/.local/bin/dwm-status` | The dwm bar (cpu, memory, volume, battery, date) |
+| `amiwm` | `~/.amiwmrc`, `~/.local/bin/amiwm-wallpaper` | Look, Tools menu and wallpaper |
 | `alacritty` | `~/.config/alacritty/alacritty.toml` | The main terminal (Gruvbox dark, Ctrl+Shift+C/V copy and paste) |
 | `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
 | `dunst` | `~/.config/dunst/dunstrc` | Notifications |
@@ -199,3 +204,21 @@ dwm keeps its own modifier, **Alt** (`Mod1`); Super+Alt changes the gaps.
 | `Alt+Shift+x` / `Alt+Shift+q` | Lock / quit dwm |
 | `Super+Alt+0` / `Super+Alt+Shift+0` | Toggle gaps / default gaps |
 | `Alt` + left / middle / right drag | Move / toggle floating / resize |
+
+## amiwm
+
+amiwm's license keeps it out of the package mirrors, so `pkg_add amiwm` finds nothing.
+With a [ports tree](https://www.openbsd.org/faq/ports/ports.html) in `/usr/ports` (or `$PORTSDIR`),
+`install.sh amiwm` builds and installs `x11/amiwm` with `doas make install`. Without one it says so,
+applies the dotfiles anyway, and the session starts cwm until amiwm is there.
+
+| Do this | Result |
+|---|---|
+| Hold the right button on the top bar | Menus; ours is **Tools** (terminal, Firefox, files, music, clipboard, volume, screenshot, lock) |
+| Click the backdrop, then `Alt` + the letter in the menu | The same, by keyboard |
+| Drag the title bar / the bottom right corner | Move / resize |
+| Workbench > Quit | End the session |
+
+The port has no Keyboard module, so there are no global keys: volume, brightness and Print keys do nothing here.
+The wallpaper is `~/.wallpaper.png` if present, else the one in the repo; `~/.fehbg` is not used, because
+amiwm covers the root window. Try another with `amiwm-wallpaper image`.
