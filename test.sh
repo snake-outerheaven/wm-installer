@@ -96,13 +96,53 @@ new; mkdir "$HOME/.config"; echo file >"$HOME/.config/zathura"
 check "conflict in the base fails" rc 1 i3
 check "conflict in the base leaves no links" same "$(find "$HOME" -type l)" ""
 
+# the same with a setup that works: it stays as it was, choice included
+new; inst amiwm; echo mine >"$HOME/.local/bin/wm2-menu"
+mv "$HOME/.config/zathura" "$HOME/moved"; echo file >"$HOME/.config/zathura"
+before=$(state)
+check "a failed switch fails" rc 1 wm2
+check "a failed switch changes nothing" same "$before" "$(state)"
+
+# seeds: yours stay, a dry run writes none, a failed one leaves nothing, any character in $HOME
+new; mkdir -p "$HOME/.icewm"; echo mine >"$HOME/.icewm/theme"
+check "a seed" rc 0 icewm
+check "does not touch your file" same "$(cat "$HOME/.icewm/theme")" mine
+new; before=$(state); inst -n afterstep
+check "a dry run writes no seed" same "$before" "$(state)"
+fake sed 'case "$*" in *@HOME@*) exit 1 ;; esac; PATH=${PATH#*:} exec sed "$@"'
+check "a seed that cannot be written fails" rc 1 afterstep
+check "and is not there" test ! -e "$HOME/.afterstep/non-configurable/0_background"
+mv "$T/bin/sed" "$T/sed-off"
+HOME="$HOME/a&b|c"; mkdir "$HOME"
+check "odd characters in \$HOME" rc 0 afterstep
+check "are kept in the seeds" grep -qF "\"$HOME/" "$HOME/.afterstep/non-configurable/0_background"
+
+new; fake id 'echo 0'; check "root is refused" rc 1 cwm; fake id 'echo 1000'
+fake uname 'echo Linux'; check "another system is refused" rc 1 cwm; fake uname 'echo OpenBSD'
+fake make 'exit 1'; check "a port that does not build fails" rc 1 amiwm
+fake make 'echo "${2##*/}-1.0" >>"$PKGS"'
+
+# ~/.xinitrc: what it starts
+new; inst i3
+for c in cwm i3; do fake $c "echo $c >\"\$HOME/ran\""; done
+for c in xrdb dunst copyq xidle xsetroot; do fake $c 'exit 0'; done
+fake feh 'for a; do :; done; echo "$a" >"$HOME/feh"'
+start() { : >"$HOME/ran"; DBUS_SESSION_BUS_ADDRESS=none sh "$HOME/.xinitrc" >/dev/null 2>&1; cat "$HOME/ran"; }
+wm="$HOME/.config/wm-installer/wm"
+check "xinitrc starts the choice" same "$(start)" i3
+echo missing >"$wm"; check "an unknown choice starts cwm" same "$(start)" cwm
+mv "$wm" "$wm.off"; check "no choice starts cwm" same "$(start)" cwm
+echo 'echo mine >"$HOME/feh"' >"$HOME/.fehbg"; start >/dev/null
+check "~/.fehbg wins" same "$(cat "$HOME/feh")" mine
+
 # a desktop's start file runs before the rest of ~/.xinitrc, but can use wallpaper()
 new; inst cwm
 fake feh 'for a; do :; done; echo "$a" >"$HOME/feh"'
 fake xrdb 'exit 0'
 s="$HOME/.config/wm-installer/start"; echo fake >"$HOME/.config/wm-installer/wm"
-printf '# wallpaper: 03-dunas\nwallpaper\nexit 0\n' >"$s/fake.de"
+printf '# wallpaper: 03-dunas\nwallpaper\necho de >"$HOME/ran"\nexit 0\n' >"$s/fake.de"
 sh "$HOME/.xinitrc" >/dev/null 2>&1
+check "a desktop starts from its .de file" same "$(cat "$HOME/ran" 2>/dev/null)" de
 check "a desktop can set its wallpaper" grep -q 'wallpapers/03-dunas.png' "$HOME/feh"
 
 # every window manager and desktop: its description, and one after the other in the same $HOME

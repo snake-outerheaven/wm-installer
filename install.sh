@@ -172,13 +172,13 @@ aside() {	# $1 = the package's folder
 	done
 }
 
-# stow checks every package of a call before it changes anything
+# stow checks every package of a call before it changes anything, but these are two calls:
+# the base is checked first, so a conflict there leaves $HOME as it was
 # shellcheck disable=SC2086 # the lists are lists
 link() {	# $@ = more options for stow
+	stow -n "$@" --no-folding -d "$REPO" -t "$HOME" $BASE || return 1
 	stow "$@" --no-folding -d "$REPO/wm" -t "$HOME" $WMS || return 1
-	stow "$@" --no-folding -d "$REPO" -t "$HOME" $BASE && return
-	[ "$DRYRUN" -eq 1 ] || stow -D -d "$REPO/wm" -t "$HOME" $WMS
-	return 1
+	[ "$DRYRUN" -eq 1 ] || stow --no-folding -d "$REPO" -t "$HOME" $BASE
 }
 
 dotfiles() {
@@ -197,8 +197,7 @@ dotfiles() {
 	elif ! link; then
 		warn "stow failed: putting your files back"
 		for f in $MOVEDLIST; do
-			rm -f "$HOME/$f"	# the link, if stow got that far
-			mv "$BACKUP/$f" "$HOME/$f"
+			mv -f "$BACKUP/$f" "$HOME/$f"
 		done
 		find "$BACKUP" -type d -empty -delete 2>/dev/null
 		MOVED=0
@@ -210,6 +209,7 @@ dotfiles() {
 # only where there is nothing yet, and is yours from then on (@HOME@ becomes your $HOME)
 seed() {
 	[ -d "$REPO/seed/$WM" ] || return 0
+	home=$(printf '%s\n' "$HOME" | sed 's/[&|\\]/\\&/g')	# as sed wants it
 	for f in $(files "$REPO/seed/$WM"); do
 		if [ -e "$HOME/$f" ] || [ -L "$HOME/$f" ]; then
 			cmp -s "$REPO/seed/$WM/$f" "$HOME/$f" || msg "settings: keeping your ~/$f"
@@ -217,11 +217,11 @@ seed() {
 		fi
 		msg "settings: ~/$f"
 		[ "$DRYRUN" -eq 1 ] && continue
-		if ! { mkdir -p "$(dirname "$HOME/$f")" && cp -p "$REPO/seed/$WM/$f" "$HOME/$f"; }; then
-			warn "could not write ~/$f"; FAILED="$FAILED (settings)"; continue
-		fi
-		if grep -q '@HOME@' "$HOME/$f"; then
-			sed "s|@HOME@|$HOME|g" "$REPO/seed/$WM/$f" >"$HOME/$f"
+		# written next to it and then renamed: a full disk leaves no half file to be kept
+		if ! { mkdir -p "$(dirname "$HOME/$f")" && cp -p "$REPO/seed/$WM/$f" "$HOME/$f.part" &&
+		    sed "s|@HOME@|$home|g" "$REPO/seed/$WM/$f" >"$HOME/$f.part" &&
+		    mv "$HOME/$f.part" "$HOME/$f"; }; then
+			warn "could not write ~/$f"; FAILED="$FAILED (settings)"
 		fi
 	done
 }
@@ -234,6 +234,7 @@ choice() {
 		msg "$WM is Wayland: ~/.xinitrc does not start it, and your X choice stays as it was"
 		return
 	fi
+	case "$FAILED" in *"(dotfiles)"*) warn "the window manager choice stays as it was"; return ;; esac
 	msg "window manager: $WM (in ${WMFILE#"$HOME"/})"
 	[ "$DRYRUN" -eq 1 ] && { printf '    [dry run] echo %s > %s\n' "$WM" "$WMFILE"; return; }
 	if ! { mkdir -p "$(dirname "$WMFILE")" && echo "$WM" > "$WMFILE"; }; then

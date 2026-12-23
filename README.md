@@ -125,7 +125,7 @@ stow --no-folding -d wm -t ~ cwm               # the window manager
 mkdir -p ~/.config/wm-installer && echo cwm > ~/.config/wm-installer/wm
 ```
 
-To undo one: `stow -D -d wm -t ~ cwm`, then move your files back from the backup folder.
+To undo one: `stow -D --no-folding -d wm -t ~ cwm`, then move your files back from the backup folder.
 CopyQ's theme is applied once with `copyq loadTheme ~/.config/copyq/calm.ini`.
 
 ## Session
