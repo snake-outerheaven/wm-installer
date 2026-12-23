@@ -29,7 +29,7 @@ cwm|i3|dwm) ;;
 esac
 
 # -P: physical path, the same one readlink -f returns further down
-REPO=$(cd "$(dirname "$0")" && pwd -P)
+REPO=$(CDPATH='' cd "$(dirname "$0")" && pwd -P) || exit 1
 BACKUP="$HOME/.wm-installer-backup-$(date +%Y%m%d-%H%M%S)"
 WMFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/wm"
 LOCAL="$HOME/.local"
@@ -100,7 +100,7 @@ packages() {
 
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder in the repo is a stow package
-#    the base is shared; the WM folder (cwm or i3) is added on top
+#    the base is shared; the WM folder (cwm, i3 or dwm) is added on top
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
@@ -118,31 +118,31 @@ dotfiles() {
 		for f in $(cd "$REPO/$d" && find . -type f | sed 's|^\./||'); do
 			target="$HOME/$f"
 			# already a link to the repo (even through a folder, from an old version): leave it
-			[ "$(readlink -f "$target" 2>/dev/null)" = "$REPO/$d/$f" ] && continue
+			# (an absolute link is not: stow refuses those, so it goes to the backup)
+			if [ "$(readlink -f "$target" 2>/dev/null)" = "$REPO/$d/$f" ]; then
+				case "$(readlink "$target")" in /*) ;; *) continue ;; esac
+			fi
 			if [ -e "$target" ] || [ -L "$target" ]; then
 				msg "backup: ~/$f"
-				run mkdir -p "$BACKUP/$(dirname "$f")"
-				run mv "$target" "$BACKUP/$f"
+				run mkdir -p "$BACKUP/$(dirname "$f")" &&
+				    run mv "$target" "$BACKUP/$f" || continue
 				MOVED=$((MOVED + 1))
 				MOVEDLIST="$MOVEDLIST $f"
 			fi
 		done
 	done
 	msg "dotfiles: $DOTS"
-	# shellcheck disable=SC2086 # $DOTS is the list of stow packages
+	# stow checks every package before it changes anything
+	# shellcheck disable=SC2086 # $DOTS and $ignore are lists
 	if [ "$DRYRUN" -eq 1 ]; then
-		# with a backup pending, stow -n would report a conflict on what would be moved
-		if [ "$MOVED" -eq 0 ]; then
-			stow -n --no-folding -d "$REPO" -t "$HOME" $DOTS
-		else
-			printf '    [dry run] stow --no-folding %s (after the backup)\n' "$DOTS"
-		fi
-	elif stow -n --no-folding -d "$REPO" -t "$HOME" $DOTS; then
-		stow --no-folding -d "$REPO" -t "$HOME" $DOTS || { warn "stow failed"; FAILED="$FAILED (dotfiles)"; }
-	else
-		# conflict: stow would apply nothing, so put the files back
-		warn "stow reported a conflict: nothing was applied, putting your files back"
+		ignore=""	# what would be in the backup by then is not a conflict
+		for f in $MOVEDLIST; do ignore="$ignore --ignore=$f"; done
+		stow -n --no-folding $ignore -d "$REPO" -t "$HOME" $DOTS ||
+		    { warn "stow would refuse: see above"; FAILED="$FAILED (dotfiles)"; }
+	elif ! stow --no-folding -d "$REPO" -t "$HOME" $DOTS; then
+		warn "stow failed: putting your files back"
 		for f in $MOVEDLIST; do
+			rm -f "$HOME/$f"	# the link, if stow got that far
 			mv "$BACKUP/$f" "$HOME/$f"
 		done
 		find "$BACKUP" -type d -empty -delete 2>/dev/null
