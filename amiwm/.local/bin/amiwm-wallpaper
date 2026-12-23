@@ -1,22 +1,42 @@
 #!/bin/sh
-# amiwm-wallpaper - puts a picture on the amiwm backdrop
-# amiwm covers the root with its own window ("Workbench" in ~/.amiwmrc), so feh would
-# paint behind it. ~/.xinitrc starts this, before amiwm: it waits for the window.
+# amiwm-wallpaper - puts a picture on the amiwm screens
+# amiwm covers the root with one window per Screen line of ~/.amiwmrc ("Workbench",
+# "Workbench II"...), so feh would paint behind them. ~/.xinitrc starts this, before
+# amiwm: it waits for the windows.
 #
-# Usage:  amiwm-wallpaper [image]    default: ~/.wallpaper.png, else the one that comes with it
+# Usage:  amiwm-wallpaper                  each screen gets its own:
+#                                          1: ~/.wallpaper.png, else the installer's; 2 to 4: ~/.local/share/amiwm
+#         amiwm-wallpaper image [screen]   that image, on screen 1 or the one you say
 
-img=${1:-$HOME/.wallpaper.png}
-[ -f "$img" ] || img="$HOME/.local/share/wm-installer/wallpaper.png"
-command -v display >/dev/null || exit 1	# ImageMagick
+share="$HOME/.local/share"
+command -v display >/dev/null || { echo "ImageMagick is missing" >&2; exit 1; }
+
+screens() {	# the window of each screen, in the order I, II, III...
+	xwininfo -root -children 2>/dev/null |
+	    awk '/"Workbench( [IVX]+)?"/ { n = split($0, q, "\""); print q[2] "\t" $1 }' |
+	    sort | cut -f2
+}
 
 n=0
-while [ "$n" -lt 20 ]; do
-	win=$(xwininfo -root -children 2>/dev/null | awk '/"Workbench"/ { print $1; exit }')
-	if [ -n "$win" ]; then
-		size=$(xdpyinfo | awk '/dimensions:/ { print $2; exit }')
-		exec display -window "$win" -resize "$size!" "$img"
-	fi
+until [ -n "$(screens)" ]; do
 	n=$((n + 1))
+	[ "$n" -lt 20 ] || { echo "no amiwm screen found" >&2; exit 1; }
 	sleep 1
 done
-exit 1
+size=$(xdpyinfo | awk '/dimensions:/ { print $2; exit }')
+
+i=0
+for win in $(screens); do
+	i=$((i + 1))
+	if [ $# -gt 0 ]; then
+		[ "$i" = "${2:-1}" ] || continue
+		img=$1
+	elif [ "$i" -eq 1 ]; then
+		img="$HOME/.wallpaper.png"
+		[ -f "$img" ] || img="$share/wm-installer/wallpaper.png"
+	else
+		img="$share/amiwm/$i.png"
+	fi
+	[ -f "$img" ] || { [ $# -eq 0 ] && continue; echo "$img: not found" >&2; exit 1; }
+	display -window "$win" -resize "$size!" "$img"
+done

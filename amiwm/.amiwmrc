@@ -1,6 +1,6 @@
 # ~/.amiwmrc - amiwm: an Amiga Workbench look in Gruvbox dark (stowed by wm-installer)
-# The OpenBSD port ships no Keyboard or Background module, so there are no global keys,
-# and ~/.local/bin/amiwm-wallpaper sets the picture.
+# The OpenBSD port ships no Keyboard or Background module, so the global keys
+# are in ~/.xbindkeysrc and ~/.local/bin/amiwm-wallpaper sets the pictures.
 
 # fonts: core X fonts from base, no package needed
 ScreenFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
@@ -24,7 +24,12 @@ Focus Sloppy
 TitleBarClock Yes
 TitleClockFormat 30 "%d/%m  %H:%M"
 
+# workspaces: the button at the right end of the top bar goes to the next one,
+# and a new window opens in the one you are looking at
 Screen "Workbench"
+Screen "Workbench II"
+Screen "Workbench III"
+Screen "Workbench IV"
 
 # Tools menu: hold the right button on the top bar.
 # The letters work with Alt after a click on the backdrop (programs keep Alt to themselves).
@@ -41,3 +46,5 @@ ToolItem "Volume" {
 }
 ToolItem "Screenshot" "scrot -d 1 -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'" "P"
 ToolItem "Lock"       "/usr/local/bin/i3lock -c 282828" "L"
+ToolItem Separator
+ToolItem "End session" "pkill -x amiwm" ""

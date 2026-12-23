@@ -1,0 +1,37 @@
+# ~/.xbindkeysrc - global keys for amiwm, which has none (the same ones as in ~/.cwmrc)
+# ~/.xinitrc starts xbindkeys only with amiwm. After editing: `pkill -HUP xbindkeys`.
+# Mod4 is Super.
+
+# programs
+"alacritty"
+  Mod4 + Return
+"firefox"
+  Mod4 + w
+"alacritty -e ranger"
+  Mod4 + e
+"alacritty -e cmus"
+  Mod4 + o
+"copyq toggle"
+  Mod4 + v
+
+# session
+"/usr/local/bin/i3lock -c 282828"
+  Mod4 + Shift + x
+"scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'"
+  Print
+"scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'"
+  Mod4 + Print
+
+# volume and brightness
+"sndioctl -q output.level=+0.1"
+  XF86AudioRaiseVolume
+"sndioctl -q output.level=-0.1"
+  XF86AudioLowerVolume
+"sndioctl -q output.mute=!"
+  XF86AudioMute
+"sndioctl -q input.mute=!"
+  XF86AudioMicMute
+"xbacklight -inc 10"
+  XF86MonBrightnessUp
+"xbacklight -dec 10"
+  XF86MonBrightnessDown

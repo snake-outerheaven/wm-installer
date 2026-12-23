@@ -29,6 +29,7 @@ esac
 # (amiwm has its own window over the root: see ~/.local/bin/amiwm-wallpaper)
 if [ "$wm" = amiwm ]; then
 	amiwm-wallpaper &
+	command -v xbindkeys >/dev/null && xbindkeys	# global keys; it goes to the background
 elif command -v feh >/dev/null && [ -f "$HOME/.fehbg" ]; then
 	sh "$HOME/.fehbg"
 elif command -v feh >/dev/null && [ -f "$HOME/.wallpaper.png" ]; then

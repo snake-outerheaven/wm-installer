@@ -4,7 +4,7 @@ An OpenBSD desktop with a choice of three window managers on one shared base:
 
 - **cwm**, floating (from base): no bar, no compositor, every key in `~/.cwmrc`.
 - **i3**, tiling: the stock OpenBSD i3 config with minimal changes, and a minimal i3status bar at the top.
-- **amiwm**, floating: an Amiga Workbench look, driven by menus and the mouse; built from ports.
+- **amiwm**, floating: an Amiga Workbench look, driven by menus and the mouse, with four screens; built from ports.
 
 Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`).
 The main terminal is Alacritty (`~/.config/alacritty/alacritty.toml`), with the 16 Gruvbox dark ANSI colors; xterm stays as a fallback with the same palette.
@@ -39,7 +39,7 @@ To update: `git pull`, then run the installer again with your WM.
 |---|---|
 | Session | `alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
 | i3 only | `i3 i3status dmenu` |
-| amiwm only | `ImageMagick` (wallpaper); amiwm is built from ports |
+| amiwm only | `ImageMagick` (wallpaper) and `xbindkeys` (global keys); amiwm is built from ports |
 | Fonts | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (accents, CJK and emoji in Firefox) |
 | Theme | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice` |
@@ -57,7 +57,7 @@ Each folder is a stow package. The base is shared; one folder per window manager
 |---|---|---|
 | `cwm` | `~/.cwmrc` | cwm: look, groups, menus and **every key** |
 | `i3` | `~/.config/i3/config`, `~/.config/i3status/config` | i3 and its bar |
-| `amiwm` | `~/.amiwmrc`, `~/.local/bin/amiwm-wallpaper` | Look, Tools menu and wallpaper |
+| `amiwm` | `~/.amiwmrc`, `~/.xbindkeysrc`, `~/.local/bin/amiwm-wallpaper`, `~/.local/share/amiwm/` | Look, Tools menu, global keys and wallpapers |
 | `alacritty` | `~/.config/alacritty/alacritty.toml` | The main terminal (Gruvbox dark, Ctrl+Shift+C/V copy and paste) |
 | `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources`, the default wallpaper | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
 | `dunst` | `~/.config/dunst/dunstrc` | Notifications |
@@ -166,11 +166,18 @@ applies the dotfiles anyway, and the session starts cwm until amiwm is there.
 
 | Do this | Result |
 |---|---|
-| Hold the right button on the top bar | Menus; ours is **Tools** (terminal, Firefox, files, music, clipboard, volume, screenshot, lock) |
+| Hold the right button on the top bar | Menus; ours is **Tools** (terminal, Firefox, files, music, clipboard, volume, screenshot, lock, end session) |
 | Click the backdrop, then `Alt` + the letter in the menu | The same, by keyboard |
+| Click the button at the right end of the top bar | Next screen: Workbench, II, III, IV (new windows open in the one in front) |
 | Drag the title bar / the bottom right corner | Move / resize |
-| Workbench > Quit | End the session |
+| Tools > End session | Closes everything and ends the session |
 
-The port has no Keyboard module, so there are no global keys: volume, brightness and Print keys do nothing here.
-The wallpaper is `~/.wallpaper.png` if present, else the one in the repo; `~/.fehbg` is not used, because
-amiwm covers the root window. Try another with `amiwm-wallpaper image`.
+**Window** and **Icons** in the top bar do nothing: amiwm draws the Amiga menus but does not implement them.
+**Workbench** (Execute Command, Quit) may not answer either, depending on the version; use **Tools**.
+
+The port has no Keyboard module, so xbindkeys does the global keys, with the same ones as cwm:
+`Super+Enter` terminal, `Super+w/e/o/v` Firefox, ranger, cmus and CopyQ, `Super+Shift+x` lock, `Print` / `Super+Print`,
+volume and brightness. No key changes the screen: that is the mouse only.
+
+amiwm covers the root window, so `~/.fehbg` is not used. The first screen shows `~/.wallpaper.png` if present, else the
+installer's; the others, `~/.local/share/amiwm/2.png` to `4.png`. To try one: `amiwm-wallpaper image [screen]`.

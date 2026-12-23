@@ -16,6 +16,7 @@ stop() { [ -z "$PIDS" ] || kill $PIDS 2>/dev/null; PIDS=""; }
 trap 'stop; rm -rf "$T"' EXIT
 trap 'exit 1' HUP INT TERM
 unset XDG_CONFIG_HOME XAUTHORITY
+# (xbindkeys is the real one, when installed)
 export DISPLAY="${TEST_DISPLAY:-:93}" DBUS_SESSION_BUS_ADDRESS=none
 FAILS=0
 
@@ -38,6 +39,12 @@ visible() { xwininfo -name "$1" 2>/dev/null | grep -q 'Map State: IsViewable'; }
 framed() { xwininfo -name "$1" -tree 2>/dev/null | grep 'Parent window id' | grep -qv 'root window'; }
 colors() { [ "$(import -window root "$T/s.png" && identify -format %k "$T/s.png")" -gt 20 ]; }
 paper() { grep -q "/$1\$" "$HOME/feh" 2>/dev/null; }
+same() { [ "$1" = "$2" ]; }
+screen_of() {	# the name of the amiwm screen that holds the window $1
+	xwininfo -root -tree | awk -v w="\"$1\"" 'match($0, /"Workbench[ IVX]*"/) { s = substr($0, RSTART + 1, RLENGTH - 2) }
+	    index($0, w) { print s; exit }'
+}
+ended() { ! running amiwm; }
 terminal() { [ -s "$HOME/terminal" ]; }
 
 session() {	# $1 = what is written as the choice, $2 = the WM that must run, the rest = stow packages
@@ -61,17 +68,32 @@ for wm in ${1:-cwm i3 amiwm}; do
 		if command -v display >/dev/null && command -v import >/dev/null; then
 			check "amiwm: the wallpaper is on the backdrop" waitfor colors
 		else echo "skip  amiwm wallpaper (no ImageMagick)"; fi
+		check "amiwm: four screens" same "$(xwininfo -root -children | grep -c '"Workbench')" 4
 		if command -v xdotool >/dev/null; then
 			# Tools menu, first item of ours (the second line)
 			xdotool mousemove 300 8 mousedown 3; sleep 1
 			xdotool mousemove 250 8; sleep 1
 			xdotool mousemove 260 42; sleep 1; xdotool mouseup 3
 			check "amiwm: Tools > Terminal starts it" waitfor terminal
+			if command -v xbindkeys >/dev/null; then
+				rm -f "$HOME/terminal"; xdotool key super+Return
+				check "amiwm: Super+Enter starts the terminal" waitfor terminal
+			else echo "skip  amiwm keys (no xbindkeys)"; fi
+			xdotool mousemove 1268 8 click 1; sleep 1
+			xterm -T second -e sleep 60 & PIDS="$! $PIDS"
+			waitfor visible second
+			check "amiwm: the bar button changes the screen" same "$(screen_of second)" "Workbench II"
+			check "amiwm: still running" running amiwm
+			# Tools menu, last item
+			xdotool mousemove 300 8 mousedown 3; sleep 1
+			xdotool mousemove 250 8; sleep 1
+			xdotool mousemove 260 184; sleep 1; xdotool mouseup 3; sleep 2
+			check "amiwm: Tools > End session ends it" ended
 		else echo "skip  amiwm menu (no xdotool)"; fi
 	else
 		check "$wm: the default wallpaper is set" waitfor paper share/wm-installer/wallpaper.png
 	fi
-	check "$wm: still running" running "$wm"
+	[ "$wm" = amiwm ] || check "$wm: still running" running "$wm"
 	grep -iE 'syntax|parse|unknown|no such' "$HOME/log" && { echo "FAIL  $wm: errors in the log"; FAILS=$((FAILS + 1)); }
 	stop; sleep 1
 done

@@ -65,7 +65,7 @@ P_EXTRAS="vim fastfetch curl lsblk"
 case "$WM" in
 i3)  P_WM="i3 i3status dmenu" ;;
 cwm) P_WM="" ;;
-amiwm) P_WM="ImageMagick" ;;	# for the wallpaper; amiwm itself comes from port()
+amiwm) P_WM="ImageMagick xbindkeys" ;;	# wallpaper and global keys; amiwm itself comes from port()
 esac
 
 FAILED=""
