@@ -10,6 +10,7 @@ INTERVAL=5
 
 # --- battery -----------------------------------------------------------------
 battery_pct() {
+	[ "$(apm -b 2>/dev/null)" = 4 ] && return	# 4 = no battery; apm -l would say 0
 	pct=$(apm -l 2>/dev/null)
 	case "$pct" in ''|*[!0-9]*) pct= ;; esac
 	# apm with no answer or "unknown" (255): compute it from the ACPI sensors
@@ -124,7 +125,7 @@ while :; do
 	now=$(cp_time)
 	bat=$(battery_pct)
 	warn_battery "$bat"
-	xsetroot -name "$(line "$(cpu_pct "$before" "$now")" "$bat")"
+	xsetroot -name "$(line "$(cpu_pct "$before" "$now")" "$bat")" || exit 1	# X is gone
 	before=$now
 	sleep "$INTERVAL"
 done
