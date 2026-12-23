@@ -49,6 +49,8 @@ bindsym XF86AudioRaiseVolume exec --no-startup-id sndioctl -q output.level=+0.1 
 bindsym XF86AudioLowerVolume exec --no-startup-id sndioctl -q output.level=-0.1 && $refresh_i3status
 bindsym XF86AudioMute exec --no-startup-id sndioctl -q output.mute=! && $refresh_i3status
 bindsym XF86AudioMicMute exec --no-startup-id sndioctl -q input.mute=! && $refresh_i3status
+bindsym XF86MonBrightnessUp exec --no-startup-id xbacklight -inc 10
+bindsym XF86MonBrightnessDown exec --no-startup-id xbacklight -dec 10
 
 # use these keys for focus, movement, and resize directions when reaching for
 # the arrows is not convenient
@@ -245,7 +247,7 @@ gaps inner 6
 
 # Clipboard and lock, the same keys as cwm
 bindsym $mod+v exec --no-startup-id copyq toggle
-bindsym $mod+Shift+x exec --no-startup-id i3lock -c 282828
+bindsym $mod+Shift+x exec --no-startup-id /usr/local/bin/i3lock -c 282828
 
 # Print: whole screen; Super+Print: pick an area with the mouse (scrot -s).
 # Same commands as .cwmrc: the file goes to ~/Downloads.
