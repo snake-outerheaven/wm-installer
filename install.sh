@@ -1,20 +1,23 @@
 #!/bin/sh
-# install.sh - installs the OpenBSD desktop with cwm, i3 or amiwm
+# install.sh - installs an OpenBSD desktop: one window manager or desktop on a shared base
 #
+#   sh install.sh -l        list what there is
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
-#   sh install.sh i3        the same, with i3
-#   sh install.sh amiwm     the same, with amiwm (built from /usr/ports: it has no package)
-#   sh install.sh -n i3     only show what it would do (nothing changes)
+#   sh install.sh -n cwm    only show what it would do (nothing changes)
+#
+# Each one is a folder in wm/ that describes itself in .config/wm-installer/start/NAME.KIND:
+# comment lines (about, packages, ports, wallpaper, note) and the commands that start it.
+# KIND is wm (window manager), de (desktop) or wayland (started from the console, not by X).
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
-# Run it again with the other name to switch; the other WM's files stay linked (harmless).
+# Run it again with the other name to switch; the others' files stay linked (harmless).
 #
 # Scope: packages (doas pkg_add) and files in your $HOME.
 # It does not touch /etc, doas.conf, services, network or firmware: those are yours.
 
 set -u
 
-usage() { printf 'usage: sh install.sh [-n] cwm|i3|amiwm\n' >&2; exit 2; }
+usage() { printf 'usage: sh install.sh -l | [-n] NAME   (-l lists the names)\n' >&2; exit 2; }
 
 DRYRUN=0
 if [ "${1:-}" = -n ]; then
@@ -22,14 +25,28 @@ if [ "${1:-}" = -n ]; then
 	shift
 fi
 [ $# -eq 1 ] || usage
-WM=$1
-case "$WM" in
-cwm|i3|amiwm) ;;
-*) usage ;;
-esac
 
 # -P: physical path, the same one readlink -f returns further down
 REPO=$(CDPATH='' cd "$(dirname "$0")" && pwd -P) || exit 1
+
+# the value of a "# key: value" line of a start file
+field() { sed -n "s/^# $1: *//p" "$2"; }
+
+if [ "$1" = -l ]; then
+	for f in "$REPO"/wm/*/.config/wm-installer/start/*; do
+		n=${f##*/}
+		printf '%-15s %-8s %s\n' "${n%.*}" "${n##*.}" "$(field about "$f")"
+	done
+	exit 0
+fi
+
+WM=$1
+case "$WM" in ''|-*|.*|*/*) usage ;; esac
+START=""
+for f in "$REPO/wm/$WM/.config/wm-installer/start/$WM".*; do [ -f "$f" ] && START=$f; done
+[ -n "$START" ] || usage
+KIND=${START##*.}
+
 BACKUP="$HOME/.wm-installer-backup-$(date +%Y%m%d-%H%M%S)"
 WMFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/wm"
 PORTSDIR="${PORTSDIR:-/usr/ports}"
@@ -62,11 +79,7 @@ P_FONTS="go-fonts noto-fonts noto-cjk noto-emoji"
 P_THEME="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice"
 P_EXTRAS="vim fastfetch curl lsblk"
-case "$WM" in
-i3)  P_WM="i3 i3status dmenu" ;;
-cwm) P_WM="" ;;
-amiwm) P_WM="ImageMagick xbindkeys" ;;	# wallpaper and global keys; amiwm itself comes from port()
-esac
+P_WM=$(field packages "$START")
 
 FAILED=""
 
@@ -98,62 +111,90 @@ packages() {
 	done
 }
 
-# amiwm only: its license keeps it out of the package mirrors, so build it from ports.
+# a "# ports:" line: no package on the mirrors (the license forbids it), so build it from ports.
 # Without a ports tree this only says how to get one; ~/.xinitrc starts cwm meanwhile.
 port() {
-	[ "$WM" = amiwm ] || return 0
-	pkg_info -e 'amiwm-*' >/dev/null 2>&1 && { msg "amiwm: installed"; return; }
-	if [ ! -d "$PORTSDIR/x11/amiwm" ]; then
-		warn "amiwm has no package and $PORTSDIR is missing: see https://www.openbsd.org/faq/ports/ports.html"
-		FAILED="$FAILED amiwm"
+	dir=$(field ports "$START")
+	[ -n "$dir" ] || return 0
+	pkg_info -e "${dir##*/}-*" >/dev/null 2>&1 && { msg "$dir: installed"; return; }
+	if [ ! -d "$PORTSDIR/$dir" ]; then
+		warn "$dir has no package and $PORTSDIR is missing: see https://www.openbsd.org/faq/ports/ports.html"
+		FAILED="$FAILED $dir"
 		return
 	fi
-	msg "amiwm: building it from $PORTSDIR"
-	run doas make -C "$PORTSDIR/x11/amiwm" install || { warn "amiwm did not build"; FAILED="$FAILED amiwm"; }
+	msg "$dir: building it from $PORTSDIR"
+	run doas make -C "$PORTSDIR/$dir" install || { warn "$dir did not build"; FAILED="$FAILED $dir"; }
 }
 
 # ---------------------------------------------------------------------------
-# 3. dotfiles: each folder in the repo is a stow package
-#    the base is shared; the WM folder (cwm, i3 or amiwm) is added on top
+# 3. dotfiles: each folder is a stow package: the shared base at the top of the repo, and
+#    one per window manager or desktop in wm/
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
-DOTS="$WM x11 alacritty dunst copyq gtk tmux cmus mpv zathura"
+BASE="x11 alacritty dunst copyq gtk tmux cmus mpv zathura"
+WMS=$WM		# more than one only when there are old links to renew, see renew()
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
+
+files() { (cd "$1" && find . -type f | sed 's|^\./||'); }
+
+# wm/ did not exist once, and every WM was at the top of the repo: another WM with links from
+# that time is linked again too (the old links, that point nowhere now, go to the backup)
+renew() {
+	for d in "$REPO"/wm/*; do
+		[ "${d##*/}" = "$WM" ] && continue
+		for f in $(files "$d"); do
+			[ -L "$HOME/$f" ] && [ ! -e "$HOME/$f" ] || continue
+			case "$(readlink "$HOME/$f")" in
+			*/"${REPO##*/}"/*|"${REPO##*/}"/*) WMS="$WMS ${d##*/}"; break ;;
+			esac
+		done
+	done
+}
+
+# a file of yours where a link should go is moved to the backup; nothing is deleted
+aside() {	# $1 = the package's folder
+	for f in $(files "$1"); do
+		target="$HOME/$f"
+		# already a link to the repo (even through a folder, from an old version): leave it
+		# (an absolute link is not: stow refuses those, so it goes to the backup)
+		if [ "$(readlink -f "$target" 2>/dev/null)" = "$1/$f" ]; then
+			case "$(readlink "$target")" in /*) ;; *) continue ;; esac
+		fi
+		if [ -e "$target" ] || [ -L "$target" ]; then
+			msg "backup: ~/$f"
+			run mkdir -p "$BACKUP/$(dirname "$f")" &&
+			    run mv "$target" "$BACKUP/$f" || continue
+			MOVED=$((MOVED + 1))
+			MOVEDLIST="$MOVEDLIST $f"
+		fi
+	done
+}
+
+# stow checks every package of a call before it changes anything
+# shellcheck disable=SC2086 # the lists are lists
+link() {	# $@ = more options for stow
+	stow "$@" --no-folding -d "$REPO/wm" -t "$HOME" $WMS || return 1
+	stow "$@" --no-folding -d "$REPO" -t "$HOME" $BASE && return
+	[ "$DRYRUN" -eq 1 ] || stow -D -d "$REPO/wm" -t "$HOME" $WMS
+	return 1
+}
 
 dotfiles() {
 	command -v stow >/dev/null || {
 		[ "$DRYRUN" -eq 1 ] && { msg "dotfiles: stow will be installed first"; return; }
 		warn "stow is missing: the dotfiles were not applied"; FAILED="$FAILED (dotfiles)"; return
 	}
-	# a file of yours where a link should go is moved to the backup; nothing is deleted
-	for d in $DOTS; do
-		for f in $(cd "$REPO/$d" && find . -type f | sed 's|^\./||'); do
-			target="$HOME/$f"
-			# already a link to the repo (even through a folder, from an old version): leave it
-			# (an absolute link is not: stow refuses those, so it goes to the backup)
-			if [ "$(readlink -f "$target" 2>/dev/null)" = "$REPO/$d/$f" ]; then
-				case "$(readlink "$target")" in /*) ;; *) continue ;; esac
-			fi
-			if [ -e "$target" ] || [ -L "$target" ]; then
-				msg "backup: ~/$f"
-				run mkdir -p "$BACKUP/$(dirname "$f")" &&
-				    run mv "$target" "$BACKUP/$f" || continue
-				MOVED=$((MOVED + 1))
-				MOVEDLIST="$MOVEDLIST $f"
-			fi
-		done
-	done
-	msg "dotfiles: $DOTS"
-	# stow checks every package before it changes anything
-	# shellcheck disable=SC2086 # $DOTS and $ignore are lists
+	renew
+	for d in $BASE; do aside "$REPO/$d"; done
+	for d in $WMS; do aside "$REPO/wm/$d"; done
+	msg "dotfiles: $WMS $BASE"
 	if [ "$DRYRUN" -eq 1 ]; then
-		ignore=""	# what would be in the backup by then is not a conflict
-		for f in $MOVEDLIST; do ignore="$ignore --ignore=$f"; done
-		stow -n --no-folding $ignore -d "$REPO" -t "$HOME" $DOTS ||
-		    { warn "stow would refuse: see above"; FAILED="$FAILED (dotfiles)"; }
-	elif ! stow --no-folding -d "$REPO" -t "$HOME" $DOTS; then
+		set -- -n	# what would be in the backup by then is not a conflict
+		for f in $MOVEDLIST; do set -- "$@" "--ignore=$f"; done
+		link "$@" || { warn "stow would refuse: see above"; FAILED="$FAILED (dotfiles)"; }
+	elif ! link; then
 		warn "stow failed: putting your files back"
 		for f in $MOVEDLIST; do
 			rm -f "$HOME/$f"	# the link, if stow got that far
@@ -165,10 +206,34 @@ dotfiles() {
 	fi
 }
 
+# settings that the program itself rewrites cannot be links: seed/NAME is copied once,
+# only where there is nothing yet, and is yours from then on (@HOME@ becomes your $HOME)
+seed() {
+	[ -d "$REPO/seed/$WM" ] || return 0
+	for f in $(files "$REPO/seed/$WM"); do
+		if [ -e "$HOME/$f" ] || [ -L "$HOME/$f" ]; then
+			cmp -s "$REPO/seed/$WM/$f" "$HOME/$f" || msg "settings: keeping your ~/$f"
+			continue
+		fi
+		msg "settings: ~/$f"
+		[ "$DRYRUN" -eq 1 ] && continue
+		if ! { mkdir -p "$(dirname "$HOME/$f")" && cp -p "$REPO/seed/$WM/$f" "$HOME/$f"; }; then
+			warn "could not write ~/$f"; FAILED="$FAILED (settings)"; continue
+		fi
+		if grep -q '@HOME@' "$HOME/$f"; then
+			sed "s|@HOME@|$HOME|g" "$REPO/seed/$WM/$f" >"$HOME/$f"
+		fi
+	done
+}
+
 # ---------------------------------------------------------------------------
 # 4. window manager choice: ~/.xinitrc reads this file
 # ---------------------------------------------------------------------------
 choice() {
+	if [ "$KIND" = wayland ]; then
+		msg "$WM is Wayland: ~/.xinitrc does not start it, and your X choice stays as it was"
+		return
+	fi
 	msg "window manager: $WM (in ${WMFILE#"$HOME"/})"
 	[ "$DRYRUN" -eq 1 ] && { printf '    [dry run] echo %s > %s\n' "$WM" "$WMFILE"; return; }
 	if ! { mkdir -p "$(dirname "$WMFILE")" && echo "$WM" > "$WMFILE"; }; then
@@ -202,6 +267,8 @@ summary() {
 	if [ "$DRYRUN" -eq 1 ]; then
 		msg "dry run: nothing was changed"
 	fi
+	NOTE=$(field note "$START")
+	[ -z "$NOTE" ] || msg "$WM: $NOTE (docs/$WM.md)"
 	if [ -n "$FAILED" ]; then
 		warn "not installed:$FAILED (run it again or install by hand)"
 		exit 1
@@ -213,6 +280,7 @@ checks
 packages
 port
 dotfiles
+seed
 choice
 folders
 summary

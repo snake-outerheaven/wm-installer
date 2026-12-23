@@ -1,0 +1,4 @@
+# about: manual tiling: the stock OpenBSD config with minimal changes and i3status
+# packages: i3 i3status dmenu
+command -v i3 >/dev/null || return
+exec i3

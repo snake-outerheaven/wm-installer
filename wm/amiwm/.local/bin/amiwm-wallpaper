@@ -5,10 +5,11 @@
 # amiwm: it waits for the windows.
 #
 # Usage:  amiwm-wallpaper                  each screen gets its own:
-#                                          1: ~/.wallpaper.png, else the installer's; 2 to 4: ~/.local/share/amiwm
+#                                          1: ~/.wallpaper.png, else the installer's; 2 to 4: from
+#                                          ~/.local/share/wm-installer/wallpapers
 #         amiwm-wallpaper image [screen]   that image, on screen 1 or the one you say
 
-share="$HOME/.local/share"
+share="$HOME/.local/share/wm-installer"
 command -v display >/dev/null || { echo "ImageMagick is missing" >&2; exit 1; }
 
 screens() {	# the window of each screen, in the order I, II, III...
@@ -33,9 +34,10 @@ for win in $(screens); do
 		img=$1
 	elif [ "$i" -eq 1 ]; then
 		img="$HOME/.wallpaper.png"
-		[ -f "$img" ] || img="$share/wm-installer/wallpaper.png"
+		[ -f "$img" ] || img="$share/wallpaper.png"
 	else
-		img="$share/amiwm/$i.png"
+		case $i in 2) img=14-comboio ;; 3) img=17-asteroides ;; *) img=13-desfiladeiro ;; esac
+		img="$share/wallpapers/$img.png"
 	fi
 	[ -f "$img" ] || { [ $# -eq 0 ] && continue; echo "$img: not found" >&2; exit 1; }
 	display -window "$win" -resize "$size!" "$img"

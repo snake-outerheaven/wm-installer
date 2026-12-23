@@ -17,7 +17,7 @@ fake() { printf '#!/bin/sh\n%s\n' "$2" >"$T/bin/$1"; chmod +x "$T/bin/$1"; }
 fake uname 'echo OpenBSD'
 fake id 'echo 1000'
 fake doas '"$@"'
-fake make 'case "$*" in *x11/amiwm*) echo amiwm-0.22.2 >>"$PKGS" ;; esac'
+fake make 'echo "${2##*/}-1.0" >>"$PKGS"'
 fake xdg-user-dirs-update 'exit 0'
 fake pkg_add 'for p; do [ "$p" = "${BADPKG:-}" ] || echo "$p-1.0" >>"$PKGS"; done'
 fake pkg_info 'while read -r l; do case "$l" in $2) exit 0 ;; esac; done <"$PKGS"; exit 1'
@@ -52,7 +52,7 @@ check "install over existing files" rc 0 cwm
 check "the old file is in the backup" same "$(saved .cwmrc)" mine
 check "the link is in place" test -L "$HOME/.cwmrc"
 
-new; ln -s "$T/re po/cwm/.cwmrc" "$HOME/.cwmrc"
+new; ln -s "$T/re po/wm/cwm/.cwmrc" "$HOME/.cwmrc"
 check "absolute link into the repo" rc 0 cwm
 
 new; mkdir "$HOME/.config"; echo file >"$HOME/.config/mpv"; echo mine >"$HOME/.cwmrc"
@@ -75,8 +75,56 @@ check "amiwm from ports" rc 0 amiwm
 check "second run does not build again" rc 0 amiwm
 check "only one build" same "$(grep -c amiwm "$PKGS")" 1
 
-for args in "" dwm -n "cwm i3"; do
+for args in "" dwm -n "cwm i3" -x ../x11 .; do
 	# shellcheck disable=SC2086 # split on purpose
 	check "usage error: '$args'" rc 2 $args
 done
+# upgrade from the time when each WM was at the top of the repo
+new; mkdir -p "$HOME/.config/i3"
+ln -s "../re po/cwm/.cwmrc" "$HOME/.cwmrc"
+ln -s "../../../re po/i3/.config/i3/config" "$HOME/.config/i3/config"
+before=$(state)
+check "old links: dry run" rc 0 -n cwm
+check "old links: dry run changes nothing" same "$before" "$(state)"
+check "old links: install" rc 0 cwm
+check "old links: this WM's are renewed" test -e "$HOME/.cwmrc"
+check "old links: the other WM's too" test -e "$HOME/.config/i3/config"
+
+# a conflict in the base, after the WM's own files were linked
+new; mkdir "$HOME/.config"; echo file >"$HOME/.config/zathura"
+check "conflict in the base fails" rc 1 i3
+check "conflict in the base leaves no links" same "$(find "$HOME" -type l)" ""
+
+# every window manager and desktop: its description, and one after the other in the same $HOME
+new; inst -l; names=$(awk '{ print $1 ":" $2 }' "$T/out")
+check "-l lists them" test -n "$names"
+for x in $names; do
+	n=${x%:*} kind=${x#*:} p="$T/re po/wm/${x%:*}" s="$T/re po/seed/${x%:*}"
+	start="$p/.config/wm-installer/start/$n.$kind"
+	field() { sed -n "s/^# $1: *//p" "$start"; }
+	case "$kind" in wm|de|wayland) ;; *) check "$n: the kind is wm, de or wayland" false ;; esac
+	check "$n: about" test -n "$(field about)"
+	check "$n: start file syntax" sh -n "$start"
+	check "$n: docs/$n.md" test -s "$T/re po/docs/$n.md"
+	w=$(field wallpaper)
+	[ -z "$w" ] || check "$n: wallpaper $w" test -f "$T/re po/x11/.local/share/wm-installer/wallpapers/$w.png"
+	check "$n: no paths of another machine" same "$(grep -rIlE '/home/|/usr/share/|/usr/bin/' "$p" "$s" 2>/dev/null)" ""
+	check "$n: no spaces in file names" same "$(cd "$T/re po" && find "wm/$n" "seed/$n" -name '* *' 2>/dev/null)" ""
+	: >"$PKGS"; [ -z "$(field ports)" ] || mkdir -p "$PORTSDIR/$(field ports)"
+	last=$(cat "$HOME/.config/wm-installer/wm" 2>/dev/null)
+	check "$n: dry run" rc 0 -n "$n"
+	check "$n: install" rc 0 "$n"
+	[ "$kind" = wayland ] || last=$n
+	check "$n: choice" same "$(cat "$HOME/.config/wm-installer/wm" 2>/dev/null)" "$last"
+	# shellcheck disable=SC2046 # a list
+	check "$n: packages" sh -c 'for p; do grep -q "^$p-" "$PKGS" || exit 1; done' sh $(field packages)
+	before=$(state)
+	check "$n: second run" rc 0 "$n"
+	check "$n: second run changes nothing" same "$before" "$(state)"
+done
+check "no file belongs to two packages" same "$(cd "$T/re po" && for d in wm/* seed/* x11 alacritty dunst copyq gtk tmux cmus mpv zathura; do
+	[ -d "$d" ] && (cd "$d" && find . -type f); done | sort | uniq -d)" ""
+check "nothing of ours was backed up" same "$(ls -d "$HOME"/.wm-installer-backup-* 2>/dev/null)" ""
+check "the settings have no @HOME@ left" same "$(grep -rl '@HOME@' "$HOME"/.[a-z]* 2>/dev/null | grep -v wm-installer)" ""
+
 [ "$FAILS" -eq 0 ] || { echo "$FAILS failed" >&2; exit 1; }

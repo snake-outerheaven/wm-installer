@@ -1,0 +1,3 @@
+# about: floating, from base: no bar, every key in ~/.cwmrc
+command -v cwm >/dev/null || return
+exec cwm
