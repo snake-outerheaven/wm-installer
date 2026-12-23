@@ -1,5 +1,7 @@
 /* See LICENSE file for copyright and license details. */
 
+#include <X11/XF86keysym.h>
+
 /* appearance */
 static const unsigned int borderpx  = 1;        /* border pixel of windows */
 static const unsigned int snap      = 32;       /* snap pixel */
@@ -8,20 +10,20 @@ static const unsigned int systrayspacing = 2;   /* space between icons */
 static const int systraypinningfailfirst = 1;   /* if pinning fails: 1 first monitor, 0 last */
 static const int showsystray        = 1;        /* 0: no system tray */
 static const int swallowfloating    = 0;        /* 1 means swallow floating windows by default */
-static const unsigned int gappih    = 20;       /* horiz inner gap between windows */
-static const unsigned int gappiv    = 10;       /* vert inner gap between windows */
-static const unsigned int gappoh    = 10;       /* horiz outer gap between windows and screen edge */
-static const unsigned int gappov    = 30;       /* vert outer gap between windows and screen edge */
+static const unsigned int gappih    = 6;        /* horiz inner gap between windows */
+static const unsigned int gappiv    = 6;        /* vert inner gap between windows */
+static const unsigned int gappoh    = 6;        /* horiz outer gap between windows and screen edge */
+static const unsigned int gappov    = 6;        /* vert outer gap between windows and screen edge */
 static       int smartgaps          = 0;        /* 1 means no outer gap when there is only one window */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
-static const char *fonts[]          = { "monospace:size=10" };
-static const char dmenufont[]       = "monospace:size=10";
-static const char col_gray1[]       = "#222222";
-static const char col_gray2[]       = "#444444";
-static const char col_gray3[]       = "#bbbbbb";
-static const char col_gray4[]       = "#eeeeee";
-static const char col_cyan[]        = "#005577";
+static const char *fonts[]          = { "Go Mono:size=11" };
+static const char dmenufont[]       = "Go Mono:size=11";
+static const char col_gray1[]       = "#282828";
+static const char col_gray2[]       = "#504945";
+static const char col_gray3[]       = "#ebdbb2";
+static const char col_gray4[]       = "#282828";
+static const char col_cyan[]        = "#d79921";   /* accent (Gruvbox yellow) */
 static const char *colors[][3]      = {
 	/*               fg         bg         border   */
 	[SchemeNorm] = { col_gray3, col_gray1, col_gray2 },
@@ -93,29 +95,23 @@ static const char *browsercmd[] = { "firefox", NULL };
 static const char *filescmd[]   = { "alacritty", "-e", "ranger", NULL };
 static const char *clipcmd[]    = { "copyq", "toggle", NULL };
 
-/* scripts do dwm-config: instalados pelo install.sh fora do $HOME, como o dwm e o st */
-#define LIBEXEC "/usr/local/libexec/dwm-config/"
-#define SHARE   "/usr/local/share/dwm-config/"
-
-/* print, lock, volume and brightness */
-static const char *printcmd[]  = { LIBEXEC "printar", NULL };
-static const char *printacmd[] = { LIBEXEC "printar", "-s", NULL };
-static const char *lockcmd[]   = { "/usr/local/bin/i3lock", "-c", "2e3436", NULL };
-static const char *volup[]     = { LIBEXEC "midia", "vol+", NULL };
-static const char *voldown[]   = { LIBEXEC "midia", "vol-", NULL };
-static const char *volmute[]   = { LIBEXEC "midia", "mudo", NULL };
-static const char *luzup[]     = { LIBEXEC "midia", "luz+", NULL };
-static const char *luzdown[]   = { LIBEXEC "midia", "luz-", NULL };
+/* print, lock, volume and brightness: the same commands as .cwmrc and the i3 config */
+static const char *printcmd[]  = { "scrot", "-e", "mkdir -p ~/Downloads && mv $f ~/Downloads/", NULL };
+static const char *printacmd[] = { "scrot", "-s", "-e", "mkdir -p ~/Downloads && mv $f ~/Downloads/", NULL };
+static const char *lockcmd[]   = { "/usr/local/bin/i3lock", "-c", "282828", NULL };
+static const char *volup[]     = { "sndioctl", "-q", "output.level=+0.1", NULL };
+static const char *voldown[]   = { "sndioctl", "-q", "output.level=-0.1", NULL };
+static const char *volmute[]   = { "sndioctl", "-q", "output.mute=!", NULL };
+static const char *micmute[]   = { "sndioctl", "-q", "input.mute=!", NULL };
+static const char *luzup[]     = { "xbacklight", "-inc", "10", NULL };
+static const char *luzdown[]   = { "xbacklight", "-dec", "10", NULL };
 
 /* autostart: dwm starts these when it starts and stops them when it quits.
  * One command per line, each ending in NULL; the list ends with another NULL.
- * A program that is not installed is skipped. */
+ * A program that is not installed is skipped. dunst, copyq and the auto lock
+ * start from ~/.xinitrc, shared with cwm and i3; dwm-status is in ~/.local/bin. */
 static const char *const autostart[] = {
-	LIBEXEC "dwm-status", NULL,
-	"dunst", "-config", SHARE "dunstrc", NULL,
-	"copyq", NULL,
-	/* lock after 5 idle minutes; -no = no lock corner; SIGUSR1 locks at once */
-	"xidle", "-no", "-timeout", "300", "-program", "/usr/local/bin/i3lock -c 2e3436", NULL,
+	"dwm-status", NULL,
 	NULL
 };
 
@@ -128,6 +124,15 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_w,      spawn,          {.v = browsercmd } },
 	{ MODKEY,                       XK_e,      spawn,          {.v = filescmd } },
 	{ MODKEY,                       XK_v,      spawn,          {.v = clipcmd } },
+	{ 0,                            XK_Print,  spawn,          {.v = printcmd } },
+	{ MODKEY,                       XK_Print,  spawn,          {.v = printacmd } },
+	{ MODKEY|ShiftMask,             XK_x,      spawn,          {.v = lockcmd } },
+	{ 0,              XF86XK_AudioRaiseVolume, spawn,          {.v = volup } },
+	{ 0,              XF86XK_AudioLowerVolume, spawn,          {.v = voldown } },
+	{ 0,              XF86XK_AudioMute,        spawn,          {.v = volmute } },
+	{ 0,              XF86XK_AudioMicMute,     spawn,          {.v = micmute } },
+	{ 0,              XF86XK_MonBrightnessUp,  spawn,          {.v = luzup } },
+	{ 0,              XF86XK_MonBrightnessDown,spawn,          {.v = luzdown } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
 	{ MODKEY,                       XK_k,      focusstack,     {.i = -1 } },
@@ -161,6 +166,9 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_m,      setlayout,      {.v = &layouts[1]} },
 	{ MODKEY,                       XK_space,  setlayout,      {0} },
 	{ MODKEY|ShiftMask,             XK_space,  togglefloating, {0} },
+	/* cyclelayouts: cycle through the 14 layouts */
+	{ MODKEY|ControlMask,           XK_comma,  cyclelayout,    {.i = -1 } },
+	{ MODKEY|ControlMask,           XK_period, cyclelayout,    {.i = +1 } },
 	{ MODKEY,                       XK_y,      togglefullscreen, {0} },
 	{ MODKEY,                       XK_0,      view,           {.ui = ~0 } },
 	{ MODKEY|ShiftMask,             XK_0,      tag,            {.ui = ~0 } },
@@ -168,8 +176,6 @@ static const Key keys[] = {
 	{ MODKEY,                       XK_period, focusmon,       {.i = +1 } },
 	{ MODKEY|ShiftMask,             XK_comma,  tagmon,         {.i = -1 } },
 	{ MODKEY|ShiftMask,             XK_period, tagmon,         {.i = +1 } },
-	{ MODKEY|ControlMask,           XK_comma,  cyclelayout,    {.i = -1 } },
-	{ MODKEY|ControlMask,           XK_period, cyclelayout,    {.i = +1 } },
 	TAGKEYS(                        XK_1,                      0)
 	TAGKEYS(                        XK_2,                      1)
 	TAGKEYS(                        XK_3,                      2)
