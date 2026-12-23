@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Brightness down
-Exec=xbacklight -dec 10
-X-KDE-GlobalAccel-CommandShortcut=true
-X-KDE-Shortcuts=Monitor Brightness Down
-NoDisplay=true

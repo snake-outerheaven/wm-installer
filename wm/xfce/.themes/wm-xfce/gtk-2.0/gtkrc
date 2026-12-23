@@ -1,7 +1,0 @@
-# Gruvbox dark for GTK2 programs
-style "gruvbox" {
-  bg[NORMAL] = "#282828"  bg[PRELIGHT] = "#504945"  bg[ACTIVE] = "#3c3836"  bg[SELECTED] = "#d79921"
-  fg[NORMAL] = "#ebdbb2"  fg[PRELIGHT] = "#ebdbb2"  fg[ACTIVE] = "#ebdbb2"  fg[SELECTED] = "#282828"
-  base[NORMAL] = "#282828"  base[SELECTED] = "#d79921"  text[NORMAL] = "#ebdbb2"  text[SELECTED] = "#282828"
-}
-class "GtkWidget" style "gruvbox"

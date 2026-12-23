@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Clipboard (copyq)
-Exec=copyq toggle
-X-KDE-GlobalAccel-CommandShortcut=true
-X-KDE-Shortcuts=Meta+V
-NoDisplay=true

@@ -1,5 +1,5 @@
 #!/bin/sh
-# install.sh - installs an OpenBSD desktop: one window manager or desktop on a shared base
+# install.sh - installs an OpenBSD desktop: one window manager on a shared base
 #
 #   sh install.sh -l        list what there is
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
@@ -7,7 +7,7 @@
 #
 # Each one is a folder in wm/ that describes itself in .config/wm-installer/start/NAME.KIND:
 # comment lines (about, packages, ports, wallpaper, note) and the commands that start it.
-# KIND is wm (window manager), de (desktop) or wayland (started from the console, not by X).
+# KIND is wm (X11) or wayland (started from the console, not by X).
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
 # Run it again with the other name to switch; the others' files stay linked (harmless).
@@ -128,7 +128,7 @@ port() {
 
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder is a stow package: the shared base at the top of the repo, and
-#    one per window manager or desktop in wm/
+#    one per window manager in wm/
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------

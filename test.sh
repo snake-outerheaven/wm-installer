@@ -135,24 +135,19 @@ mv "$wm" "$wm.off"; check "no choice starts cwm" same "$(start)" cwm
 echo 'echo mine >"$HOME/feh"' >"$HOME/.fehbg"; start >/dev/null
 check "~/.fehbg wins" same "$(cat "$HOME/feh")" mine
 
-# a desktop's start file runs before the rest of ~/.xinitrc, but can use wallpaper()
-new; inst cwm
-fake feh 'for a; do :; done; echo "$a" >"$HOME/feh"'
-fake xrdb 'exit 0'
-s="$HOME/.config/wm-installer/start"; echo fake >"$HOME/.config/wm-installer/wm"
-printf '# wallpaper: 03-dunas\nwallpaper\necho de >"$HOME/ran"\nexit 0\n' >"$s/fake.de"
-sh "$HOME/.xinitrc" >/dev/null 2>&1
-check "a desktop starts from its .de file" same "$(cat "$HOME/ran" 2>/dev/null)" de
-check "a desktop can set its wallpaper" grep -q 'wallpapers/03-dunas.png' "$HOME/feh"
+# the start file can call wallpaper(), and names its image
+printf '# wallpaper: 03-dunas\nwallpaper\nexec cwm\n' >"$HOME/.config/wm-installer/start/fake.wm"
+mv "$HOME/.fehbg" "$HOME/fehbg.off"; echo fake >"$wm"; start >/dev/null
+check "the wallpaper of the start file" grep -q 'wallpapers/03-dunas.png' "$HOME/feh"
 
-# every window manager and desktop: its description, and one after the other in the same $HOME
+# every window manager: its description, and one after the other in the same $HOME
 new; inst -l; names=$(awk '{ print $1 ":" $2 }' "$T/out")
 check "-l lists them" test -n "$names"
 for x in $names; do
 	n=${x%:*} kind=${x#*:} p="$T/re po/wm/${x%:*}" s="$T/re po/seed/${x%:*}"
 	start="$p/.config/wm-installer/start/$n.$kind"
 	field() { sed -n "s/^# $1: *//p" "$start"; }
-	case "$kind" in wm|de|wayland) ;; *) check "$n: the kind is wm, de or wayland" false ;; esac
+	case "$kind" in wm|wayland) ;; *) check "$n: the kind is wm or wayland" false ;; esac
 	check "$n: about" test -n "$(field about)"
 	check "$n: start file syntax" sh -n "$start"
 	check "$n: docs/$n.md" test -s "$T/re po/docs/$n.md"

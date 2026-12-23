@@ -1,4 +1,0 @@
-QDialog { background: #282828; border: 1px solid #d79921; }
-QLineEdit { background: #3c3836; color: #ebdbb2; border: 0; padding: 4px; }
-QListView { background: #282828; color: #ebdbb2; }
-QListView::item:selected { background: #d79921; color: #282828; }

@@ -1,5 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Lock screen (i3lock)
-Exec=/usr/local/bin/i3lock -c 282828
-Icon=system-lock-screen

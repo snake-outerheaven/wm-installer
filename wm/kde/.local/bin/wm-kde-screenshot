@@ -1,3 +1,0 @@
-#!/bin/sh
-# shellcheck disable=SC2016 # scrot expands $f
-exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'

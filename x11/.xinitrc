@@ -1,7 +1,7 @@
 #!/bin/sh
 # ~/.xinitrc - X session on OpenBSD (startx; xenodm's ~/.xsession reads this file)
-# Shared by all window managers and desktops. `sh install.sh NAME` writes the choice, and its
-# ~/.config/wm-installer/start/NAME.wm (or NAME.de) is read here: it ends in `exec`, or returns
+# Shared by all window managers. `sh install.sh NAME` writes the choice, and its
+# ~/.config/wm-installer/start/NAME.wm is read here: it ends in `exec`, or returns
 # if the program is not installed, and then cwm (in base) starts.
 # Every optional program is guarded: if it is missing, the session starts anyway.
 
@@ -24,7 +24,7 @@ start="$HOME/.config/wm-installer/start/${wm:-cwm}"
 # choice); without feh, plain gray. A WM that paints the root when it starts calls it again.
 wallpaper() {
 	share="$HOME/.local/share/wm-installer"
-	img="$share/wallpapers/$(sed -n 's/^# wallpaper: *//p' "$start".* 2>/dev/null).png"
+	img="$share/wallpapers/$(sed -n 's/^# wallpaper: *//p' "$start.wm" 2>/dev/null).png"
 	[ -f "$img" ] || img="$share/wallpaper.png"
 	if ! command -v feh >/dev/null; then
 		xsetroot -solid "#282828"
@@ -36,11 +36,6 @@ wallpaper() {
 		feh --no-fehbg --bg-fill "$img"
 	fi
 }
-
-# a desktop (.de) brings its own wallpaper, notifications, clipboard and lock: it starts here
-# shellcheck disable=SC1090 # chosen at run time
-[ -r "$start.de" ] && . "$start.de"
-
 wallpaper
 
 # notifications and clipboard

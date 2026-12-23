@@ -45,13 +45,8 @@ check() {	# $1 = description, the rest = a command that must succeed
 }
 waitfor() { i=0; until "$@"; do i=$((i + 1)); [ "$i" -lt 15 ] || return 1; sleep 1; done; }
 screen_up() { xdpyinfo >/dev/null 2>&1; }
-# the session's own process for a window manager; any process for a desktop
-running() {
-	case "$KIND" in
-	de) ps -A -o comm= | grep -q "^$1" ;;
-	*) case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) ;; *) return 1 ;; esac ;;
-	esac
-}
+# the session's own process: every start file ends in exec
+running() { case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) ;; *) return 1 ;; esac; }
 visible() { xwininfo -name "$1" 2>/dev/null | grep -q 'Map State: IsViewable'; }
 framed() { xwininfo -name "$1" -tree 2>/dev/null | grep 'Parent window id' | grep -qv 'root window'; }
 colors() { [ "$(import -window root "$T/s.png" && identify -format %k "$T/s.png")" -gt 20 ]; }
@@ -70,11 +65,8 @@ session() {	# $1 = the name; $2 = the process that must run
 	fi
 	Xvfb "$DISPLAY" -screen 0 1280x720x24 -noreset >/dev/null 2>&1 & PIDS=$!
 	waitfor screen_up || { echo "FAIL  Xvfb did not start on $DISPLAY"; exit 2; }
-	# a desktop gets a D-Bus of its own, that ends with the screen
-	if [ "$KIND" = de ]; then unset DBUS_SESSION_BUS_ADDRESS; else export DBUS_SESSION_BUS_ADDRESS=none; fi
 	sh "$HOME/.xinitrc" >"$HOME/log" 2>&1 & SESSION=$!; PIDS="$SESSION $PIDS"
 	check "$1: ~/.xinitrc runs $2" waitfor running "$2"
-	[ "$KIND" = wm ] || sleep 8
 	xterm -T probe -e sleep 90 & PIDS="$! $PIDS"
 	check "$1: a window opens" waitfor visible probe
 }
@@ -83,8 +75,7 @@ session() {	# $1 = the name; $2 = the process that must run
 for name; do
 	START=$(echo "$SRC/wm/$name/.config/wm-installer/start/$name".*)
 	[ -f "$START" ] || { echo "FAIL  $name: there is no such name"; FAILS=$((FAILS + 1)); continue; }
-	KIND=${START##*.}
-	if [ "$KIND" = wayland ]; then	# X cannot run it: its test is a program of its own
+	if [ "${START##*.}" = wayland ]; then	# X cannot run it: its test is a program of its own
 		check "$name: tests/$name.sh" sh "$SRC/tests/$name.sh"
 		continue
 	fi
@@ -97,7 +88,7 @@ for name; do
 	[ -f "$SRC/tests/$name.sh" ] && . "$SRC/tests/$name.sh"
 	process=$(field process)	# when it is not called like the program
 	if session "$name" "${process:-$prog}"; then
-		if [ "$KIND" = wm ] && [ "$name" != amiwm ]; then
+		if [ "$name" != amiwm ]; then
 			w=$(field wallpaper); w=${w:+wallpapers/$w}
 			check "$name: the wallpaper is set" waitfor paper "wm-installer/${w:-wallpaper}.png"
 		fi
@@ -110,7 +101,6 @@ for name; do
 	fi
 	stop; sleep 1
 done
-KIND=wm START=/dev/null
 if [ $# -gt 1 ] && command -v cwm >/dev/null; then	# a choice that is not installed: cwm
 	HOME="$T/home-cwm-again"; export HOME; mkdir "$HOME"
 	PATH="$T/fake:$PATH" sh "$SRC/install.sh" cwm >/dev/null 2>&1

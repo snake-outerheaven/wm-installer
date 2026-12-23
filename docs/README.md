@@ -1,10 +1,10 @@
-# Adding a window manager or desktop
+# Adding a window manager
 
 One folder in `wm/`, nothing to change in `install.sh`:
 
 | File | What it is |
 |---|---|
-| `wm/NAME/.config/wm-installer/start/NAME.KIND` | The description and the start commands. KIND: `wm`, `de` (desktop) or `wayland` |
+| `wm/NAME/.config/wm-installer/start/NAME.KIND` | The description and the start commands. KIND: `wm` or `wayland` |
 | `wm/NAME/...` | Its config, laid out as in `$HOME`; `stow` links it |
 | `seed/NAME/...` | Only for files that the program itself rewrites: copied once, never overwritten. `@HOME@` becomes the real `$HOME` |
 | `docs/NAME.md` | Keys, what is special, limits |

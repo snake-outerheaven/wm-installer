@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Volume up
-Exec=sndioctl -q output.level=+0.1
-X-KDE-GlobalAccel-CommandShortcut=true
-X-KDE-Shortcuts=Volume Up
-NoDisplay=true

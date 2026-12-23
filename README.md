@@ -1,6 +1,6 @@
 # wm-installer
 
-An OpenBSD desktop: pick one window manager or desktop, on one shared base.
+An OpenBSD desktop: pick one window manager, on one shared base.
 
 Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`), the same
 keys wherever the program allows it, and pixel art wallpapers. The main terminal is Alacritty; xterm stays as a fallback.
@@ -63,21 +63,6 @@ that Linux had, not on OpenBSD yet. Each page lists the keys and the limits.
 | [`wmaker`](docs/wmaker.md) | a NeXTSTEP desktop with a dock, a clip and miniwindows | Linux |
 | [`xmonad`](docs/xmonad.md) | three columns, gaps, grid menu and lemonbar; configured in Haskell | Linux |
 
-### Desktops
-
-They bring their own panel, notifications and settings program. Most need the system bus (`messagebus`), and some
-ask for steps in `/etc`: the installer never does those, the pages list them.
-
-| Name | What it is | Ran on |
-|---|---|---|
-| [`cde`](docs/cde.md) | CDE, the classic Unix desktop, with a Gruvbox palette | **never run** |
-| [`gnome`](docs/gnome.md) | GNOME 49 on X11, dark with yellow accent, keys as in cwm | Linux |
-| [`kde`](docs/kde.md) | KDE Plasma desktop (X11): Gruvbox colors, keys like cwm | Linux |
-| [`lumina`](docs/lumina.md) | Lumina, a light Qt desktop on top of Fluxbox | **never run** |
-| [`lxqt`](docs/lxqt.md) | LXQt desktop with openbox: Gruvbox panel and menu, keys like cwm | Linux |
-| [`mate`](docs/mate.md) | MATE desktop in Gruvbox dark: one top panel, four workspaces | Linux |
-| [`xfce`](docs/xfce.md) | Xfce desktop in Gruvbox dark: one top panel, four workspaces | Linux |
-
 ### Wayland
 
 Started from the console with xenodm stopped, not by `startx`: installing one leaves your X choice as it was.
@@ -108,7 +93,7 @@ A file of yours where a link should go is moved to `~/.wm-installer-backup-DATE`
 |---|---|
 | `x11` | The session: `~/.xinitrc`, `~/.xsession`, `~/.Xresources` and the wallpapers |
 | `alacritty dunst copyq gtk tmux cmus mpv zathura` | The shared programs, one stow package each |
-| `wm/NAME` | A window manager or desktop: a stow package that describes itself |
+| `wm/NAME` | A window manager: a stow package that describes itself |
 | `seed/NAME` | Settings that the program itself rewrites: copied once, never overwritten |
 | `docs/NAME.md` | Its keys and limits. To add one: [docs/README.md](docs/README.md) |
 | `tests/NAME.sh` | Its own checks |
@@ -136,8 +121,7 @@ CopyQ's theme is applied once with `copyq loadTheme ~/.config/copyq/calm.ini`.
 (1920x1080, Gruvbox colors) are in `~/.local/share/wm-installer/wallpapers`.
 Don't use graphical theme tools (lxappearance): they write over the stow links, inside the repo.
 
-**Auto lock:** xidle runs `i3lock` after 5 idle minutes in every X11 window manager, GNOME, LXQt and CDE.
-MATE, Xfce, KDE and Lumina use their own screensaver, and the script below does nothing there: lock before suspending.
+**Auto lock:** xidle runs `i3lock` after 5 idle minutes in every X11 window manager.
 To lock before suspending too (lid closed, `zzz`), that needs `/etc`, so it is optional and by hand:
 
 ```sh
