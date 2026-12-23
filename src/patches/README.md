@@ -6,7 +6,7 @@ The diffs that turn the upstream sources into the `src/dwm/` and `src/st/` trees
 
 | File | What it is |
 |---|---|
-| `dwm/dwm-neo-6.4.diff` | **Everything at once**: dwm 6.4 → the current `src/dwm/` tree (without `config.h`) |
+| `dwm/dwm-neo-6.4.diff` | Everything except systray and cyclelayouts: dwm 6.4 → `src/dwm/` (without `config.h`) |
 | `dwm/dwm-pertag-6.4.diff` | Original pertag |
 | `dwm/dwm-vanitygaps-6.4.diff` | Original vanitygaps |
 | `dwm/dwm-attachbottom-6.3.diff` | Original attachbottom (1 hunk adjusted by hand) |
@@ -40,4 +40,4 @@ git checkout 9c733c4 && cp patches.def.h patches.h
 patch -p1 < ../patches/st/st-neo-flexipatch-9c733c4.diff
 ```
 
-The colors in `src/st/config.h` and `src/dwm/config.h` were changed to the calm palette afterwards.
+The colors in `src/st/config.h` and `src/dwm/config.h` were changed to Gruvbox dark afterwards.

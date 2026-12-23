@@ -17,6 +17,8 @@ except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are 
 `install.sh` installs the missing packages, applies the dotfiles
 and records which window manager the session starts.
 
+First, as root, set up `/etc/doas.conf`; then `doas pkg_add git`.
+
 ```sh
 git clone https://github.com/snake-outerheaven/wm-installer ~/wm-installer
 cd ~/wm-installer
@@ -29,10 +31,12 @@ sh install.sh dwm       # or with dwm and st
 The choice goes to `~/.config/wm-installer/wm`, and the last line of `~/.xinitrc` runs it
 (cwm if the file is missing or the chosen WM is not installed). To switch, run the installer
 again with the other name and restart X.
+To update: `git pull`, then run the installer again with your WM.
+`sh test.sh` tests the installer in a temporary `$HOME` (it needs `stow`).
 
 | Group | Packages |
 |---|---|
-| Session | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
+| Session | `alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
 | i3 only | `i3 i3status dmenu` |
 | dwm only | `dmenu` (dwm and st are built from `src/`) |
 | Fonts | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (accents, CJK and emoji in Firefox) |
@@ -71,7 +75,8 @@ mkdir -p ~/.config/wm-installer && echo cwm > ~/.config/wm-installer/wm
 ```
 
 If a file of yours is already in place, `stow` warns and leaves it alone: move yours first.
-Undo a package: `stow -D cwm`.
+Undo a package: `stow -D cwm`, then move your files back from the backup folder.
+For dwm and st, also `make -C src/dwm PREFIX=~/.local uninstall` (and the same for `src/st`).
 
 **Wallpaper:** pick one once with `feh --bg-fill path/to/image`. feh writes `~/.fehbg`
 (outside the repo) and `.xinitrc` runs it on every `startx`. Without `~/.fehbg` it uses
@@ -82,6 +87,7 @@ Don't use graphical theme tools (lxappearance): they write over the stow links, 
 To lock before suspending too (lid closed, `zzz`), that needs `/etc`, so it is optional and by hand:
 
 ```sh
+doas mkdir -p /etc/apm
 printf '#!/bin/sh\npkill -USR1 -x xidle\nsleep 1\n' | doas tee /etc/apm/suspend >/dev/null
 doas chmod 755 /etc/apm/suspend && doas ln -sf suspend /etc/apm/hibernate
 doas rcctl enable apmd && doas rcctl start apmd
@@ -104,7 +110,7 @@ the repo and is optional: `doas rcctl enable apmd && doas rcctl set apmd flags -
 | `Super+Tab` | Switch window (cwm menu) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Cycle the windows of the group |
 | `Super+/` | Program menu |
-| `Super+Tab` / `Super+Shift+w` | Find a window / hidden windows (Super+w now opens Firefox) |
+| `Super+Shift+w` | Hidden windows |
 | `Super+s` | SSH to a host in `known_hosts` |
 | `Super+v` | CopyQ history |
 | `Super+i` | Time, date, volume and battery in a notification |
@@ -139,6 +145,9 @@ from the `x11/i3` and `x11/i3status` ports). Checked in the ports tree: `i3-4.25
 | | `dex` commented out, `exec i3-config-wizard` removed | No OpenBSD port; the config already exists |
 | | Volume keys use `sndioctl` | The default uses `pactl` (PulseAudio); OpenBSD has sndio in base |
 | | `dmenu_run`, window and bar colors | Gruvbox dark palette |
+| | `Super+Enter` runs `alacritty` | The main terminal, instead of `i3-sensible-terminal` |
+| | Roman workspace names, `strip_workspace_numbers yes` | I to X, as in dwm |
+| | Brightness keys use `xbacklight` | Same as cwm and dwm |
 | | `position top` in `bar` | Bar at the top |
 | | `default_border pixel 2` | No title bars, just the border |
 | | `gaps inner 6` | A small gap between windows, like `gap 6` in cwm |
@@ -155,7 +164,9 @@ with the diffs that made them in `src/patches/`. `sh install.sh dwm` builds both
 them into `~/.local` (no doas); `~/.xinitrc` puts `~/.local/bin` first in `$PATH`, so this st wins over
 the st package. To change something, edit `src/dwm/config.h` or `src/st/config.h` and run the installer again.
 
-dwm patches: pertag, vanitygaps, attachbottom, swallow, togglefullscreen, systray, cyclelayouts, movestack,
+No key opens st: start it from dmenu.
+
+dwm patches: hide_vacant_tags, pertag, vanitygaps, attachbottom, swallow, togglefullscreen, systray, cyclelayouts, movestack,
 scratchpad, autostart. st patches: scrollback (also with the mouse), reflow, keyboard select (vi mode),
 boxdraw, clipboard, anysize, xresources (so st takes its colors from `~/.Xresources`).
 
@@ -166,8 +177,8 @@ dwm keeps its own modifier, **Alt** (`Mod1`); Super+Alt changes the gaps.
 
 | Key | Action |
 |---|---|
-| `Alt+Shift+Enter` | Terminal (st) |
-| ``Alt+` `` | Scratchpad: a floating st that shows and hides |
+| `Alt+Shift+Enter` | Terminal (Alacritty) |
+| ``Alt+` `` | Scratchpad: a floating Alacritty that shows and hides |
 | `Alt+p` | dmenu |
 | `Alt+w` / `Alt+e` / `Alt+v` | Firefox / ranger / CopyQ history |
 | `Alt+j` / `Alt+k` | Focus next / previous window |
