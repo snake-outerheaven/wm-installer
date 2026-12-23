@@ -42,5 +42,11 @@ XTerm*cursorColor: #d79921
 ! --- xclock (the base clock) ---
 XClock*background: #282828
 XClock*foreground: #d79921
-XClock*hands:      #d79921
-XClock*highlight:  #fbf1c7
+! hands and highlight are for xclock without Xrender; the rest is for the usual one
+XClock*hands:       #d79921
+XClock*highlight:   #d79921
+XClock*hourColor:   #d79921
+XClock*minuteColor: #d79921
+XClock*secondColor: #fabd2f
+XClock*majorColor:  #ebdbb2
+XClock*minorColor:  #a89984
