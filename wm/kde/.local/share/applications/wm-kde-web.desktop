@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Web browser
+Exec=firefox
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Meta+W
+NoDisplay=true

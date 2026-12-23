@@ -1,0 +1,156 @@
+# fvwm2: CDE look in Gruvbox dark. Keys: docs/fvwm2.md
+
+Colorset 1 fg #282828, bg #d79921, hi #fabd2f, sh #7a5410
+Colorset 2 fg #ebdbb2, bg #665c54, hi #a89984, sh #32302f
+Colorset 3 fg #ebdbb2, bg #504945, hi #928374, sh #1d2021
+Colorset 10 fg #fbf1c7, bg #d65d0e, hi #fe8019, sh #7a3000
+Colorset 11 fg #fbf1c7, bg #458588, hi #83a598, sh #1f4446
+Colorset 12 fg #fbf1c7, bg #689d6a, hi #8ec07c, sh #33523a
+Colorset 13 fg #fbf1c7, bg #b16286, hi #d3869b, sh #5c2f45
+
+ImagePath $[FVWM_USERDIR]/icons:+
+DesktopSize 1x1
+DesktopName 0 One
+DesktopName 1 Two
+DesktopName 2 Three
+DesktopName 3 Four
+EwmhBaseStruts 0 0 0 96
+
+# windows: Motif frames, yellow on focus
+DefaultFont "xft:Go Mono:bold:size=11"
+Style * MWMDecor, MWMFunctions, MWMBorder, MWMButtons, DepressableBorder, SloppyFocus, HandleWidth 9, BorderWidth 5
+Style * Colorset 2, HilightColorset 1, Font "xft:Go Mono:bold:size=11", !Icon, UsePPosition, DecorateTransient
+Style FvwmButtons !Title, !Handles, BorderWidth 0, Sticky, StaysOnTop, WindowListSkip, NeverFocus
+TitleStyle Centered Height 24
+TitleStyle -- Raised
+ButtonStyle All -- UseTitleStyle
+AddButtonStyle 1 Vector 5 25x40@1 75x40@1 75x60@0 25x60@0 25x40@1
+AddButtonStyle 4 Vector 5 42x42@1 58x42@1 58x58@0 42x58@0 42x42@1
+AddButtonStyle 2 Vector 5 25x25@1 75x25@1 75x75@0 25x75@0 25x25@1
+Style * MwmButtons
+
+# menus
+MenuStyle * mwm
+MenuStyle * MenuColorset 3, ActiveColorset 3, !HilightBack, ActiveFore #fabd2f, Font "xft:Go Mono:bold:size=11", BorderWidth 2, ItemFormat "%.3s%|%10l%10>%|", SeparatorsLong
+
+AddToMenu Raiz "Workspace" Title
++ "Terminal" Exec exec alacritty
++ "Firefox" Exec exec firefox
++ "Files (ranger)" Exec exec alacritty -e ranger
++ "Music (cmus)" Exec exec alacritty -e cmus
++ "Calculator" Exec exec xcalc
++ "" Nop
++ "Applications" Popup Apps
++ "Style (wallpaper)" Popup Wallpapers
++ "Help" Exec exec alacritty -e man fvwm2
++ "" Nop
++ "Lock screen" Exec exec /usr/local/bin/i3lock -c 282828
++ "Restart fvwm2" Restart
++ "End session" Quit
+
+AddToMenu Apps "Applications" Title
++ "Firefox" Exec exec firefox
++ "LibreOffice" Exec exec libreoffice
++ "Viewer (zathura)" Exec exec zathura
++ "Editor (vim)" Exec exec alacritty -e vim
++ "Processes (htop)" Exec exec alacritty -e htop
+
+# one entry per wallpaper of the installer; feh remembers the choice
+AddToMenu Wallpapers "Wallpaper" Title
+PipeRead 'for f in "$HOME"/.local/share/wm-installer/wallpapers/*.png; do n=${f##*/}; echo "+ \"${n%.png}\" Exec exec feh --bg-fill \"$f\""; done'
+
+# mouse
+Mouse 1 R A Menu Raiz
+Mouse 3 R A Menu Raiz
+Mouse 1 1 A Menu MenuWindow
+Mouse 1 4 A Iconify
+Mouse 1 2 A Maximize
+Mouse 1 T A Move
+Mouse 1 F A Resize
+Mouse 1 W 4 Move
+Mouse 3 W 4 Resize
+
+AddToMenu MenuWindow
++ "Move" Move
++ "Resize" Resize
++ "Maximize" Maximize
++ "Minimize" Iconify
++ "Close" Close
+
+# switch workspace and mark its button on the panel ($0 = desk, $1 = name)
+AddToFunc GotoWs
++ I GotoDesk 0 $0
++ I SendToModule Painel ChangeButton ws0 Title "One"
++ I SendToModule Painel ChangeButton ws1 Title "Two"
++ I SendToModule Painel ChangeButton ws2 Title "Three"
++ I SendToModule Painel ChangeButton ws3 Title "Four"
++ I SendToModule Painel ChangeButton ws$0 Title "[$1]"
+
+# keys (4 = Super, S = Shift)
+Key Return A 4 Exec exec alacritty
+Key d A 4 Menu Raiz
+Key w A 4 Exec exec firefox
+Key e A 4 Exec exec alacritty -e ranger
+Key o A 4 Exec exec alacritty -e cmus
+Key v A 4 Exec exec copyq toggle
+Key q A S4 Current Close
+Key f A 4 Current Maximize
+Key x A S4 Exec exec /usr/local/bin/i3lock -c 282828
+Key e A S4 Quit
+Key Tab A M Next (AcceptsFocus) FlipFocus
+Key 1 A 4 GotoWs 0 One
+Key 2 A 4 GotoWs 1 Two
+Key 3 A 4 GotoWs 2 Three
+Key 4 A 4 GotoWs 3 Four
+Key 1 A S4 Current MoveToDesk 0 0
+Key 2 A S4 Current MoveToDesk 0 1
+Key 3 A S4 Current MoveToDesk 0 2
+Key 4 A S4 Current MoveToDesk 0 3
+Key Print A N Exec exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+Key XF86AudioRaiseVolume A N Exec exec sndioctl -q output.level=+0.1
+Key XF86AudioLowerVolume A N Exec exec sndioctl -q output.level=-0.1
+Key XF86AudioMute A N Exec exec sndioctl -q output.mute=!
+Key XF86MonBrightnessUp A N Exec exec xbacklight -inc 10
+Key XF86MonBrightnessDown A N Exec exec xbacklight -dec 10
+
+# front panel, centered at the bottom
+*Painel: Columns 48
+*Painel: Rows 9
+*Painel: Colorset 3
+*Painel: Font "xft:Go Mono:bold:size=11"
+*Painel: Frame 1
+*Painel: Padding 1 1
+*Painel: (3x2+1+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+1+2, Frame 0, Padding 3 3, Swallow "relogio" `Exec exec xclock -name relogio -padding 1 -geometry 52x52`)
+*Painel: (3x2+4+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+4+2, Frame 0, Icon cal.png, Action Exec exec alacritty --hold -e cal)
+*Painel: (3x2+7+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+7+2, Frame 0, Icon arq.png, Action Exec exec alacritty -e ranger)
+*Painel: (3x2+10+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+10+2, Frame 0, Icon term.png, Action Exec exec alacritty)
+*Painel: (3x2+13+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+13+2, Frame 0, Icon mail.png, Action Exec exec alacritty --hold -e mail)
+*Painel: (3x9+16+0, Frame 1, Icon cad.png, Action Exec exec /usr/local/bin/i3lock -c 282828)
+*Painel: (5x4+19+0, Id ws0, Colorset 10, Frame 3, Title "[One]", Action GotoWs 0 One)
+*Painel: (5x4+24+0, Id ws1, Colorset 11, Frame 3, Title "Two", Action GotoWs 1 Two)
+*Painel: (5x4+19+5, Id ws2, Colorset 12, Frame 3, Title "Three", Action GotoWs 2 Three)
+*Painel: (5x4+24+5, Id ws3, Colorset 13, Frame 3, Title "Four", Action GotoWs 3 Four)
+*Painel: (3x9+29+0, Frame 1, Title "EXIT", Font "xft:Go Mono:bold:size=9", Action Quit)
+*Painel: (3x2+32+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+32+2, Frame 0, Icon web.png, Action Exec exec firefox)
+*Painel: (3x2+35+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+35+2, Frame 0, Icon imp.png, Action Exec exec alacritty --hold -e lpq)
+*Painel: (3x2+38+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+38+2, Frame 0, Icon est.png, Action Popup Wallpapers)
+*Painel: (3x2+41+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+41+2, Frame 0, Icon apps.png, Action Popup Apps)
+*Painel: (3x2+44+0, Frame 1, Icon seta.png, Action Popup Raiz)
+*Painel: (3x7+44+2, Frame 0, Icon ajuda.png, Action Exec exec alacritty -e man fvwm2)
+*Painel: (1x9+0+0, Frame 1)
+*Painel: (1x9+47+0, Frame 1)
+
+# the panel is 1248x92: center it on this screen
+DestroyFunc StartFunction
+AddToFunc StartFunction
++ I PipeRead 'echo "*Painel: Geometry 1248x92+$((($[vp.width] - 1248) / 2))-0"'
++ I Module FvwmButtons Painel

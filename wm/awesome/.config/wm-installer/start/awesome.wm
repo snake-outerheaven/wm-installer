@@ -1,0 +1,5 @@
+# about: Lua tiling WM with its own bar, menu and title bars
+# packages: awesome
+# wallpaper: 08-planeta
+command -v awesome >/dev/null || return
+exec awesome

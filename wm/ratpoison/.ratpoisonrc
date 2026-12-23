@@ -1,0 +1,76 @@
+# Ratpoison: keyboard only, everything in frames (Gruvbox dark)
+escape C-t
+set startupmessage 0
+# bar (window list and messages)
+set font "Go Mono:size=12"
+set fgcolor #ebdbb2
+set bgcolor #282828
+set barbordercolor #d79921
+set barborder 3
+set barpadding 14 8
+set bargravity ne
+set bartimeout 5
+set winfmt %n%s %t
+set winname title
+# borders: yellow on focus
+set border 4
+set fwcolor #d79921
+set bwcolor #504945
+set padding 8 8 8 8
+set framefmt " frame %f "
+
+# four workspaces (rpws comes with the package), then three frames on the first:
+# left, right top, right bottom (rpws init undoes earlier splits)
+exec rpws init 4 -a && ratpoison -c hsplit && ratpoison -c focusright && ratpoison -c vsplit && ratpoison -c focusleft
+
+# programs
+definekey top s-Return exec alacritty
+definekey top s-d exec dmenu_run -fn "Go Mono:size=11" -nb "#282828" -nf "#ebdbb2" -sb "#d79921" -sf "#282828"
+definekey top s-m exec sh ~/.config/ratpoison/menu.sh
+definekey top s-w exec firefox
+definekey top s-e exec alacritty -e ranger
+definekey top s-o exec alacritty -e cmus
+definekey top s-v exec copyq toggle
+definekey top s-X exec /usr/local/bin/i3lock -c 282828
+definekey top s-E quit
+# windows and frames
+definekey top s-Q delete
+definekey top s-f only
+definekey top s-F undo
+definekey top s-s hsplit
+definekey top s-S vsplit
+definekey top s-r remove
+definekey top s-Tab next
+definekey top s-Left focusleft
+definekey top s-Right focusright
+definekey top s-Up focusup
+definekey top s-Down focusdown
+definekey top s-h focusleft
+definekey top s-l focusright
+definekey top s-k focusup
+definekey top s-j focusdown
+# workspaces (Shift+number on a US layout)
+definekey top s-1 rpws1
+definekey top s-2 rpws2
+definekey top s-3 rpws3
+definekey top s-4 rpws4
+definekey top s-exclam rpwsm1
+definekey top s-at rpwsm2
+definekey top s-numbersign rpwsm3
+definekey top s-dollar rpwsm4
+# media keys and screenshot
+definekey top Print exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+definekey top XF86AudioRaiseVolume exec sndioctl -q output.level=+0.1
+definekey top XF86AudioLowerVolume exec sndioctl -q output.level=-0.1
+definekey top XF86AudioMute exec sndioctl -q output.mute=!
+definekey top XF86MonBrightnessUp exec xbacklight -inc 10
+definekey top XF86MonBrightnessDown exec xbacklight -dec 10
+
+# the same programs after the prefix (C-t, then the key)
+bind c exec alacritty
+bind b exec firefox
+bind e exec alacritty -e ranger
+bind m exec alacritty -e cmus
+bind C-l exec /usr/local/bin/i3lock -c 282828
+
+addhook switchwin windows

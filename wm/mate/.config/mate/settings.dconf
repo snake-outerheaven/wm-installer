@@ -1,0 +1,193 @@
+# MATE settings: Gruvbox dark, one top panel, keys (dconf load /)
+[org/mate/desktop/interface]
+gtk-theme='wm-mate'
+icon-theme='Papirus-Dark'
+font-name='Noto Sans 10'
+monospace-font-name='Go Mono 10'
+
+[org/mate/desktop/background]
+picture-filename='@HOME@/.local/share/wm-installer/wallpapers/08-planeta.png'
+picture-options='zoom'
+primary-color='#282828'
+
+[org/mate/desktop/applications/terminal]
+exec='alacritty'
+exec-arg='-e'
+
+[org/mate/marco/general]
+theme='wm-mate'
+titlebar-font='Noto Sans Bold 10'
+num-workspaces=4
+
+[org/mate/marco/global-keybindings]
+panel-run-dialog='<Mod4>d'
+switch-to-workspace-1='<Mod4>1'
+switch-to-workspace-2='<Mod4>2'
+switch-to-workspace-3='<Mod4>3'
+switch-to-workspace-4='<Mod4>4'
+
+[org/mate/marco/window-keybindings]
+close='<Mod4><Shift>q'
+toggle-fullscreen='<Mod4>f'
+toggle-maximized='<Mod4>m'
+move-to-workspace-1='<Mod4><Shift>1'
+move-to-workspace-2='<Mod4><Shift>2'
+move-to-workspace-3='<Mod4><Shift>3'
+move-to-workspace-4='<Mod4><Shift>4'
+
+[org/mate/settings-daemon/plugins/media-keys]
+volume-up=''
+volume-down=''
+volume-mute=''
+screenshot=''
+
+[org/mate/desktop/keybindings/custom0]
+name='Terminal'
+binding='<Mod4>Return'
+action="alacritty"
+
+[org/mate/desktop/keybindings/custom1]
+name='Firefox'
+binding='<Mod4>w'
+action="firefox"
+
+[org/mate/desktop/keybindings/custom2]
+name='Files'
+binding='<Mod4>e'
+action="alacritty -e ranger"
+
+[org/mate/desktop/keybindings/custom3]
+name='Music'
+binding='<Mod4>o'
+action="alacritty -e cmus"
+
+[org/mate/desktop/keybindings/custom4]
+name='Clipboard'
+binding='<Mod4>v'
+action="copyq toggle"
+
+[org/mate/desktop/keybindings/custom5]
+name='Lock'
+binding='<Mod4><Shift>x'
+action="/usr/local/bin/i3lock -c 282828"
+
+[org/mate/desktop/keybindings/custom6]
+name='End session'
+binding='<Mod4><Shift>e'
+action="mate-session-save --logout-dialog"
+
+[org/mate/desktop/keybindings/custom7]
+name='Screenshot'
+binding='Print'
+action="scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'"
+
+[org/mate/desktop/keybindings/custom8]
+name='Volume up'
+binding='XF86AudioRaiseVolume'
+action="sndioctl -q output.level=+0.1"
+
+[org/mate/desktop/keybindings/custom9]
+name='Volume down'
+binding='XF86AudioLowerVolume'
+action="sndioctl -q output.level=-0.1"
+
+[org/mate/desktop/keybindings/custom10]
+name='Mute'
+binding='XF86AudioMute'
+action="sndioctl -q output.mute=!"
+
+[org/mate/desktop/keybindings/custom11]
+name='Mic mute'
+binding='XF86AudioMicMute'
+action="sndioctl -q input.mute=!"
+
+[org/mate/desktop/keybindings/custom12]
+name='Brightness up'
+binding='XF86MonBrightnessUp'
+action="xbacklight -inc 10"
+
+[org/mate/desktop/keybindings/custom13]
+name='Brightness down'
+binding='XF86MonBrightnessDown'
+action="xbacklight -dec 10"
+
+[org/mate/panel/general]
+toplevel-id-list=['top']
+object-id-list=['menu', 'terminal', 'firefox', 'files', 'music', 'lock', 'windows', 'workspaces', 'tray', 'clock']
+
+[org/mate/panel/toplevels/top]
+orientation='top'
+expand=true
+size=30
+
+[org/mate/panel/objects/menu]
+toplevel-id='top'
+position=0
+locked=true
+object-type='menu-bar'
+
+[org/mate/panel/objects/terminal]
+toplevel-id='top'
+position=1
+locked=true
+object-type='launcher'
+launcher-location='@HOME@/.config/mate/launchers/wm-terminal.desktop'
+
+[org/mate/panel/objects/firefox]
+toplevel-id='top'
+position=2
+locked=true
+object-type='launcher'
+launcher-location='@HOME@/.config/mate/launchers/wm-firefox.desktop'
+
+[org/mate/panel/objects/files]
+toplevel-id='top'
+position=3
+locked=true
+object-type='launcher'
+launcher-location='@HOME@/.config/mate/launchers/wm-files.desktop'
+
+[org/mate/panel/objects/music]
+toplevel-id='top'
+position=4
+locked=true
+object-type='launcher'
+launcher-location='@HOME@/.config/mate/launchers/wm-music.desktop'
+
+[org/mate/panel/objects/lock]
+toplevel-id='top'
+position=5
+locked=true
+object-type='launcher'
+launcher-location='@HOME@/.config/mate/launchers/wm-lock.desktop'
+
+[org/mate/panel/objects/windows]
+toplevel-id='top'
+position=6
+locked=true
+object-type='applet'
+applet-iid='WnckletFactory::WindowListApplet'
+
+[org/mate/panel/objects/workspaces]
+toplevel-id='top'
+position=2
+locked=true
+object-type='applet'
+applet-iid='WnckletFactory::WorkspaceSwitcherApplet'
+panel-right-stick=true
+
+[org/mate/panel/objects/tray]
+toplevel-id='top'
+position=1
+locked=true
+object-type='applet'
+applet-iid='NotificationAreaAppletFactory::NotificationArea'
+panel-right-stick=true
+
+[org/mate/panel/objects/clock]
+toplevel-id='top'
+position=0
+locked=true
+object-type='applet'
+applet-iid='ClockAppletFactory::ClockApplet'
+panel-right-stick=true

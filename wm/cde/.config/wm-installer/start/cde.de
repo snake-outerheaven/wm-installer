@@ -1,0 +1,13 @@
+# about: CDE, the classic Unix desktop, with a Gruvbox palette
+# packages: cde
+# wallpaper: 11-lua-com-base
+# process: dtwm
+# note: CDE needs /etc/hosts, inetd and portmap changes made by you, as root
+command -v /usr/local/dt/bin/Xsession >/dev/null || return
+command -v dunst >/dev/null && dunst &
+command -v copyq >/dev/null && copyq &
+[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 282828" &
+# dtwm covers the root while it starts
+(sleep 12; wallpaper) &
+# Xsession reads ~/.dtprofile, never ~/.xinitrc: no loop
+exec /usr/local/dt/bin/Xsession

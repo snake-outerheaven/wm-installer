@@ -1,0 +1,142 @@
+# feel: focus, keys, mouse and the root menu
+AutoReverse 2
+Xzap 2
+Yzap 2
+KeepIconWindows
+ClickToRaise
+SloppyFocus
+StubbornIcons
+StubbornPlacement
+IconTitle
+StickyIcons
+CirculateSkipIcons
+OpaqueMove 100
+OpaqueResize 100
+EdgeScroll 0 0
+EdgeResistance 0 0
+SmartPlacement
+RandomPlacement
+# keep new windows below the window list
+WindowBox   "nowinlist"
+	Area		+0+30
+	FirstTry	SmartPlacement
+	ThenTry		RandomPlacement
+	MaxLayer	2
+~WindowBox
+DefaultWindowBox  "nowinlist"
+DecorateTransients
+DontAnimateBackground
+DontCoverDesktop
+
+Cursor 1 58
+Cursor 2 68
+Cursor 3 22
+Cursor 4 120
+Cursor 5 150
+Cursor 6 60
+Cursor 7 68
+Cursor 8 88
+Cursor 9 138
+Cursor 10 96
+Cursor 11 16
+Cursor 12 70
+Cursor 13 134
+Cursor 14 136
+Cursor 15 12
+Cursor 16 14
+
+Function "Move-or-Raise"
+	Move		"Motion"
+	RaiseLower	"Click"
+EndFunction
+Function "Resize-or-Raise"
+	Resize		"Motion"
+	RaiseLower	"Click"
+EndFunction
+Function "Move-or-Iconify"
+	Move		"Motion"
+	Iconify		"Click"
+EndFunction
+
+Popup "Window Menu"
+	Title		"Window"
+	Move		"Move"
+	Resize		"Resize"
+	Maximize	"Maximize" 100 100
+	Fullscreen	"Fullscreen"
+	Stick		"Stick"
+	WindowsDesk	"To desk Main" 0
+	WindowsDesk	"To desk Web" 1
+	WindowsDesk	"To desk Code" 2
+	WindowsDesk	"To desk Media" 3
+	Delete		"Close"
+	Destroy		"Kill"
+EndPopup
+
+Popup "Menu"
+	Title "AfterStep"
+	Exec "Terminal" exec alacritty
+	Exec "Firefox" exec firefox
+	Exec "Files (ranger)" exec alacritty -e ranger
+	Exec "Music (cmus)" exec alacritty -e cmus
+	Exec "Calculator" exec xcalc
+	Exec "Clipboard" exec copyq toggle
+	Nop ""
+	WindowList "Window list"
+	Refresh "Refresh screen"
+	Nop ""
+	Exec "Lock screen" exec /usr/local/bin/i3lock -c 282828
+	Restart "Restart AfterStep" afterstep
+	Quit "Quit"
+EndPopup
+
+# mouse: button, context (R root, FS frame, T title, I icon, 1-7 title buttons), modifiers
+Mouse 1		R	A	PopUp "Menu"
+Mouse 2		R	A	WindowList
+Mouse 3		R	A	PopUp "Menu"
+Mouse 1		1	A	ChangeWindowUp
+Mouse 3		1	A	ChangeWindowDown
+Mouse 1		2	A	Delete
+Mouse 3		2	A	Destroy
+Mouse 1		3	A	PopUp "Window Menu"
+Mouse 1		4	A	Shade
+Mouse 3		4	A	Stick
+Mouse 1		5	A	PinMenu
+Mouse 1		6	A	Iconify
+Mouse 3		6	A	Maximize
+Mouse 1		7	A	Delete
+Mouse 1		FS	A	Function "Resize-or-Raise"
+Mouse 1		T	A	Function "Move-or-Raise"
+Mouse 3		T	A	RaiseLower
+Mouse 0		I	A	Function "Move-or-Iconify"
+Mouse 1		WTSIF	4	Move
+Mouse 3		WTSIF	4	Resize
+
+# keys: key, context, modifiers (4 = Super, S = Shift, M = Alt, N = none)
+Key Return	A	4	Exec "-" exec alacritty
+Key d		A	4	PopUp "Menu"
+Key w		A	4	Exec "-" exec firefox
+Key e		A	4	Exec "-" exec alacritty -e ranger
+Key o		A	4	Exec "-" exec alacritty -e cmus
+Key v		A	4	Exec "-" exec copyq toggle
+Key x		A	4S	Exec "-" exec /usr/local/bin/i3lock -c 282828
+Key e		A	4S	Quit
+Key r		A	4S	Restart "-" afterstep
+Key Tab		A	4	WindowList
+Key Tab		A	M	WarpFore
+Key q		WTSIF	4S	Delete
+Key f		WTSIF	4	Fullscreen
+Key 1		A	4	Desk 0 0
+Key 2		A	4	Desk 0 1
+Key 3		A	4	Desk 0 2
+Key 4		A	4	Desk 0 3
+Key 1		WTSIF	4S	WindowsDesk "-" 0
+Key 2		WTSIF	4S	WindowsDesk "-" 1
+Key 3		WTSIF	4S	WindowsDesk "-" 2
+Key 4		WTSIF	4S	WindowsDesk "-" 3
+Key XF86AudioRaiseVolume	A	N	Exec "-" exec sndioctl -q output.level=+0.1
+Key XF86AudioLowerVolume	A	N	Exec "-" exec sndioctl -q output.level=-0.1
+Key XF86AudioMute		A	N	Exec "-" exec sndioctl -q output.mute=!
+Key XF86MonBrightnessUp	A	N	Exec "-" exec xbacklight -inc 10
+Key XF86MonBrightnessDown	A	N	Exec "-" exec xbacklight -dec 10
+Key Print	A	N	Exec "-" exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'

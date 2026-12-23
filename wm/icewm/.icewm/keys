@@ -1,0 +1,14 @@
+# Super key bindings
+key "Super+Return" alacritty
+key "Super+w" firefox
+key "Super+e" alacritty -e ranger
+key "Super+o" alacritty -e cmus
+key "Super+v" copyq toggle
+key "Super+Shift+x" /usr/local/bin/i3lock -c 282828
+key "Super+Shift+e" icesh logout
+key "Print" sh -c "mkdir -p ~/Downloads && cd ~/Downloads && scrot"
+key "XF86AudioRaiseVolume" sndioctl -q output.level=+0.1
+key "XF86AudioLowerVolume" sndioctl -q output.level=-0.1
+key "XF86AudioMute" sndioctl -q output.mute=!
+key "XF86MonBrightnessUp" xbacklight -inc 10
+key "XF86MonBrightnessDown" xbacklight -dec 10

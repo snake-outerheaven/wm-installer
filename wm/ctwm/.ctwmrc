@@ -1,0 +1,171 @@
+# ~/.ctwmrc - ctwm in Gruvbox dark: workspaces, window list and 3D borders
+# Super = mod4. Reload: root menu > Restart ctwm.
+NoDefaults
+RandomPlacement
+DecorateTransients
+RestartPreviousState
+NoTitleHighlight
+UseThreeDMenus
+UseThreeDTitles
+UseThreeDBorders
+UseThreeDWMap
+ThreeDBorderWidth 5
+ClearShadowContrast 20
+DarkShadowContrast 40
+TitlePadding 4
+FramePadding 2
+ButtonIndent 2
+MenuShadowDepth 5
+
+# core fonts from base X
+TitleFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+MenuFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+IconFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+ResizeFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+IconManagerFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+WorkSpaceFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+
+Color
+{
+    DefaultBackground "#282828"
+    DefaultForeground "#ebdbb2"
+    BorderColor "#d79921"
+    BorderTileBackground "#504945"
+    BorderTileForeground "#504945"
+    TitleBackground "#504945" { "Alacritty" "#d79921" "Calculator" "#d65d0e" "xclock" "#458588" }
+    TitleForeground "#ebdbb2" { "Alacritty" "#282828" "Calculator" "#282828" }
+    MenuBackground "#3c3836"
+    MenuForeground "#ebdbb2"
+    MenuTitleBackground "#d79921"
+    MenuTitleForeground "#282828"
+    MenuShadowColor "#1d2021"
+    IconBackground "#3c3836"
+    IconForeground "#ebdbb2"
+    IconBorderColor "#d79921"
+    IconManagerBackground "#3c3836" { "Alacritty" "#d79921" "Calculator" "#d65d0e" }
+    IconManagerForeground "#ebdbb2" { "Alacritty" "#282828" "Calculator" "#282828" }
+    IconManagerHighlight "#fabd2f"
+    MapWindowBackground "#665c54" { "Alacritty" "#d79921" "Calculator" "#d65d0e" "xclock" "#458588" }
+    MapWindowForeground "#ebdbb2" { "Alacritty" "#282828" }
+}
+
+# workspaces: button background, button text, root color, map lines
+WorkSpaces
+{
+    "Base"  {"#3c3836" "#fabd2f" "#282828" "#ebdbb2"}
+    "Web"   {"#3c3836" "#83a598" "#282828" "#ebdbb2"}
+    "Code"  {"#3c3836" "#8ec07c" "#282828" "#ebdbb2"}
+    "Media" {"#3c3836" "#d3869b" "#282828" "#ebdbb2"}
+}
+DontPaintRootWindow
+ShowWorkSpaceManager
+StartInMapState
+WorkSpaceManagerGeometry "480x100-12-12" 4
+OccupyAll { "xclock" }
+
+# window list, top right
+ShowIconManager
+IconManagerGeometry "300x10-20+20" 1
+IconManagerDontShow { "xclock" "WorkSpaceManager" "Workspace Manager" }
+SortIconManager
+
+LeftTitleButton ":menu" = f.menu "window"
+RightTitleButton ":iconify" = f.iconify
+RightTitleButton ":resize" = f.resize
+RightTitleButton ":xlogo" = f.delete
+
+# mouse on the background: menus. Super + drag: move and resize.
+Button1 = : root : f.menu "main"
+Button2 = : root : f.menu "window"
+Button3 = : root : f.menu "TwmWindows"
+Button1 = mod4 : window|icon|title|frame : f.move
+Button3 = mod4 : window|icon|title|frame : f.resize
+Button1 = : title : f.move
+Button2 = : title : f.raiselower
+Button1 = : iconmgr : f.iconify
+
+# keys
+"Return" = mod4 : all : f.exec "alacritty &"
+"d" = mod4 : all : f.exec "dmenu_run -fn 'Go Mono:size=11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828' &"
+"w" = mod4 : all : f.exec "firefox &"
+"e" = mod4 : all : f.exec "alacritty -e ranger &"
+"o" = mod4 : all : f.exec "alacritty -e cmus &"
+"v" = mod4 : all : f.exec "copyq toggle &"
+"q" = s | mod4 : window | title | frame : f.delete
+"f" = mod4 : window | title | frame : f.fullzoom
+"x" = s | mod4 : all : f.exec "/usr/local/bin/i3lock -c 282828 &"
+"e" = s | mod4 : all : f.quit
+"Print" = : all : f.exec "scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/' &"
+"XF86AudioRaiseVolume" = : all : f.exec "sndioctl -q output.level=+0.1 &"
+"XF86AudioLowerVolume" = : all : f.exec "sndioctl -q output.level=-0.1 &"
+"XF86AudioMute" = : all : f.exec "sndioctl -q output.mute=! &"
+"XF86MonBrightnessUp" = : all : f.exec "xbacklight -inc 10 &"
+"XF86MonBrightnessDown" = : all : f.exec "xbacklight -dec 10 &"
+"Right" = mod4 : all : f.rightworkspace
+"Left" = mod4 : all : f.leftworkspace
+"1" = mod4 : all : f.gotoworkspace "Base"
+"1" = s | mod4 : window | title | frame : f.function "toBase"
+"2" = mod4 : all : f.gotoworkspace "Web"
+"2" = s | mod4 : window | title | frame : f.function "toWeb"
+"3" = mod4 : all : f.gotoworkspace "Code"
+"3" = s | mod4 : window | title | frame : f.function "toCode"
+"4" = mod4 : all : f.gotoworkspace "Media"
+"4" = s | mod4 : window | title | frame : f.function "toMedia"
+
+# send a window: add the new workspace first, then leave the others
+Function "toBase"
+{
+    f.addtoworkspace "Base"
+    f.removefromworkspace "Web"
+    f.removefromworkspace "Code"
+    f.removefromworkspace "Media"
+}
+Function "toWeb"
+{
+    f.addtoworkspace "Web"
+    f.removefromworkspace "Base"
+    f.removefromworkspace "Code"
+    f.removefromworkspace "Media"
+}
+Function "toCode"
+{
+    f.addtoworkspace "Code"
+    f.removefromworkspace "Base"
+    f.removefromworkspace "Web"
+    f.removefromworkspace "Media"
+}
+Function "toMedia"
+{
+    f.addtoworkspace "Media"
+    f.removefromworkspace "Base"
+    f.removefromworkspace "Web"
+    f.removefromworkspace "Code"
+}
+
+menu "main"
+{
+    "ctwm"              f.title
+    "Terminal"          f.exec "alacritty &"
+    "Run..."            f.exec "dmenu_run &"
+    "Firefox"           f.exec "firefox &"
+    "Files (ranger)"    f.exec "alacritty -e ranger &"
+    "Music (cmus)"      f.exec "alacritty -e cmus &"
+    "Calculator"        f.exec "xcalc &"
+    "Windows"           f.menu "TwmWindows"
+    "Workspaces"        f.menu "TwmWorkspaces"
+    "Workspace map"     f.showworkspacemgr
+    "Lock screen"       f.exec "/usr/local/bin/i3lock -c 282828 &"
+    "Restart ctwm"      f.restart
+    "End session"       f.quit
+}
+
+menu "window"
+{
+    "Window"             f.title
+    "Iconify"            f.iconify
+    "Move"               f.move
+    "Resize"             f.resize
+    "Maximize"           f.fullzoom
+    "All workspaces"     f.occupyall
+    "Close"              f.delete
+}

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Volume down
+Exec=sndioctl -q output.level=-0.1
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Volume Down
+NoDisplay=true

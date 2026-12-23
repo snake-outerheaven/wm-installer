@@ -5,7 +5,7 @@
 #   sh test-session.sh amiwm jwm    only these
 #   SHOTS=dir sh test-session.sh    also saves dir/NAME.png (needs ImageMagick)
 # Needs stow, Xvfb, xterm and xwininfo; xdotool and ImageMagick for some of tests/*.sh.
-# It does not touch your session. Wayland ones are not started: X cannot run them.
+# It does not touch your session. Wayland ones run headless, by their own tests/NAME.sh.
 #
 # tests/NAME.sh, if there is one, is read before that session and may set
 #   ignore='regex'   lines of the log that are not errors
@@ -79,12 +79,15 @@ session() {	# $1 = the name; $2 = the process that must run
 	check "$1: a window opens" waitfor visible probe
 }
 
-[ $# -gt 0 ] || set -- $(sh "$SRC/install.sh" -l | awk '$2 != "wayland" { print $1 }')
+[ $# -gt 0 ] || set -- $(sh "$SRC/install.sh" -l | awk '{ print $1 }')
 for name; do
 	START=$(echo "$SRC/wm/$name/.config/wm-installer/start/$name".*)
 	[ -f "$START" ] || { echo "FAIL  $name: there is no such name"; FAILS=$((FAILS + 1)); continue; }
 	KIND=${START##*.}
-	[ "$KIND" != wayland ] || { echo "skip  $name is Wayland"; continue; }
+	if [ "$KIND" = wayland ]; then	# X cannot run it: its test is a program of its own
+		check "$name: tests/$name.sh" sh "$SRC/tests/$name.sh"
+		continue
+	fi
 	# every start file has the line: command -v PROGRAM >/dev/null || return
 	prog=$(sed -n 's/^command -v \([^ ]*\) .*|| return.*/\1/p' "$START" | head -1)
 	command -v "$prog" >/dev/null || { echo "skip  $name: $prog is not installed"; continue; }
@@ -98,8 +101,8 @@ for name; do
 			w=$(field wallpaper); w=${w:+wallpapers/$w}
 			check "$name: the wallpaper is set" waitfor paper "wm-installer/${w:-wallpaper}.png"
 		fi
+		if [ -n "${SHOTS:-}" ]; then mkdir -p "$SHOTS"; sleep 3; import -window root "$SHOTS/$name.png"; fi
 		extra
-		if [ -n "${SHOTS:-}" ]; then mkdir -p "$SHOTS"; import -window root "$SHOTS/$name.png"; fi
 		ended || check "$name: still running" running "${process:-$prog}"
 		if grep -iE 'syntax|parse|unknown|no such|not found' "$HOME/log" | grep -vE "$ignore"; then
 			check "$name: no errors in the log" false

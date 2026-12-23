@@ -1,0 +1,19 @@
+# about: GNOME 49 on X11, dark with yellow accent, keys as in cwm
+# packages: gnome
+# wallpaper: 12-estacao
+# process: gnome-shell
+# note: enable messagebus (rcctl enable messagebus) first; GNOME's own lock needs gdm, so i3lock is used
+# ~/.xinitrc reads this with "."
+
+command -v gnome-session >/dev/null || return
+
+export XDG_SESSION_TYPE=x11 XDG_CURRENT_DESKTOP=GNOME
+
+# settings and keys, loaded only the first time
+sh "$HOME/.config/gnome/setup.sh"
+
+command -v copyq >/dev/null && copyq &
+# lock after 5 idle minutes, as in the other sessions
+[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 282828" &
+
+exec gnome-session

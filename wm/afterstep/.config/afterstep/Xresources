@@ -1,0 +1,13 @@
+! colors for the swallowed xclock and for xcalc
+XClock*background: #282828
+XClock*foreground: #ebdbb2
+XClock*hourColor: #d79921
+XClock*minuteColor: #d79921
+XClock*majorColor: #ebdbb2
+XClock*minorColor: #a89984
+XCalc*background: #3c3836
+XCalc*foreground: #ebdbb2
+XCalc*Command.background: #504945
+XCalc*bevel.background: #282828
+XCalc*bevel.screen.background: #282828
+XCalc*bevel.screen.LCD.background: #282828

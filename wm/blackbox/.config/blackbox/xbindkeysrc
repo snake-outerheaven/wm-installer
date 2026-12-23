@@ -1,0 +1,61 @@
+# xbindkeys for Blackbox, which has no key bindings of its own
+# format: "command", then the key. Window actions go through EWMH (wmctrl, xdotool).
+
+"alacritty"
+  Mod4 + Return
+"dmenu_run -fn 'Go Mono-11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'"
+  Mod4 + d
+"firefox"
+  Mod4 + w
+"alacritty -e ranger"
+  Mod4 + e
+"alacritty -e cmus"
+  Mod4 + o
+"copyq toggle"
+  Mod4 + v
+
+# windows
+"wmctrl -c :ACTIVE:"
+  Mod4 + Shift + q
+"wmctrl -r :ACTIVE: -b toggle,fullscreen"
+  Mod4 + f
+"wmctrl -r :ACTIVE: -b toggle,maximized_vert,maximized_horz"
+  Mod4 + m
+
+# session
+"/usr/local/bin/i3lock -c 282828"
+  Mod4 + Shift + x
+"kill $BLACKBOX_PID"
+  Mod4 + Shift + e
+
+# workspaces
+"xdotool set_desktop 0"
+  Mod4 + 1
+"xdotool getactivewindow set_desktop_for_window %1 0"
+  Mod4 + Shift + 1
+"xdotool set_desktop 1"
+  Mod4 + 2
+"xdotool getactivewindow set_desktop_for_window %1 1"
+  Mod4 + Shift + 2
+"xdotool set_desktop 2"
+  Mod4 + 3
+"xdotool getactivewindow set_desktop_for_window %1 2"
+  Mod4 + Shift + 3
+"xdotool set_desktop 3"
+  Mod4 + 4
+"xdotool getactivewindow set_desktop_for_window %1 3"
+  Mod4 + Shift + 4
+
+# laptop keys
+"sndioctl -q output.level=+0.1"
+  XF86AudioRaiseVolume
+"sndioctl -q output.level=-0.1"
+  XF86AudioLowerVolume
+"sndioctl -q output.mute=!"
+  XF86AudioMute
+"xbacklight -inc 10"
+  XF86MonBrightnessUp
+"xbacklight -dec 10"
+  XF86MonBrightnessDown
+"scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'"
+  Print

@@ -1,0 +1,97 @@
+;; StumpWM: config in Common Lisp (Gruvbox dark)
+(in-package :stumpwm)
+(setf *startup-message* nil)
+(set-font "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1")
+;; messages and menus
+(set-fg-color "#ebdbb2")
+(set-bg-color "#282828")
+(set-border-color "#d79921")
+(set-msg-border-width 3)
+(setf *message-window-gravity* :bottom-right
+      *input-window-gravity* :center)
+;; windows: yellow on focus
+(set-focus-color "#d79921")
+(set-unfocus-color "#504945")
+(set-win-bg-color "#282828")
+(setf *normal-border-width* 3
+      *window-border-style* :tight)
+;; mode line at the top
+(setf *mode-line-position* :top
+      *mode-line-background-color* "#282828"
+      *mode-line-foreground-color* "#ebdbb2"
+      *mode-line-border-color* "#d79921"
+      *mode-line-border-width* 2
+      *mode-line-pad-x* 12
+      *mode-line-pad-y* 5
+      *window-format* " %n%s%20t "
+      *time-modeline-string* "%a %d/%m/%Y  %H:%M"
+      *screen-mode-line-format* (list "StumpWM  [%n]  %W ^> %d "))
+(enable-mode-line (current-screen) (current-head) t)
+
+;; four workspaces; the first one split: left, right top, right bottom
+(dolist (name '("2" "3" "4"))
+  (gnewbg name))
+(when (= 1 (length (group-frames (current-group))))
+  (run-commands "hsplit" "move-focus right" "vsplit" "move-focus left"))
+
+;; menu (Super+m)
+(defcommand main-menu () ()
+  (let ((pick (select-from-menu
+               (current-screen)
+               '(("Terminal" "exec alacritty")
+                 ("Firefox" "exec firefox")
+                 ("Files" "exec alacritty -e ranger")
+                 ("Music" "exec alacritty -e cmus")
+                 ("Lock" "exec /usr/local/bin/i3lock -c 282828")
+                 ("End session" "quit"))
+               "Menu")))
+    (when pick
+      (run-commands (second pick)))))
+
+;; keys: Super, no prefix
+(loop for (key command)
+      in '(("s-RET" "exec alacritty")
+           ("s-d" "exec")
+           ("s-m" "main-menu")
+           ("s-w" "exec firefox")
+           ("s-e" "exec alacritty -e ranger")
+           ("s-o" "exec alacritty -e cmus")
+           ("s-v" "exec copyq toggle")
+           ("s-X" "exec /usr/local/bin/i3lock -c 282828")
+           ("s-E" "quit")
+           ("s-Q" "delete-window")
+           ("s-f" "fullscreen")
+           ("s-s" "hsplit")
+           ("s-S" "vsplit")
+           ("s-r" "remove-split")
+           ("s-TAB" "next-in-frame")
+           ("s-Left" "move-focus left")
+           ("s-Right" "move-focus right")
+           ("s-Up" "move-focus up")
+           ("s-Down" "move-focus down")
+           ("s-h" "move-focus left")
+           ("s-l" "move-focus right")
+           ("s-k" "move-focus up")
+           ("s-j" "move-focus down")
+           ("s-1" "gselect 1")
+           ("s-2" "gselect 2")
+           ("s-3" "gselect 3")
+           ("s-4" "gselect 4")
+           ("s-!" "gmove 1") ; Shift+number on a US layout
+           ("s-@" "gmove 2")
+           ("s-#" "gmove 3")
+           ("s-$" "gmove 4")
+           ("Print" "exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'")
+           ("XF86AudioRaiseVolume" "exec sndioctl -q output.level=+0.1")
+           ("XF86AudioLowerVolume" "exec sndioctl -q output.level=-0.1")
+           ("XF86AudioMute" "exec sndioctl -q output.mute=!")
+           ("XF86MonBrightnessUp" "exec xbacklight -inc 10")
+           ("XF86MonBrightnessDown" "exec xbacklight -dec 10"))
+      do (define-key *top-map* (kbd key) command))
+
+;; the same programs after the prefix (C-t, then the key)
+(define-key *root-map* (kbd "c") "exec alacritty")
+(define-key *root-map* (kbd "b") "exec firefox")
+(define-key *root-map* (kbd "e") "exec alacritty -e ranger")
+(define-key *root-map* (kbd "m") "exec alacritty -e cmus")
+(define-key *root-map* (kbd "C-l") "exec /usr/local/bin/i3lock -c 282828")

@@ -1,0 +1,7 @@
+# about: a NeXTSTEP desktop with a dock, a clip and miniwindows
+# packages: windowmaker
+# wallpaper: 12-estacao
+# note: settings are in ~/GNUstep/Defaults; Window Maker rewrites them
+command -v wmaker >/dev/null || return
+(sleep 2; wallpaper) &	# in case the system defaults paint the root window
+exec wmaker

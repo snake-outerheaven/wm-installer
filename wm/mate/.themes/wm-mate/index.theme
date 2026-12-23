@@ -1,0 +1,5 @@
+[X-GNOME-Metatheme]
+Name=wm-mate
+Comment=Gruvbox dark
+GtkTheme=wm-mate
+IconTheme=Papirus-Dark

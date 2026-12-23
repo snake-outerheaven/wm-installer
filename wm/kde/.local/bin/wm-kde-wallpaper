@@ -1,0 +1,14 @@
+#!/bin/sh
+# sets the installer's wallpaper once; after that the one you pick in Plasma stays
+mark="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/kde-wallpaper-set"
+[ -f "$mark" ] && exit 0
+i=0
+while [ "$i" -lt 30 ]; do
+	sleep 2
+	if plasma-apply-wallpaperimage "$HOME/.local/share/wm-installer/wallpapers/09-aurora.png"; then
+		: >"$mark"
+		exit 0
+	fi
+	i=$((i + 1))
+done
+exit 1

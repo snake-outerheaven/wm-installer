@@ -1,0 +1,7 @@
+session.configVersion: 13
+session.keyFile: ~/.config/lumina-desktop/fluxbox-keys
+session.styleFile: ~/.config/lumina/style
+session.screen0.workspaces: 4
+session.screen0.workspaceNames: 1,2,3,4,
+session.screen0.toolbar.visible: false
+session.screen0.focusModel: ClickFocus

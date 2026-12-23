@@ -1,0 +1,3 @@
+#!/bin/sh
+# openbox with the config of the LXQt session (~/.config/openbox stays free for plain openbox)
+exec openbox --config-file "$HOME/.config/lxqt/openbox/rc.xml" "$@"

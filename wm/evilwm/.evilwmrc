@@ -1,0 +1,21 @@
+# evilwm: minimal, no bar or menu (Gruvbox dark). One option per line.
+term alacritty
+fn -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+# frames: focused yellow, focused and pinned blue (fc), others gray
+fg #d79921
+fc #458588
+bg #504945
+bw 5
+snap 12
+numvdesks 4
+# keys use Super; Super+Shift resizes. Mouse uses Alt: move (1), resize (2), lower (3)
+mask1 mod4
+altmask shift
+mask2 alt
+bind mod4+shift+q=delete
+bind mod4+f=resize,toggle+v+h
+bind mod4+p=fix,toggle
+# free Super+d (dock), Super+x and Super+Shift+x (maximize): xbindkeys uses them
+bind mod4+d
+bind mod4+x
+bind mod4+shift+x

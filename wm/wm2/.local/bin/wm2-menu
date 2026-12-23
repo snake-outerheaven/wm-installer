@@ -1,0 +1,13 @@
+#!/bin/sh
+# session menu for wm2 (its own menu only has New and hidden windows)
+pick=$(printf '%s\n' Terminal Firefox Files Music Run Lock "End session" |
+	dmenu -i -p wm2 -l 7 -fn 'Go Mono:size=11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828')
+case $pick in
+Terminal) exec alacritty ;;
+Firefox) exec firefox ;;
+Files) exec alacritty -e ranger ;;
+Music) exec alacritty -e cmus ;;
+Run) exec dmenu_run ;;
+Lock) exec /usr/local/bin/i3lock -c 282828 ;;
+"End session") [ -n "${WM2_PID:-}" ] && kill "$WM2_PID" ;;
+esac

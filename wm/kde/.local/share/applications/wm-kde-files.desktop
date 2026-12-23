@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Files (ranger)
+Exec=alacritty -e ranger
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Meta+E

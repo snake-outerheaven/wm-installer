@@ -1,0 +1,8 @@
+[begin] (Applications)
+  [exec] (Terminal) {alacritty}
+  [exec] (Firefox) {firefox}
+  [exec] (Files) {alacritty -e ranger}
+  [exec] (Music) {alacritty -e cmus}
+  [exec] (Lock screen) {/usr/local/bin/i3lock -c 282828}
+  [exec] (End session) {kill $WM_INSTALLER_SESSION}
+[end]

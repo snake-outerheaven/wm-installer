@@ -1,0 +1,15 @@
+# about: i3 in Wayland: tabbed tiling, waybar, keys as in cwm
+# packages: sway swaylock swayidle swaybg waybar wmenu grim wl-clipboard
+# wallpaper: 17-asteroides
+# note: from a text console (stop xenodm first): sh ~/.config/wm-installer/start/sway.wayland
+# not read by ~/.xinitrc
+
+command -v sway >/dev/null || return
+
+# copyq falls back to Xwayland if Qt has no Wayland plugin
+export QT_QPA_PLATFORM="wayland;xcb"
+
+run=sway
+# the port's script sets XDG_RUNTIME_DIR, the DRM device and the seat
+command -v startsway.sh >/dev/null && run=startsway.sh
+exec dbus-run-session -- "$run"

@@ -1,0 +1,15 @@
+# about: stacking compositor like Openbox: root menu and taskbar
+# packages: labwc swaylock swayidle swaybg waybar grim wl-clipboard
+# wallpaper: 03-dunas
+# note: from a text console (stop xenodm first): sh ~/.config/wm-installer/start/labwc.wayland
+# not read by ~/.xinitrc
+
+command -v labwc >/dev/null || return
+
+# as in /usr/local/bin/startsway.sh: OpenBSD has no XDG_RUNTIME_DIR nor a seat daemon
+[ -n "${XDG_RUNTIME_DIR:-}" ] || export XDG_RUNTIME_DIR="$HOME/.local/run"
+mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+export WLR_DRM_DEVICES="${WLR_DRM_DEVICES:-/dev/dri/card0}" LIBSEAT_BACKEND="${LIBSEAT_BACKEND:-noop}"
+export XDG_CURRENT_DESKTOP=labwc QT_QPA_PLATFORM="wayland;xcb"
+
+exec dbus-run-session -- labwc

@@ -1,0 +1,11 @@
+! Blackbox settings. Blackbox rewrites this file, so it is yours after the install.
+session.menuFile: ~/.config/blackbox/menu
+session.styleFile: ~/.config/blackbox/styles/gruvbox
+session.screen0.workspaces: 4
+session.screen0.workspaceNames: code,web,music,extra
+session.screen0.toolbar.onTop: False
+session.screen0.toolbar.placement: BottomCenter
+session.screen0.toolbar.widthPercent: 70
+session.screen0.strftimeFormat: %H:%M  %d/%m
+session.focusModel: ClickToFocus
+session.windowPlacement: RowSmartPlacement

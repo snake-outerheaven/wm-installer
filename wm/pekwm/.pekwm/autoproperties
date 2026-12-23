@@ -1,0 +1,8 @@
+# terminals whose name starts with "tab" share one frame (tabs)
+Property = "^tab,^XTerm" {
+    ApplyOn = "Start New"
+    Group = "tabs" {
+        Size = "8"
+        Raise = "True"
+    }
+}

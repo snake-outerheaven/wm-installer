@@ -1,0 +1,8 @@
+{
+  "layer": "top", "position": "bottom", "height": 34,
+  "modules-left": ["custom/menu", "wlr/taskbar"],
+  "modules-right": ["clock"],
+  "custom/menu": { "format": "menu: Super+d", "tooltip": false },
+  "wlr/taskbar": { "format": "{title}", "on-click": "activate" },
+  "clock": { "format": "{:%d/%m  %H:%M}" }
+}

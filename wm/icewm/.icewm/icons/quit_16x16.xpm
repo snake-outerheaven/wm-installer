@@ -1,0 +1,25 @@
+/* XPM */
+static const char *sair_16x16[] = {
+/* columns rows colors chars-per-pixel */
+"16 16 3 1 ",
+"  c #CCCC24241D1D",
+". c #FBFBF1F1C7C7",
+"X c None",
+/* pixels */
+"XXXXXXXXXXXXXXXX",
+"XXXXXX     XXXXX",
+"XXXX         XXX",
+"XXX    ..     XX",
+"XX     ..      X",
+"XX     ..      X",
+"X      ..       ",
+"X      ..       ",
+"X      ..       ",
+"X               ",
+"X               ",
+"XX             X",
+"XX             X",
+"XXX           XX",
+"XXXX         XXX",
+"XXXXXX     XXXXX"
+};

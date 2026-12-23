@@ -1,0 +1,10 @@
+# about: KDE Plasma desktop (X11): Gruvbox colors, keys like cwm
+# packages: kde-plasma
+# wallpaper: 09-aurora
+# process: plasmashell
+# note: use the "kde" login class (doas usermod -L kde you); settings are copies that stay yours
+command -v startplasma-x11 >/dev/null || return
+command -v copyq >/dev/null && copyq &
+# ck-launch-session (consolekit2) is how the package README starts Plasma
+command -v ck-launch-session >/dev/null && exec ck-launch-session startplasma-x11
+exec startplasma-x11

@@ -1,0 +1,5 @@
+[X-GNOME-Metatheme]
+Name=wm-xfce
+Comment=Gruvbox dark
+GtkTheme=wm-xfce
+IconTheme=Papirus-Dark

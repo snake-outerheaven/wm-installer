@@ -1,0 +1,21 @@
+# Gruvbox dark, yellow on focus
+border.width: 3
+padding.height: 5
+window.active.border.color: #d79921
+window.inactive.border.color: #3c3836
+window.active.title.bg.color: #d79921
+window.inactive.title.bg.color: #3c3836
+window.active.label.text.color: #282828
+window.inactive.label.text.color: #a89984
+window.active.button.unpressed.image.color: #282828
+window.inactive.button.unpressed.image.color: #a89984
+window.label.text.justify: center
+menu.width.min: 260
+menu.width.max: 320
+menu.items.padding.x: 14
+menu.items.padding.y: 9
+menu.items.bg.color: #3c3836
+menu.items.text.color: #ebdbb2
+menu.items.active.bg.color: #fabd2f
+menu.items.active.text.color: #282828
+menu.separator.color: #665c54

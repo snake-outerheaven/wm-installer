@@ -1,0 +1,15 @@
+# about: 3D compositor: cube, expo and scale, with decorations and taskbar
+# packages: wayfire swaylock swayidle swaybg waybar wmenu grim wl-clipboard
+# wallpaper: 14-comboio
+# note: from a text console (stop xenodm first): sh ~/.config/wm-installer/start/wayfire.wayland
+# not read by ~/.xinitrc
+
+command -v wayfire >/dev/null || return
+
+# as in /usr/local/bin/startsway.sh: OpenBSD has no XDG_RUNTIME_DIR nor a seat daemon
+[ -n "${XDG_RUNTIME_DIR:-}" ] || export XDG_RUNTIME_DIR="$HOME/.local/run"
+mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
+export WLR_DRM_DEVICES="${WLR_DRM_DEVICES:-/dev/dri/card0}" LIBSEAT_BACKEND="${LIBSEAT_BACKEND:-noop}"
+export XDG_CURRENT_DESKTOP=wayfire QT_QPA_PLATFORM="wayland;xcb"
+
+exec dbus-run-session -- wayfire -c "$HOME/.config/wayfire/wayfire.ini"

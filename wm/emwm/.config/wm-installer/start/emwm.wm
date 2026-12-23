@@ -1,0 +1,6 @@
+# about: enhanced Motif window manager: icon box and a hand-written root menu
+# packages: emwm
+# wallpaper: 12-estacao
+command -v emwm >/dev/null || return
+xrdb -merge "$HOME/.config/emwm/Xresources"
+exec emwm

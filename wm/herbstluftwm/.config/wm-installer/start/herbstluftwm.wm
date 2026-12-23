@@ -1,0 +1,5 @@
+# about: manual tiling: visible frames, tabs and a lemonbar panel
+# packages: herbstluftwm lemonbar dmenu
+# wallpaper: 09-aurora
+command -v herbstluftwm >/dev/null || return
+exec herbstluftwm

@@ -1,0 +1,7 @@
+# about: floating WM scripted in Lisp, with its own Gruvbox theme
+# packages: sawfish dmenu
+# wallpaper: 12-estacao
+command -v sawfish >/dev/null || return
+# menu colors: ~/.gtkrc-2.0 (shared) first, then ours on top
+export GTK2_RC_FILES="$HOME/.gtkrc-2.0:$HOME/.config/sawfish/gtkrc"
+exec sawfish

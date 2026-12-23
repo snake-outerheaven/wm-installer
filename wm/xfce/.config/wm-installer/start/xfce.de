@@ -1,0 +1,26 @@
+# about: Xfce desktop in Gruvbox dark: one top panel, four workspaces
+# packages: xfce
+# wallpaper: 02-cidade
+# process: xfce4-session
+# note: for shutdown and reboot from Xfce: doas rcctl enable messagebus && doas rcctl start messagebus
+command -v startxfce4 >/dev/null || return
+
+# the picture is set once per monitor; what you pick later stays
+img="$HOME/.local/share/wm-installer/wallpapers/02-cidade.png"
+if command -v xfconf-query >/dev/null && command -v xrandr >/dev/null; then
+	for m in $(xrandr --query | awk '$2 == "connected" { print $1 }'); do
+		for n in 0 1 2 3; do
+			p="/backdrop/screen0/monitor$m/workspace$n"
+			xfconf-query -c xfce4-desktop -p "$p/last-image" >/dev/null 2>&1 && continue
+			xfconf-query -c xfce4-desktop -p "$p/last-image" -n -t string -s "$img"
+			xfconf-query -c xfce4-desktop -p "$p/image-style" -n -t int -s 5
+		done
+	done
+fi
+
+command -v copyq >/dev/null && copyq &
+# ConsoleKit, when present, lets the logout dialog shut down and reboot
+if command -v ck-launch-session >/dev/null; then
+	exec startxfce4 --with-ck-launch
+fi
+exec startxfce4

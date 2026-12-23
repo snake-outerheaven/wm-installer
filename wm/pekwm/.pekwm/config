@@ -1,0 +1,33 @@
+# pekwm main configuration
+Files {
+    Keys = "~/.pekwm/keys"
+    Mouse = "~/.pekwm/mouse"
+    Menu = "~/.pekwm/menu"
+    Start = "~/.pekwm/start"
+    AutoProps = "~/.pekwm/autoproperties"
+    Theme = "~/.pekwm/themes/gruvbox"
+}
+MoveResize {
+    EdgeAttract = "10"
+    EdgeResist = "10"
+    WindowAttract = "8"
+    WindowResist = "8"
+    OpaqueMove = "True"
+}
+Screen {
+    Workspaces = "4"
+    WorkspacesPerRow = "4"
+    WorkspaceNames = "code;web;music;extra"
+    ShowFrameList = "True"
+    ShowStatusWindow = "True"
+    ShowClientID = "False"
+    ShowWorkspaceIndicator = "500"
+    PlaceNew = "False"
+    FocusNew = "True"
+    TrimTitle = "..."
+}
+Menu {
+    Select = "Motion"
+    Enter = "Motion ButtonPress"
+    Exec = "ButtonRelease"
+}

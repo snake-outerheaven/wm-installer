@@ -1,0 +1,13 @@
+# modules started with AfterStep (no banner)
+Function "WorkspaceModules"
+	Module  "I"	WinList
+	Module  "I"	Wharf
+	Module  "I"	Pager 0 3
+EndFunction
+Function "InitFunction"
+	Function "I"    WorkspaceState
+	Function "I"    WorkspaceModules
+EndFunction
+Function "RestartFunction"
+	Function "I"    WorkspaceModules
+EndFunction

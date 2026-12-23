@@ -1,0 +1,32 @@
+! Gruvbox dark for emwm (resource class Emwm)
+Emwm*fontList:                 -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+Emwm*background:               #504945
+Emwm*foreground:               #ebdbb2
+Emwm*activeBackground:         #d79921
+Emwm*activeForeground:         #282828
+Emwm*menu*background:          #3c3836
+Emwm*menu*foreground:          #ebdbb2
+Emwm*feedback*background:      #3c3836
+Emwm*icon*background:          #504945
+Emwm*icon*foreground:          #ebdbb2
+Emwm*icon*activeBackground:    #d79921
+Emwm*icon*activeForeground:    #282828
+Emwm*iconImageBackground:      #3c3836
+Emwm*iconImageForeground:      #fabd2f
+Emwm*iconDecoration:           image label
+Emwm*frameBorderWidth:         5
+Emwm*resizeBorderWidth:        9
+Emwm*keyboardFocusPolicy:      explicit
+Emwm*focusAutoRaise:           True
+Emwm*useIconBox:               True
+Emwm*iconBoxName:              iconbox
+Emwm*iconBoxTitle:             Icons
+Emwm*iconBoxGeometry:          6x1+30-30
+Emwm*configFile:               .emwmrc
+! xcalc
+XCalc*background: #3c3836
+XCalc*foreground: #ebdbb2
+XCalc*Command.background: #504945
+XCalc*bevel.background: #282828
+XCalc*bevel.screen.background: #282828
+XCalc*bevel.screen.LCD.background: #282828

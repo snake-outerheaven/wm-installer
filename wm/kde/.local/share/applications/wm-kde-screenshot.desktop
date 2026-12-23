@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+Exec=wm-kde-screenshot
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Print
+NoDisplay=true

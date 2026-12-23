@@ -1,0 +1,8 @@
+# about: a tiny window manager with sideways title bars, in Gruvbox
+# packages: flwm xbindkeys dmenu
+# wallpaper: 04-floresta
+command -v flwm >/dev/null || return
+export FLWM_PID=$$	# flwm takes over this process: Super+Shift+e ends it
+command -v xbindkeys >/dev/null && xbindkeys -f "$HOME/.config/flwm/xbindkeysrc"	# goes to the background
+# colors: flwm takes them on the command line. -x: the menu says Exit, not logout
+exec flwm -x -bg '#504945' -fg '#ebdbb2' -bg2 '#282828' -cfg '#d79921' -cbg '#282828'

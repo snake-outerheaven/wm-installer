@@ -1,0 +1,9 @@
+/* Gruvbox dark, yellow on focus */
+LXQtPanel #BackgroundWidget { background: #282828; border-top: 1px solid #504945; }
+LXQtPanel QToolButton { color: #ebdbb2; background: transparent; border: 0; padding: 3px 6px; }
+LXQtPanel QToolButton:hover { background: #3c3836; }
+LXQtTaskBar QToolButton:checked, DesktopSwitch QToolButton:checked { background: #d79921; color: #282828; }
+LXQtPanel QLabel, WorldClock QLabel { color: #ebdbb2; }
+QMenu { background: #282828; color: #ebdbb2; border: 1px solid #d79921; }
+QMenu::item:selected { background: #d79921; color: #282828; }
+QToolTip { background: #282828; color: #ebdbb2; border: 1px solid #d79921; }

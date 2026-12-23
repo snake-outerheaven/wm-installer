@@ -1,0 +1,27 @@
+{
+  Dock = {
+    Applications = (
+      { Command = "WPrefs"; Name = "Logo.WMDock"; AutoLaunch = No; Forced = No; Position = "0,0"; Lock = Yes; },
+      { Command = "alacritty"; Name = "Alacritty.Alacritty"; AutoLaunch = No; Forced = No; Position = "0,1"; Lock = Yes; },
+      { Command = "firefox"; Name = "Navigator.firefox"; AutoLaunch = No; Forced = No; Position = "0,2"; Lock = Yes; },
+      { Command = "alacritty --class Ranger,ranger -e ranger"; Name = "ranger.Ranger"; AutoLaunch = No; Forced = No; Position = "0,3"; Lock = Yes; },
+      { Command = "alacritty --class Cmus,cmus -e cmus"; Name = "cmus.Cmus"; AutoLaunch = No; Forced = No; Position = "0,4"; Lock = Yes; },
+      { Command = "xcalc"; Name = "xcalc.XCalc"; AutoLaunch = No; Forced = No; Position = "0,5"; Lock = Yes; },
+      { Command = "/usr/local/bin/i3lock -c 282828"; Name = "i3lock.I3lock"; AutoLaunch = No; Forced = No; Position = "0,6"; Lock = Yes; }
+    );
+    Position = "1856,0";
+    Lowered = No;
+  };
+  Clip = { Command = "-"; Name = Logo.WMClip; AutoLaunch = No; Forced = No; Position = "0,0"; };
+  Workspaces = (
+    { Name = "Main"; Clip = { Lowered = No; Collapsed = No; AutoAttractIcons = No; KeepAttracted = No;
+        Applications = (
+          { Command = "alacritty"; Name = "Alacritty.Alacritty"; AutoLaunch = No; Forced = No; Position = "1,0"; },
+          { Command = "firefox"; Name = "Navigator.firefox"; AutoLaunch = No; Forced = No; Position = "2,0"; },
+          { Command = "WPrefs"; Name = "WPrefs.WPrefs"; AutoLaunch = No; Forced = No; Position = "3,0"; }
+        ); }; },
+    { Name = "Web"; Clip = { Applications = (); }; },
+    { Name = "Code"; Clip = { Applications = (); }; },
+    { Name = "Media"; Clip = { Applications = (); }; }
+  );
+}

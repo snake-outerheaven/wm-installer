@@ -1,0 +1,158 @@
+[services][wm-kde-terminal.desktop]
+_launch=Meta+Return
+
+[wm-kde-terminal.desktop]
+_k_friendly_name=Terminal
+_launch=Meta+Return,none,Terminal
+
+[services][wm-kde-web.desktop]
+_launch=Meta+W
+
+[wm-kde-web.desktop]
+_k_friendly_name=Web browser
+_launch=Meta+W,none,Web browser
+
+[services][wm-kde-files.desktop]
+_launch=Meta+E
+
+[wm-kde-files.desktop]
+_k_friendly_name=Files (ranger)
+_launch=Meta+E,none,Files (ranger)
+
+[services][wm-kde-music.desktop]
+_launch=Meta+O
+
+[wm-kde-music.desktop]
+_k_friendly_name=Music (cmus)
+_launch=Meta+O,none,Music (cmus)
+
+[services][wm-kde-clipboard.desktop]
+_launch=Meta+V
+
+[wm-kde-clipboard.desktop]
+_k_friendly_name=Clipboard (copyq)
+_launch=Meta+V,none,Clipboard (copyq)
+
+[services][wm-kde-lock.desktop]
+_launch=Meta+Shift+X
+
+[wm-kde-lock.desktop]
+_k_friendly_name=Lock screen (i3lock)
+_launch=Meta+Shift+X,none,Lock screen (i3lock)
+
+[services][wm-kde-volume-up.desktop]
+_launch=Volume Up
+
+[wm-kde-volume-up.desktop]
+_k_friendly_name=Volume up
+_launch=Volume Up,none,Volume up
+
+[services][wm-kde-volume-down.desktop]
+_launch=Volume Down
+
+[wm-kde-volume-down.desktop]
+_k_friendly_name=Volume down
+_launch=Volume Down,none,Volume down
+
+[services][wm-kde-mute.desktop]
+_launch=Volume Mute
+
+[wm-kde-mute.desktop]
+_k_friendly_name=Mute
+_launch=Volume Mute,none,Mute
+
+[services][wm-kde-brightness-up.desktop]
+_launch=Monitor Brightness Up
+
+[wm-kde-brightness-up.desktop]
+_k_friendly_name=Brightness up
+_launch=Monitor Brightness Up,none,Brightness up
+
+[services][wm-kde-brightness-down.desktop]
+_launch=Monitor Brightness Down
+
+[wm-kde-brightness-down.desktop]
+_k_friendly_name=Brightness down
+_launch=Monitor Brightness Down,none,Brightness down
+
+[services][wm-kde-screenshot.desktop]
+_launch=Print
+
+[wm-kde-screenshot.desktop]
+_k_friendly_name=Screenshot
+_launch=Print,none,Screenshot
+
+[kwin]
+_k_friendly_name=KWin
+Window Close=Meta+Shift+Q\tAlt+F4,Alt+F4,Close Window
+Window Fullscreen=Meta+F,none,Make Window Fullscreen
+Window Maximize=Meta+M\tMeta+PgUp,Meta+PgUp,Maximize Window
+Switch to Desktop 1=Meta+1,Ctrl+F1,Switch to Desktop 1
+Window to Desktop 1=Meta+!\tMeta+Shift+1,none,Window to Desktop 1
+Switch to Desktop 2=Meta+2,Ctrl+F2,Switch to Desktop 2
+Window to Desktop 2=Meta+@\tMeta+Shift+2,none,Window to Desktop 2
+Switch to Desktop 3=Meta+3,Ctrl+F3,Switch to Desktop 3
+Window to Desktop 3=Meta+#\tMeta+Shift+3,none,Window to Desktop 3
+Switch to Desktop 4=Meta+4,Ctrl+F4,Switch to Desktop 4
+Window to Desktop 4=Meta+$\tMeta+Shift+4,none,Window to Desktop 4
+Switch to Desktop 5=Meta+5,Ctrl+F5,Switch to Desktop 5
+Window to Desktop 5=Meta+%\tMeta+Shift+5,none,Window to Desktop 5
+Switch to Desktop 6=Meta+6,Ctrl+F6,Switch to Desktop 6
+Window to Desktop 6=Meta+^\tMeta+Shift+6,none,Window to Desktop 6
+Switch to Desktop 7=Meta+7,Ctrl+F7,Switch to Desktop 7
+Window to Desktop 7=Meta+&\tMeta+Shift+7,none,Window to Desktop 7
+Switch to Desktop 8=Meta+8,Ctrl+F8,Switch to Desktop 8
+Window to Desktop 8=Meta+*\tMeta+Shift+8,none,Window to Desktop 8
+Switch to Desktop 9=Meta+9,Ctrl+F9,Switch to Desktop 9
+Window to Desktop 9=Meta+(\tMeta+Shift+9,none,Window to Desktop 9
+Overview=none,Meta+W,Toggle Overview
+Show Desktop=none,Meta+D,Peek at Desktop
+
+[plasmashell]
+_k_friendly_name=plasmashell
+activate task manager entry 1=none,Meta+1,Activate Task Manager Entry 1
+activate task manager entry 2=none,Meta+2,Activate Task Manager Entry 2
+activate task manager entry 3=none,Meta+3,Activate Task Manager Entry 3
+activate task manager entry 4=none,Meta+4,Activate Task Manager Entry 4
+activate task manager entry 5=none,Meta+5,Activate Task Manager Entry 5
+activate task manager entry 6=none,Meta+6,Activate Task Manager Entry 6
+activate task manager entry 7=none,Meta+7,Activate Task Manager Entry 7
+activate task manager entry 8=none,Meta+8,Activate Task Manager Entry 8
+activate task manager entry 9=none,Meta+9,Activate Task Manager Entry 9
+show-on-mouse-pos=none,Meta+V,Show Clipboard Items at Mouse Position
+
+[ksmserver]
+_k_friendly_name=Session Management
+Log Out=Meta+Shift+E,Ctrl+Alt+Del,Log Out
+
+[org_kde_powerdevil]
+_k_friendly_name=Power Management
+Decrease Screen Brightness=none,Monitor Brightness Down,Decrease Screen Brightness
+Increase Screen Brightness=none,Monitor Brightness Up,Increase Screen Brightness
+
+[kmix]
+_k_friendly_name=Audio Volume
+decrease_volume=none,Volume Down,Decrease Volume
+increase_volume=none,Volume Up,Increase Volume
+mute=none,Volume Mute,Mute
+
+[services][org.kde.krunner.desktop]
+_launch=Meta+D\tAlt+Space
+
+[org.kde.krunner.desktop]
+_k_friendly_name=KRunner
+_launch=Meta+D\tAlt+Space,Alt+Space,KRunner
+
+[services][org.kde.dolphin.desktop]
+_launch=none
+
+[org.kde.dolphin.desktop]
+_k_friendly_name=Dolphin
+_launch=none,Meta+E,Dolphin
+
+[services][org.kde.spectacle.desktop]
+_launch=none
+
+[org.kde.spectacle.desktop]
+_k_friendly_name=Spectacle
+_launch=none,Print,Spectacle

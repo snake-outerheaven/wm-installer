@@ -1,0 +1,123 @@
+# ~/.twmrc - twm in Gruvbox dark: icon manager and one title color per program
+# Super = mod4. Reload: root menu > Restart twm.
+NoGrabServer
+RandomPlacement
+DecorateTransients
+RestartPreviousState
+NoTitleHighlight
+BorderWidth 4
+TitlePadding 8
+FramePadding 3
+ButtonIndent 1
+MenuBorderWidth 2
+TitleButtonBorderWidth 1
+
+# core fonts from base X
+TitleFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+MenuFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+IconFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+ResizeFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+IconManagerFont "-misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1"
+
+# window list, top right
+ShowIconManager
+IconManagerGeometry "340x10-20+20" 1
+IconManagerDontShow { "xclock" }
+SortIconManager
+
+LeftTitleButton ":menu" = f.menu "window"
+RightTitleButton ":resize" = f.resize
+RightTitleButton ":xlogo" = f.delete
+
+Color
+{
+    DefaultBackground "#282828"
+    DefaultForeground "#ebdbb2"
+    BorderColor "#d79921"
+    BorderTileBackground "#504945"
+    BorderTileForeground "#504945"
+    TitleBackground "#504945" {
+        "Alacritty"  "#d79921"
+        "Calculator" "#d65d0e"
+        "xclock"     "#458588"
+    }
+    TitleForeground "#ebdbb2" {
+        "Alacritty"  "#282828"
+        "Calculator" "#282828"
+    }
+    MenuBackground "#3c3836"
+    MenuForeground "#ebdbb2"
+    MenuTitleBackground "#d79921"
+    MenuTitleForeground "#282828"
+    MenuBorderColor "#665c54"
+    IconBackground "#3c3836"
+    IconForeground "#ebdbb2"
+    IconBorderColor "#d79921"
+    IconManagerBackground "#3c3836" {
+        "Alacritty"  "#d79921"
+        "Calculator" "#d65d0e"
+    }
+    IconManagerForeground "#ebdbb2" {
+        "Alacritty"  "#282828"
+        "Calculator" "#282828"
+    }
+    IconManagerHighlight "#fabd2f"
+}
+
+# mouse on the background: menus. Super + drag: move and resize.
+Button1 = : root : f.menu "main"
+Button2 = : root : f.menu "window"
+Button3 = : root : f.menu "TwmWindows"
+Button1 = mod4 : window|icon|title|frame : f.move
+Button3 = mod4 : window|icon|title|frame : f.resize
+Button1 = : title : f.move
+Button2 = : title : f.raiselower
+Button1 = : icon : f.iconify
+Button1 = : iconmgr : f.iconify
+
+# keys
+"Return" = mod4 : all : f.exec "alacritty &"
+"d" = mod4 : all : f.exec "dmenu_run -fn 'Go Mono:size=11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828' &"
+"w" = mod4 : all : f.exec "firefox &"
+"e" = mod4 : all : f.exec "alacritty -e ranger &"
+"o" = mod4 : all : f.exec "alacritty -e cmus &"
+"v" = mod4 : all : f.exec "copyq toggle &"
+"q" = s | mod4 : window | title | frame : f.delete
+"f" = mod4 : window | title | frame : f.fullzoom
+"x" = s | mod4 : all : f.exec "/usr/local/bin/i3lock -c 282828 &"
+"e" = s | mod4 : all : f.quit
+"Print" = : all : f.exec "scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/' &"
+"XF86AudioRaiseVolume" = : all : f.exec "sndioctl -q output.level=+0.1 &"
+"XF86AudioLowerVolume" = : all : f.exec "sndioctl -q output.level=-0.1 &"
+"XF86AudioMute" = : all : f.exec "sndioctl -q output.mute=! &"
+"XF86MonBrightnessUp" = : all : f.exec "xbacklight -inc 10 &"
+"XF86MonBrightnessDown" = : all : f.exec "xbacklight -dec 10 &"
+
+menu "main"
+{
+    "twm"               f.title
+    "Terminal"          f.exec "alacritty &"
+    "Run..."            f.exec "dmenu_run &"
+    "Firefox"           f.exec "firefox &"
+    "Files (ranger)"    f.exec "alacritty -e ranger &"
+    "Music (cmus)"      f.exec "alacritty -e cmus &"
+    "Calculator"        f.exec "xcalc &"
+    "Windows"           f.menu "TwmWindows"
+    "Show window list"  f.showiconmgr
+    "Hide window list"  f.hideiconmgr
+    "Lock screen"       f.exec "/usr/local/bin/i3lock -c 282828 &"
+    "Restart twm"       f.restart
+    "End session"       f.quit
+}
+
+menu "window"
+{
+    "Window"    f.title
+    "Iconify"   f.iconify
+    "Move"      f.move
+    "Resize"    f.resize
+    "Maximize"  f.fullzoom
+    "Raise"     f.raise
+    "Lower"     f.lower
+    "Close"     f.delete
+}

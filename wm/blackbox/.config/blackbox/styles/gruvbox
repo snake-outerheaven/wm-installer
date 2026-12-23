@@ -1,0 +1,80 @@
+! Gruvbox dark style for Blackbox 0.70
+*font: Go Mono-11
+*borderColor: #665c54
+*borderWidth: 2
+*marginWidth: 4
+*backgroundColor: #282828
+*color1: #282828
+*color2: #282828
+*textColor: #ebdbb2
+*foregroundColor: #ebdbb2
+! menu
+menu.title.appearance: flat solid
+menu.title.backgroundColor: #d79921
+menu.title.textColor: #282828
+menu.title.foregroundColor: #282828
+menu.title.alignment: center
+menu.title.font: Go Mono-11:bold
+menu.title.marginWidth: 6
+menu.frame.appearance: flat solid
+menu.frame.backgroundColor: #282828
+menu.frame.textColor: #ebdbb2
+menu.frame.foregroundColor: #d79921
+menu.frame.disabledColor: #665c54
+menu.frame.marginWidth: 6
+menu.active.appearance: flat solid
+menu.active.backgroundColor: #504945
+menu.active.textColor: #fabd2f
+menu.active.foregroundColor: #fabd2f
+! toolbar
+toolbar.appearance: flat solid
+toolbar.backgroundColor: #282828
+toolbar.marginWidth: 4
+toolbar.alignment: center
+toolbar.label.appearance: flat solid
+toolbar.label.backgroundColor: #d79921
+toolbar.label.textColor: #282828
+toolbar.clock.appearance: flat solid
+toolbar.clock.backgroundColor: #458588
+toolbar.clock.textColor: #282828
+toolbar.windowLabel.appearance: flat solid
+toolbar.windowLabel.backgroundColor: #3c3836
+toolbar.windowLabel.textColor: #ebdbb2
+toolbar.button.appearance: flat solid
+toolbar.button.backgroundColor: #3c3836
+toolbar.button.foregroundColor: #fabd2f
+toolbar.button.pressed.appearance: flat solid
+toolbar.button.pressed.backgroundColor: #665c54
+toolbar.button.pressed.foregroundColor: #fabd2f
+! windows
+window.title.focus.appearance: flat solid
+window.title.focus.backgroundColor: #d79921
+window.title.unfocus.appearance: flat solid
+window.title.unfocus.backgroundColor: #3c3836
+window.label.focus.appearance: parentrelative
+window.label.focus.textColor: #282828
+window.label.unfocus.appearance: parentrelative
+window.label.unfocus.textColor: #a89984
+window.button.focus.appearance: flat solid
+window.button.focus.backgroundColor: #fabd2f
+window.button.focus.foregroundColor: #282828
+window.button.unfocus.appearance: flat solid
+window.button.unfocus.backgroundColor: #504945
+window.button.unfocus.foregroundColor: #a89984
+window.button.pressed.appearance: flat solid
+window.button.pressed.backgroundColor: #665c54
+window.button.pressed.foregroundColor: #282828
+window.handle.focus.appearance: flat solid
+window.handle.focus.backgroundColor: #3c3836
+window.handle.unfocus.appearance: flat solid
+window.handle.unfocus.backgroundColor: #282828
+window.grip.focus.appearance: flat solid
+window.grip.focus.backgroundColor: #d79921
+window.grip.unfocus.appearance: flat solid
+window.grip.unfocus.backgroundColor: #504945
+window.frame.focus.borderColor: #d79921
+window.frame.unfocus.borderColor: #504945
+window.alignment: center
+window.font: Go Mono-11:bold
+window.handleHeight: 6
+rootCommand:

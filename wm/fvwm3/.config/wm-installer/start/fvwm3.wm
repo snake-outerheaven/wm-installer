@@ -1,0 +1,7 @@
+# about: flat floating fvwm3 with a side panel, pager and clock
+# packages: fvwm3
+# wallpaper: 05-farol
+command -v fvwm3 >/dev/null || return
+# its own directory: fvwm2 has another one
+export FVWM_USERDIR="$HOME/.config/fvwm3"
+exec fvwm3 -f "$FVWM_USERDIR/config"

@@ -1,0 +1,9 @@
+# about: small, flat stacking WM with a toolbar; keys come from xbindkeys
+# packages: blackbox xbindkeys xdotool wmctrl dmenu
+# wallpaper: 08-planeta
+# note: right click on the background opens the menu; Super+d runs a program
+command -v blackbox >/dev/null || return
+export BLACKBOX_PID=$$	# for Super+Shift+e: blackbox takes this shell's PID
+command -v xbindkeys >/dev/null && xbindkeys -f "$HOME/.config/blackbox/xbindkeysrc"
+(sleep 2; wallpaper) &	# blackbox paints the root when it starts
+exec blackbox

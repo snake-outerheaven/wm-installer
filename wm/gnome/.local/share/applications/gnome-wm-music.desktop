@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Music (cmus)
+Exec=alacritty -e cmus
+Icon=multimedia-audio-player

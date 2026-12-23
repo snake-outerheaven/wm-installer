@@ -1,0 +1,46 @@
+! mouse
+OnDesktop Mouse1 :HideMenus
+OnDesktop Mouse2 :WorkspaceMenu
+OnDesktop Mouse3 :RootMenu
+OnTitlebar Mouse1 :MacroCmd {Raise} {Focus} {ActivateTab}
+OnTitlebar Move1 :StartMoving
+OnTitlebar Move2 :StartTabbing
+OnTitlebar Mouse3 :WindowMenu
+OnWindow Mod4 Mouse1 :MacroCmd {Raise} {Focus} {StartMoving}
+OnWindow Mod4 Mouse3 :MacroCmd {Raise} {Focus} {StartResizing NearestCorner}
+! programs
+Mod4 Return :Exec alacritty
+Mod4 d :RootMenu
+Mod4 w :Exec firefox
+Mod4 e :Exec alacritty -e ranger
+Mod4 o :Exec alacritty -e cmus
+Mod4 v :Exec copyq toggle
+! windows and tabs
+Mod4 Shift q :Close
+Mod4 f :Fullscreen
+Mod4 m :Maximize
+Mod4 n :Minimize
+Mod4 Tab :NextTab
+Mod4 Shift Tab :PrevTab
+Mod4 g :DetachClient
+Mod1 Tab :NextWindow {groups} (workspace=[current])
+! session
+Mod4 Shift x :Exec /usr/local/bin/i3lock -c 282828
+Mod4 Shift r :Reconfigure
+Mod4 Shift e :Exit
+! workspaces
+Mod4 1 :Workspace 1
+Mod4 Shift 1 :SendToWorkspace 1
+Mod4 2 :Workspace 2
+Mod4 Shift 2 :SendToWorkspace 2
+Mod4 3 :Workspace 3
+Mod4 Shift 3 :SendToWorkspace 3
+Mod4 4 :Workspace 4
+Mod4 Shift 4 :SendToWorkspace 4
+! laptop keys
+None XF86AudioRaiseVolume :Exec sndioctl -q output.level=+0.1
+None XF86AudioLowerVolume :Exec sndioctl -q output.level=-0.1
+None XF86AudioMute :Exec sndioctl -q output.mute=!
+None XF86MonBrightnessUp :Exec xbacklight -inc 10
+None XF86MonBrightnessDown :Exec xbacklight -dec 10
+None Print :Exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'

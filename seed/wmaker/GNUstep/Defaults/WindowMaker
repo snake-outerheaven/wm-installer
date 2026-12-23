@@ -1,0 +1,67 @@
+{
+  MenuTitleBack = (vgradient, "#d79921", "#af3a03");
+  FrameBorderColor = "#1d2021";
+  FTitleColor = "#282828";
+  MenuDisabledColor = "#7c6f64";
+  Superfluous = NO;
+  IconTitleBack = "#282828";
+  PixmapPath = (
+    "/usr/local/share/WindowMaker/Backgrounds",
+    "/usr/local/share/WindowMaker/Pixmaps"
+  );
+  FTitleBack = (vgradient, "#fabd2f", "#b57614");
+  ClipTitleColor = "#fabd2f";
+  ClipTitleFont = "Go Mono:bold:pixelsize=10";
+  HighlightColor = "#d79921";
+  FrameFocusedBorderColor = "#d79921";
+  IconTitleFont = "Go Mono:pixelsize=9";
+  MenuTextBack = (solid, "#3c3836");
+  FocusMode = manual;
+  WindowTitleFont = "Go Mono:bold:pixelsize=13";
+  WindowPlacement = smart;
+  LargeDisplayFont = "Go Mono:bold:pixelsize=24";
+  CClipTitleColor = "#a89984";
+  MenuStyle = normal;
+  ResizebarBack = (solid, "#504945");
+  IconPath = (
+    "~/.config/wmaker/icons",
+    "~/GNUstep/Library/Icons",
+    "/usr/local/share/WindowMaker/Icons",
+    "/usr/local/share/WindowMaker/Pixmaps"
+  );
+  IconTitleColor = "#ebdbb2";
+  ModifierKey = Mod4;
+  TitleJustify = center;
+  DisableSound = YES;
+  MenuTextColor = "#ebdbb2";
+  FrameBorderWidth = 1;
+  IconBack = (dgradient, "#665c54", "#282828");
+  PTitleBack = (vgradient, "#689d6a", "#427b58");
+  MenuTitleColor = "#282828";
+  SaveSessionOnExit = NO;
+  UTitleColor = "#a89984";
+  MenuTitleFont = "Go Mono:bold:pixelsize=14";
+  UTitleBack = (vgradient, "#504945", "#32302f");
+  PTitleColor = "#282828";
+  NewStyle = new;
+  WorkspaceNameDisplayPosition = none;
+  IconSize = 64;
+  MenuTextFont = "Go Mono:pixelsize=13";
+  HighlightTextColor = "#282828";
+  NoWindowOverDock = YES;
+  CloseKey = "Mod4+Shift+q";
+  MaximizeKey = "Mod4+f";
+  MiniaturizeKey = "Mod4+minus";
+  FocusNextKey = "Mod1+Tab";
+  FocusPrevKey = "Mod1+Shift+Tab";
+  RootMenuKey = "Mod4+slash";
+  WindowListKey = "Mod4+Tab";
+  Workspace1Key = "Mod4+1";
+  MoveToWorkspace1Key = "Mod4+Shift+1";
+  Workspace2Key = "Mod4+2";
+  MoveToWorkspace2Key = "Mod4+Shift+2";
+  Workspace3Key = "Mod4+3";
+  MoveToWorkspace3Key = "Mod4+Shift+3";
+  Workspace4Key = "Mod4+4";
+  MoveToWorkspace4Key = "Mod4+Shift+4";
+}

@@ -1,0 +1,5 @@
+# about: twm with four workspaces and 3D borders, in Gruvbox
+# packages: ctwm dmenu
+# wallpaper: 07-vulcao
+command -v ctwm >/dev/null || return
+exec ctwm -W	# -W: no welcome window

@@ -1,0 +1,7 @@
+"Applications"
+"Terminal" NULL exec "alacritty"
+"Firefox" NULL exec "firefox"
+"Files" NULL exec "alacritty -e ranger"
+"Music" NULL exec "alacritty -e cmus"
+"Lock screen" NULL exec "/usr/local/bin/i3lock -c 282828"
+"End session" NULL "exit logout"

@@ -1,0 +1,12 @@
+# Sawfish menus (GTK2) in Gruvbox; loaded through GTK2_RC_FILES
+style "gruvbox" {
+  bg[NORMAL] = "#282828"
+  bg[PRELIGHT] = "#d79921"
+  bg[SELECTED] = "#d79921"
+  fg[NORMAL] = "#ebdbb2"
+  fg[PRELIGHT] = "#282828"
+  fg[SELECTED] = "#282828"
+  text[NORMAL] = "#ebdbb2"
+  font_name = "Go Mono 11"
+}
+widget_class "*" style "gruvbox"

@@ -1,0 +1,21 @@
+# about: three columns, gaps, grid menu and lemonbar; configured in Haskell
+# packages: xmonad ghc cabal-install lemonbar dmenu
+# wallpaper: 07-vulcao
+# note: the first startx downloads xmonad and xmonad-contrib from Hackage and compiles them: needs network, takes long
+command -v xmonad >/dev/null || return
+
+# the compiled ~/.xmonad/xmonad-ARCH-OS, if there is one
+xmonad_bin() {
+	for b in "$HOME"/.xmonad/xmonad-*-*; do
+		case $b in *.old) continue ;; esac
+		[ -x "$b" ] && echo "$b"
+	done
+}
+b=$(xmonad_bin)
+if [ -z "$b" ] || [ ! "$b" -nt "$HOME/.xmonad/xmonad.hs" ] || [ ! "$b" -nt "$(command -v xmonad)" ]; then
+	# no window manager yet: a plain xterm shows the progress
+	xterm -T "Building xmonad" -geometry 100x30+20+20 -e sh -c \
+	    'xmonad --recompile || { echo "Build failed (no network?). Press Enter."; read -r _; }'
+fi
+[ -n "$(xmonad_bin)" ] || return	# never built: cwm
+exec xmonad

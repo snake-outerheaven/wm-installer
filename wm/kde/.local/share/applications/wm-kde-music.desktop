@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Music (cmus)
+Exec=alacritty -e cmus
+X-KDE-GlobalAccel-CommandShortcut=true
+X-KDE-Shortcuts=Meta+O

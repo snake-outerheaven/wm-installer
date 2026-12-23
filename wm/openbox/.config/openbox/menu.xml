@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- root menu; "System" is a pipe menu -->
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+<menu id="root-menu" label="Openbox">
+  <item label="Terminal        Super+Enter"><action name="Execute"><command>alacritty</command></action></item>
+  <item label="Firefox         Super+W"><action name="Execute"><command>firefox</command></action></item>
+  <item label="Files           Super+E"><action name="Execute"><command>alacritty -e ranger</command></action></item>
+  <item label="Music           Super+O"><action name="Execute"><command>alacritty -e cmus</command></action></item>
+  <separator/>
+  <menu id="workspaces" label="Workspaces">
+    <item label="code   Super+1"><action name="GoToDesktop"><to>1</to></action></item>
+    <item label="web   Super+2"><action name="GoToDesktop"><to>2</to></action></item>
+    <item label="music   Super+3"><action name="GoToDesktop"><to>3</to></action></item>
+    <item label="extra   Super+4"><action name="GoToDesktop"><to>4</to></action></item>
+  </menu>
+  <menu id="system" label="System" execute="sh -c 'exec sh $HOME/.config/openbox/info.sh'"/>
+  <separator/>
+  <item label="Lock screen     Super+Shift+X"><action name="Execute"><command>/usr/local/bin/i3lock -c 282828</command></action></item>
+  <item label="Reload"><action name="Reconfigure"/></item>
+  <item label="Quit"><action name="Exit"><prompt>no</prompt></action></item>
+</menu>
+</openbox_menu>

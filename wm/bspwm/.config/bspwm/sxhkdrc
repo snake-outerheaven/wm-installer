@@ -1,0 +1,53 @@
+# keys for bspwm (super = Windows key). Reload this file: super + Escape
+super + Return
+    alacritty
+super + d
+    sh ~/.config/bspwm/menu.sh
+super + w
+    firefox
+super + e
+    alacritty -e ranger
+super + o
+    alacritty -e cmus
+super + v
+    copyq toggle
+super + shift + x
+    /usr/local/bin/i3lock -c 282828
+super + shift + q
+    bspc node -c
+super + shift + e
+    bspc quit
+super + shift + r
+    bspc wm -r
+super + Escape
+    pkill -USR1 -x sxhkd
+
+# windows
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+super + f
+    bspc node -t '~fullscreen'
+super + space
+    bspc node -t '~floating'
+super + t
+    bspc desktop -l next
+
+# workspaces
+super + {1-9}
+    bspc desktop -f '^{1-9}'
+super + shift + {1-9}
+    bspc node -d '^{1-9}'
+
+# screenshot (area: on release, so that scrot can grab), volume, brightness
+Print
+    scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+super + @Print
+    scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+XF86Audio{RaiseVolume,LowerVolume}
+    sndioctl -q output.level={+,-}0.1
+XF86Audio{Mute,MicMute}
+    sndioctl -q {output,input}.mute=!
+XF86MonBrightness{Up,Down}
+    xbacklight -{inc,dec} 10

@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Files (ranger)
+Exec=alacritty -e ranger
+Icon=system-file-manager

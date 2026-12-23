@@ -1,0 +1,10 @@
+# about: LXQt desktop with openbox: Gruvbox panel and menu, keys like cwm
+# packages: lxqt openbox lxqt-runner
+# wallpaper: 05-farol
+# process: lxqt-session
+# note: LXQt rewrites its settings, so they are copies in ~/.config that stay yours
+command -v startlxqt >/dev/null || return
+command -v copyq >/dev/null && copyq &
+# lock after 5 idle minutes
+[ -x /usr/local/bin/i3lock ] && xidle -no -timeout 300 -program "/usr/local/bin/i3lock -c 282828" &
+exec startlxqt

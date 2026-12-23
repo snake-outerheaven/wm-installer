@@ -1,0 +1,13 @@
+# about: Lumina, a light Qt desktop on top of Fluxbox
+# packages: lumina
+# wallpaper: 16-colonia
+# process: lumina-desktop
+# note: never run on Lumina; pick the wallpaper once in Lumina's settings
+command -v start-lumina-desktop >/dev/null || return
+# without this folder Fluxbox overwrites the init file given to it on its first run
+mkdir -p "$HOME/.fluxbox"
+command -v dunst >/dev/null && dunst &
+command -v copyq >/dev/null && copyq &
+# exec keeps this PID: "End session" (Super+Shift+e and Super+d) kills it
+export WM_INSTALLER_SESSION=$$
+exec start-lumina-desktop

@@ -1,0 +1,28 @@
+# twm
+
+The classic X window manager (in base, /usr/X11R6/bin/twm), in Gruvbox with a window list.
+
+| Key or mouse | Action |
+|---|---|
+| Super+Return | terminal (alacritty) |
+| Super+d | run a program (dmenu) |
+| Super+w / e / o | Firefox / ranger / cmus |
+| Super+v | clipboard history (copyq) |
+| Super+Shift+x | lock |
+| Print | screenshot to ~/Downloads |
+| volume and brightness keys | sndioctl, xbacklight |
+| Super+Shift+q | close the window under the pointer |
+| Super+f | maximize |
+| Super+Shift+e | end the session |
+| left click on the background | main menu: programs, lock, end session (hold and release) |
+| middle / right click on the background | window operations / window list |
+| Super+left / right drag | move / resize |
+| drag the title bar | move |
+
+## Limits
+- No workspaces (see ctwm).
+- Focus follows the pointer: window keys act on the window under it.
+- Title colors go by program name; only some have their own.
+- In a UTF-8 locale twm logs "font for charset ... is lacking" warnings; harmless here.
+- Tested only on Linux (Debian's twm), not on OpenBSD. Tested: Super+Return, the menu (Terminal,
+  End session) and Super+Shift+q. Other keys, programs and the lock were not run.

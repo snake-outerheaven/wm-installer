@@ -1,0 +1,6 @@
+[Desktops]
+Number=9
+Rows=1
+
+[Windows]
+FocusPolicy=ClickToFocus

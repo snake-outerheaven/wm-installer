@@ -1,0 +1,75 @@
+# CDE window manager (dtwm): menus, keys and mouse. This file replaces the system one.
+
+Menu DtRootMenu
+{
+	"Applications"		f.title
+	"Terminal"		f.exec "alacritty"
+	"Firefox"		f.exec "firefox"
+	"Files"			f.exec "alacritty -e ranger"
+	"Music"			f.exec "alacritty -e cmus"
+	"Style Manager"		f.exec "/usr/local/dt/bin/dtstyle"
+	no-label		f.separator
+	"Lock screen"		f.exec "/usr/local/bin/i3lock -c 282828"
+	"Restart window manager"	f.restart
+	"End session"		f.action ExitSession
+}
+
+Menu DtWindowMenu
+{
+	"Restore"		f.normalize
+	"Move"			f.move
+	"Size"			f.resize
+	"Minimize"		f.minimize
+	"Maximize"		f.maximize
+	"Lower"			f.lower
+	no-label		f.separator
+	"Occupy Workspace..."	f.workspace_presence
+	"Occupy All Workspaces"	f.occupy_all
+	no-label		f.separator
+	"Close"			f.kill
+}
+
+Keys DtKeyBindings
+{
+	Alt<Key>Tab		root|icon|window	f.next_key
+	Alt Shift<Key>Tab	root|icon|window	f.prev_key
+	Alt<Key>F4		icon|window		f.kill
+	Shift<Key>Escape	icon|window		f.post_wmenu
+
+	Mod4<Key>Return		root|icon|window	f.exec "alacritty"
+	Mod4<Key>d		root|icon|window	f.menu DtRootMenu
+	Mod4<Key>w		root|icon|window	f.exec "firefox"
+	Mod4<Key>e		root|icon|window	f.exec "alacritty -e ranger"
+	Mod4<Key>o		root|icon|window	f.exec "alacritty -e cmus"
+	Mod4<Key>v		root|icon|window	f.exec "copyq toggle"
+	Shift Mod4<Key>q	icon|window		f.kill
+	Mod4<Key>f		icon|window		f.maximize
+	Shift Mod4<Key>f	icon|window		f.normalize
+	Shift Mod4<Key>x	root|icon|window	f.exec "/usr/local/bin/i3lock -c 282828"
+	Shift Mod4<Key>e	root|icon|window	f.action ExitSession
+
+	Mod4<Key>1		root|icon|window	f.goto_workspace "ws0"
+	Shift Mod4<Key>1	icon|window		f.workspace_presence
+	Mod4<Key>2		root|icon|window	f.goto_workspace "ws1"
+	Shift Mod4<Key>2	icon|window		f.workspace_presence
+	Mod4<Key>3		root|icon|window	f.goto_workspace "ws2"
+	Shift Mod4<Key>3	icon|window		f.workspace_presence
+	Mod4<Key>4		root|icon|window	f.goto_workspace "ws3"
+	Shift Mod4<Key>4	icon|window		f.workspace_presence
+
+	<Key>Print		root|icon|window	f.exec "scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'"
+	<Key>XF86AudioRaiseVolume	root|icon|window	f.exec "sndioctl -q output.level=+0.1"
+	<Key>XF86AudioLowerVolume	root|icon|window	f.exec "sndioctl -q output.level=-0.1"
+	<Key>XF86AudioMute		root|icon|window	f.exec "sndioctl -q output.mute=!"
+	<Key>XF86MonBrightnessUp	root|icon|window	f.exec "xbacklight -inc 10"
+	<Key>XF86MonBrightnessDown	root|icon|window	f.exec "xbacklight -dec 10"
+}
+
+Buttons DtButtonBindings
+{
+	<Btn1Down>	icon|frame		f.raise
+	<Btn3Down>	icon|frame		f.post_wmenu
+	<Btn3Down>	root			f.menu DtRootMenu
+	Mod4<Btn1Down>	window|frame		f.move
+	Mod4<Btn3Down>	window|frame		f.resize
+}

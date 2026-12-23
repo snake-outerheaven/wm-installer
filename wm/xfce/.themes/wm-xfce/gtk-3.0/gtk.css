@@ -1,0 +1,32 @@
+/* Gruvbox dark over GTK's own dark Adwaita */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+
+@define-color theme_bg_color #282828;
+@define-color theme_fg_color #ebdbb2;
+@define-color theme_base_color #282828;
+@define-color theme_text_color #ebdbb2;
+@define-color theme_selected_bg_color #d79921;
+@define-color theme_selected_fg_color #282828;
+
+window, dialog, .background, .view, iconview, treeview, textview text, entry, notebook > stack {
+  background-color: #282828; color: #ebdbb2; }
+headerbar, toolbar, menubar, .sidebar, notebook > header, actionbar, statusbar,
+menu, .menu, .context-menu, popover, tooltip.background {
+  background-color: #3c3836; background-image: none; color: #ebdbb2; border-color: #504945; }
+button, spinbutton button {
+  background-color: #3c3836; background-image: none; color: #ebdbb2; border-color: #504945;
+  text-shadow: none; box-shadow: none; }
+button:hover { background-color: #504945; }
+button:checked, button:active { background-color: #665c54; }
+entry { border-color: #504945; }
+entry:focus { border-color: #d79921; box-shadow: 0 0 0 1px #d79921 inset; }
+*:selected, menuitem:hover, menu menuitem:hover, menubar > menuitem:hover,
+progressbar progress, scale highlight, switch:checked {
+  background-color: #d79921; background-image: none; color: #282828; }
+menuitem:hover label, menubar > menuitem:hover label, *:selected label { color: #282828; }
+check:checked, radio:checked { background-color: #d79921; background-image: none; color: #282828; }
+
+.xfce4-panel.background { background-color: #282828; }
+.xfce4-panel button { background-color: transparent; border-color: transparent; border-radius: 0; }
+.xfce4-panel button:hover { background-color: #504945; }
+.xfce4-panel button:checked { background-color: #3c3836; box-shadow: 0 -2px #d79921 inset; }

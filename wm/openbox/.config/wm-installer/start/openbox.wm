@@ -1,0 +1,8 @@
+# about: stacking WM with a tint2 panel and a dynamic system menu
+# packages: openbox tint2
+# wallpaper: 01-lua-e-pinheiros
+# note: Super+d or right click on the background opens the menu
+command -v openbox >/dev/null || return
+# our autostart only (the panel): openbox-session would also run every XDG autostart entry
+# shellcheck disable=SC2016 # sh -c expands $HOME, not this shell
+exec openbox --startup 'sh -c "exec sh $HOME/.config/openbox/autostart"'

@@ -1,0 +1,11 @@
+# about: Enlightenment E16 (DR16), themed floating window manager
+# packages: enlightenment xbindkeys
+# wallpaper: 09-aurora
+# process: e16
+# note: never run on E16: written from its documentation, check the keys
+command -v e16 >/dev/null || return
+# Super keys come from xbindkeys: a user bindings.cfg would replace all of E16's own
+command -v xbindkeys >/dev/null && xbindkeys -f "$HOME/.config/enlightenment/xbindkeysrc"
+# once E16 is up: four desktops, and the wallpaper over the theme's background
+(sleep 3; eesh set desktops.num 4; wallpaper) &
+exec e16

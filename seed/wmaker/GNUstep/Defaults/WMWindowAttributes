@@ -1,0 +1,18 @@
+{
+  "Logo.WMDock" = { Icon = logo.png; };
+  "Logo.WMPanel" = { Icon = logo.png; };
+  "Logo.WMClip" = { Icon = clip.tiff; };
+  "Alacritty.Alacritty" = { Icon = term.png; };
+  "xterm.XTerm" = { Icon = term.png; AlwaysUserIcon = Yes; NoAppIcon = Yes; };
+  XTerm = { Icon = term.png; AlwaysUserIcon = Yes; NoAppIcon = Yes; };
+  "xclock.XClock" = { NoAppIcon = Yes; };
+  XClock = { NoAppIcon = Yes; };
+  "xcalc.XCalc" = { Icon = calc.png; NoAppIcon = Yes; AlwaysUserIcon = Yes; };
+  XCalc = { Icon = calc.png; NoAppIcon = Yes; AlwaysUserIcon = Yes; };
+  "Navigator.firefox" = { Icon = globo.png; };
+  "ranger.Ranger" = { Icon = pasta.png; };
+  "cmus.Cmus" = { Icon = nota.png; };
+  "i3lock.I3lock" = { Icon = cadeado.png; };
+  "WPrefs.WPrefs" = { Icon = prefs.png; };
+  "*" = { Icon = defaultAppIcon.tiff; };
+}

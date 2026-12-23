@@ -1,0 +1,56 @@
+;; Sawfish: everything is Lisp (rep). Keys: Super, S = Shift (Sawfish "W-" is not the Super key)
+(require 'sawfish.wm.menus)
+(setq default-frame-style 'Gruvbox)
+(setq focus-mode 'click)
+(setq focus-windows-when-mapped t)
+(setq move-outline-mode 'opaque)
+
+;; middle click on the background
+(setq root-menu
+      `(("Terminal"    (system "alacritty &"))
+        ("Firefox"     (system "firefox &"))
+        ("Files"       (system "alacritty -e ranger &"))
+        ("Music"       (system "alacritty -e cmus &"))
+        ()
+        ("Lock"        (system "/usr/local/bin/i3lock -c 282828 &"))
+        ("Restart"     restart)
+        ("End session" quit)))
+
+(bind-keys global-keymap
+  ;; programs
+  "Super-RET" '(system "alacritty &")
+  "Super-d"   '(system "dmenu_run -fn 'Go Mono:size=10' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828' &")
+  "Super-w"   '(system "firefox &")
+  "Super-e"   '(system "alacritty -e ranger &")
+  "Super-o"   '(system "alacritty -e cmus &")
+  "Super-v"   '(system "copyq toggle &")
+  "Super-S-x" '(system "/usr/local/bin/i3lock -c 282828 &")
+  ;; window
+  "Super-S-q" 'delete-window
+  "Super-f"   'maximize-window-fullscreen-toggle
+  "Super-m"   'maximize-window-toggle
+  ;; session
+  "Super-S-r" 'restart
+  "Super-S-e" 'quit
+  ;; screenshot and media keys
+  "Print" '(system "scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/' &")
+  "XF86AudioRaiseVolume"  '(system "sndioctl -q output.level=+0.1 &")
+  "XF86AudioLowerVolume"  '(system "sndioctl -q output.level=-0.1 &")
+  "XF86AudioMute"         '(system "sndioctl -q output.mute=! &")
+  "XF86AudioMicMute"      '(system "sndioctl -q input.mute=! &")
+  "XF86MonBrightnessUp"   '(system "xbacklight -inc 10 &")
+  "XF86MonBrightnessDown" '(system "xbacklight -dec 10 &"))
+
+;; workspaces 1-9: Super+n goes, Super+Shift+n sends the window.
+;; Sawfish sees Shift+n as its symbol: US layout, plus the Brazilian 6
+(bind-keys global-keymap
+  "Super-1" 'select-workspace:1 "Super-!" 'send-to-workspace:1
+  "Super-2" 'select-workspace:2 "Super-@" 'send-to-workspace:2
+  "Super-3" 'select-workspace:3 "Super-#" 'send-to-workspace:3
+  "Super-4" 'select-workspace:4 "Super-$" 'send-to-workspace:4
+  "Super-5" 'select-workspace:5 "Super-%" 'send-to-workspace:5
+  "Super-6" 'select-workspace:6 "Super-^" 'send-to-workspace:6
+  "Super-7" 'select-workspace:7 "Super-&" 'send-to-workspace:7
+  "Super-8" 'select-workspace:8 "Super-*" 'send-to-workspace:8
+  "Super-9" 'select-workspace:9 "Super-(" 'send-to-workspace:9
+  "Super-dead_diaeresis" 'send-to-workspace:6)

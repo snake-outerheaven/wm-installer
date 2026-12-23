@@ -1,0 +1,2 @@
+Notification { background: #282828; border: 1px solid #d79921; }
+Notification QLabel { color: #ebdbb2; }
