@@ -23,6 +23,7 @@ FAILS=0
 mkdir "$T/bin"
 for c in dunst copyq xidle dwm-status i3status; do printf '#!/bin/sh\nexit 0\n' >"$T/bin/$c"; done
 printf '#!/bin/sh\necho started >>"$HOME/terminal"\n' >"$T/bin/alacritty"
+printf '#!/bin/sh\nfor a; do :; done; [ -f "$a" ] && echo "$a" >"$HOME/feh"\n' >"$T/bin/feh"
 chmod +x "$T/bin"/*
 PATH="$T/bin:$PATH"
 
@@ -36,6 +37,7 @@ running() { [ "$(ps -o comm= -p "$SESSION" 2>/dev/null)" = "$1" ]; }
 visible() { xwininfo -name "$1" 2>/dev/null | grep -q 'Map State: IsViewable'; }
 framed() { xwininfo -name "$1" -tree 2>/dev/null | grep 'Parent window id' | grep -qv 'root window'; }
 colors() { [ "$(import -window root "$T/s.png" && identify -format %k "$T/s.png")" -gt 20 ]; }
+paper() { grep -q "/$1\$" "$HOME/feh" 2>/dev/null; }
 terminal() { [ -s "$HOME/terminal" ]; }
 
 session() {	# $1 = what is written as the choice, $2 = the WM that must run, the rest = stow packages
@@ -66,6 +68,8 @@ for wm in ${1:-cwm i3 dwm amiwm}; do
 			xdotool mousemove 260 42; sleep 1; xdotool mouseup 3
 			check "amiwm: Tools > Terminal starts it" waitfor terminal
 		else echo "skip  amiwm menu (no xdotool)"; fi
+	else
+		check "$wm: the default wallpaper is set" waitfor paper share/wm-installer/wallpaper.png
 	fi
 	check "$wm: still running" running "$wm"
 	grep -iE 'syntax|parse|unknown|no such' "$HOME/log" && { echo "FAIL  $wm: errors in the log"; FAILS=$((FAILS + 1)); }

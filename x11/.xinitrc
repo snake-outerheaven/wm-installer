@@ -24,7 +24,8 @@ esac
 [ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
 
 # wallpaper: the ~/.fehbg that feh writes when you pick one (feh --bg-fill image);
-# without it, ~/.wallpaper.png (feh writes ~/.fehbg then); with neither, plain gray
+# without it, ~/.wallpaper.png (feh writes ~/.fehbg then); with neither, the one that comes with
+# the installer (--no-fehbg: it stays a default, not your choice); without feh, plain gray
 # (amiwm has its own window over the root: see ~/.local/bin/amiwm-wallpaper)
 if [ "$wm" = amiwm ]; then
 	amiwm-wallpaper &
@@ -32,6 +33,8 @@ elif command -v feh >/dev/null && [ -f "$HOME/.fehbg" ]; then
 	sh "$HOME/.fehbg"
 elif command -v feh >/dev/null && [ -f "$HOME/.wallpaper.png" ]; then
 	feh --bg-fill "$HOME/.wallpaper.png"
+elif command -v feh >/dev/null && [ -f "$HOME/.local/share/wm-installer/wallpaper.png" ]; then
+	feh --no-fehbg --bg-fill "$HOME/.local/share/wm-installer/wallpaper.png"
 else
 	xsetroot -solid "#282828"
 fi

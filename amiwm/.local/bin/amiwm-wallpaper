@@ -6,7 +6,7 @@
 # Usage:  amiwm-wallpaper [image]    default: ~/.wallpaper.png, else the one that comes with it
 
 img=${1:-$HOME/.wallpaper.png}
-[ -f "$img" ] || img="$HOME/.local/share/amiwm/wallpaper.png"
+[ -f "$img" ] || img="$HOME/.local/share/wm-installer/wallpaper.png"
 command -v display >/dev/null || exit 1	# ImageMagick
 
 n=0

@@ -64,7 +64,7 @@ Each folder is a stow package, except `src/`. The base is shared; one folder per
 | `dwm` | `~/.local/bin/dwm-status` | The dwm bar (cpu, memory, volume, battery, date) |
 | `amiwm` | `~/.amiwmrc`, `~/.local/bin/amiwm-wallpaper` | Look, Tools menu and wallpaper |
 | `alacritty` | `~/.config/alacritty/alacritty.toml` | The main terminal (Gruvbox dark, Ctrl+Shift+C/V copy and paste) |
-| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources` | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
+| `x11` | `~/.xinitrc`, `~/.xsession`, `~/.Xresources`, the default wallpaper | The session (D-Bus, wallpaper, dunst, copyq, xidle, then the WM) and the xterm colors |
 | `dunst` | `~/.config/dunst/dunstrc` | Notifications |
 | `copyq` | `~/.config/copyq/calm.ini` | Theme; apply once with `copyq loadTheme ~/.config/copyq/calm.ini` |
 | `gtk` | `~/.gtkrc-2.0`, `~/.config/gtk-3.0/settings.ini` | GTK apps in dark Adwaita with Papirus icons |
@@ -85,7 +85,8 @@ For dwm and st, also `make -C src/dwm PREFIX=~/.local uninstall` (and the same f
 
 **Wallpaper:** pick one once with `feh --bg-fill path/to/image`. feh writes `~/.fehbg`
 (outside the repo) and `.xinitrc` runs it on every `startx`. Without `~/.fehbg` it uses
-`~/.wallpaper.png` if present; with neither, the background is plain gray via `xsetroot` (from base).
+`~/.wallpaper.png` if present; with neither, the pixel art sunset that comes with the installer
+(`~/.local/share/wm-installer/wallpaper.png`, 1920x1080, Gruvbox colors).
 Don't use graphical theme tools (lxappearance): they write over the stow links, inside the repo.
 
 **Auto lock:** xidle runs `i3lock` after 5 idle minutes, in every WM.
