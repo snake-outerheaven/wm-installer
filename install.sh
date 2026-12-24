@@ -176,7 +176,7 @@ aside() {	# $1 = the package's folder
 # the base is checked first, so a conflict there leaves $HOME as it was
 # shellcheck disable=SC2086 # the lists are lists
 link() {	# $@ = more options for stow
-	stow -n "$@" --no-folding -d "$REPO" -t "$HOME" $BASE || return 1
+	out=$(stow -n "$@" --no-folding -d "$REPO" -t "$HOME" $BASE 2>&1) || { echo "$out" >&2; return 1; }
 	stow "$@" --no-folding -d "$REPO/wm" -t "$HOME" $WMS || return 1
 	[ "$DRYRUN" -eq 1 ] || stow --no-folding -d "$REPO" -t "$HOME" $BASE
 }

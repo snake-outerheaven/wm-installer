@@ -44,6 +44,7 @@ done
 before=$(state)
 check "second run" rc 0 cwm
 check "second run changes nothing" same "$before" "$(state)"
+check "it does not look like a simulation" sh -c '! grep -q simulation "$1"' sh "$T/out"
 
 new; echo mine >"$HOME/.cwmrc"; ln -s nowhere "$HOME/.xinitrc"; mkdir "$HOME/.tmux.conf"
 before=$(state)

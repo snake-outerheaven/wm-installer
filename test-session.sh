@@ -45,8 +45,11 @@ check() {	# $1 = description, the rest = a command that must succeed
 }
 waitfor() { i=0; until "$@"; do i=$((i + 1)); [ "$i" -lt 15 ] || return 1; sleep 1; done; }
 screen_up() { xdpyinfo >/dev/null 2>&1; }
-# the session's own process: every start file ends in exec
-running() { case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) ;; *) return 1 ;; esac; }
+# the session's own process, because every start file ends in exec; CDE's starts dtwm as another
+running() {
+	case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) return ;; esac
+	[ "$name" = cde ] && ps -A -o comm= | grep -q "^$1"
+}
 visible() { xwininfo -name "$1" 2>/dev/null | grep -q 'Map State: IsViewable'; }
 framed() { xwininfo -name "$1" -tree 2>/dev/null | grep 'Parent window id' | grep -qv 'root window'; }
 colors() { [ "$(import -window root "$T/s.png" && identify -format %k "$T/s.png")" -gt 20 ]; }

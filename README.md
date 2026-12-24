@@ -37,6 +37,7 @@ that Linux had, not on OpenBSD yet. Each page lists the keys and the limits.
 | [`awesome`](docs/awesome.md) | Lua tiling WM with its own bar, menu and title bars | Linux |
 | [`blackbox`](docs/blackbox.md) | small, flat stacking WM with a toolbar; keys come from xbindkeys | Linux |
 | [`bspwm`](docs/bspwm.md) | binary tree tiling, keys in sxhkd, floating polybar | Linux |
+| [`cde`](docs/cde.md) | CDE, the classic Unix desktop, with a Gruvbox palette | **never run** |
 | [`ctwm`](docs/ctwm.md) | twm with four workspaces and 3D borders, in Gruvbox | Linux |
 | [`cwm`](docs/cwm.md) | floating, from base: no bar, every key in ~/.cwmrc | OpenBSD |
 | [`emwm`](docs/emwm.md) | enhanced Motif window manager: icon box and a hand-written root menu | **never run** |
