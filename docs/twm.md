@@ -4,7 +4,7 @@ The classic X window manager (in base, /usr/X11R6/bin/twm), in Gruvbox with a wi
 
 | Key or mouse | Action |
 |---|---|
-| Super+Return | terminal (alacritty) |
+| Super+Return | terminal (xterm: alacritty opens but takes no keys here) |
 | Super+d | run a program (dmenu) |
 | Super+w / e / o | Firefox / ranger / cmus |
 | Super+v | clipboard history (copyq) |
@@ -25,4 +25,4 @@ The classic X window manager (in base, /usr/X11R6/bin/twm), in Gruvbox with a wi
 - Title colors go by program name; only some have their own.
 - In a UTF-8 locale twm logs "font for charset ... is lacking" warnings; harmless here.
 - Tested only on Linux (Debian's twm), not on OpenBSD. Tested: Super+Return, the menu (Terminal,
-  End session) and Super+Shift+q. Other keys, programs and the lock were not run.
+  End session), Super+Shift+q and typing in the terminal. Other keys, programs and the lock were not run.

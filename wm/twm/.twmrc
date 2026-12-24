@@ -37,12 +37,12 @@ Color
     BorderTileBackground "#504945"
     BorderTileForeground "#504945"
     TitleBackground "#504945" {
-        "Alacritty"  "#d79921"
+        "XTerm"      "#d79921"
         "Calculator" "#d65d0e"
         "xclock"     "#458588"
     }
     TitleForeground "#ebdbb2" {
-        "Alacritty"  "#282828"
+        "XTerm"      "#282828"
         "Calculator" "#282828"
     }
     MenuBackground "#3c3836"
@@ -54,11 +54,11 @@ Color
     IconForeground "#ebdbb2"
     IconBorderColor "#d79921"
     IconManagerBackground "#3c3836" {
-        "Alacritty"  "#d79921"
+        "XTerm"      "#d79921"
         "Calculator" "#d65d0e"
     }
     IconManagerForeground "#ebdbb2" {
-        "Alacritty"  "#282828"
+        "XTerm"      "#282828"
         "Calculator" "#282828"
     }
     IconManagerHighlight "#fabd2f"
@@ -75,12 +75,13 @@ Button2 = : title : f.raiselower
 Button1 = : icon : f.iconify
 Button1 = : iconmgr : f.iconify
 
-# keys
-"Return" = mod4 : all : f.exec "alacritty &"
+# keys (xterm, not alacritty: twm gives the keyboard only to windows with the WM_HINTS input
+# hint, and alacritty has none, so it opens but ignores what you type)
+"Return" = mod4 : all : f.exec "xterm &"
 "d" = mod4 : all : f.exec "dmenu_run -fn 'Go Mono:size=11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828' &"
 "w" = mod4 : all : f.exec "firefox &"
-"e" = mod4 : all : f.exec "alacritty -e ranger &"
-"o" = mod4 : all : f.exec "alacritty -e cmus &"
+"e" = mod4 : all : f.exec "xterm -e ranger &"
+"o" = mod4 : all : f.exec "xterm -e cmus &"
 "v" = mod4 : all : f.exec "copyq toggle &"
 "q" = s | mod4 : window | title | frame : f.delete
 "f" = mod4 : window | title | frame : f.fullzoom
@@ -96,11 +97,11 @@ Button1 = : iconmgr : f.iconify
 menu "main"
 {
     "twm"               f.title
-    "Terminal"          f.exec "alacritty &"
+    "Terminal"          f.exec "xterm &"
     "Run..."            f.exec "dmenu_run &"
     "Firefox"           f.exec "firefox &"
-    "Files (ranger)"    f.exec "alacritty -e ranger &"
-    "Music (cmus)"      f.exec "alacritty -e cmus &"
+    "Files (ranger)"    f.exec "xterm -e ranger &"
+    "Music (cmus)"      f.exec "xterm -e cmus &"
     "Calculator"        f.exec "xcalc &"
     "Windows"           f.menu "TwmWindows"
     "Show window list"  f.showiconmgr
