@@ -33,8 +33,9 @@ fake fake/id 'echo 1000'
 for c in doas pkg_info xdg-user-dirs-update; do fake "fake/$c" 'exit 0'; done
 # programs that would talk to the running session, or that only need to be seen starting
 for c in dunst copyq xidle i3status; do fake "bin/$c" 'exit 0'; done
-# fvwm 2.2.5 is only in OpenBSD: elsewhere, 2.x, which still reads the old syntax
-[ "$(uname -s)" = OpenBSD ] || ! command -v fvwm2 >/dev/null || fake bin/fvwm 'exec fvwm2 -f "$HOME/.fvwmrc"'
+# the fvwm of OpenBSD base is 2.2.5, and what others call fvwm cannot read its config:
+# elsewhere, FVWM=path to one built from xenocara/app/fvwm, or it is skipped
+[ -z "${FVWM:-}" ] || fake bin/fvwm "exec '$FVWM'"
 fake bin/feh 'for a; do :; done; [ -f "$a" ] && echo "$a" >"$HOME/feh"
 command -v display >/dev/null && display -window root "$a"'
 PATH="$T/bin:$PATH"
@@ -107,6 +108,9 @@ for name; do
 	# every start file has the line: command -v PROGRAM >/dev/null || return
 	prog=$(sed -n 's/^command -v \([^ ]*\) .*|| return.*/\1/p' "$START" | head -1)
 	command -v "$prog" >/dev/null || { echo "skip  $name: $prog is not installed"; continue; }
+	if [ "$name" = fvwm ] && [ -z "${FVWM:-}" ] && [ "$(uname -s)" != OpenBSD ]; then
+		echo "skip  fvwm: not the one of OpenBSD (see FVWM in this file)"; continue
+	fi
 	ignore='^$'
 	extra() { :; }
 	# shellcheck disable=SC1090 # one per name

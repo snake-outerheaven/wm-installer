@@ -1,120 +1,551 @@
-# ~/.fvwmrc - fvwm 2.2.5 (OpenBSD base) in Gruvbox dark. Manual: fvwm(1).
-# Only 2.2.5 syntax: no Colorset, no xft fonts, no EWMH. Reload: menu > Restart fvwm.
-# Modifiers: 4 = Super, S = Shift, M = Alt, N = none, A = any. Contexts: R root, W window,
-# T title, F frame, S side, I icon, 1 left button, 2 and 4 right buttons, A all.
+# ~/.fvwmrc - OpenBSD's default config for its fvwm 2.2.5 (/usr/X11R6/lib/X11/fvwm/.fvwmrc) with:
+#   - Gruvbox dark colors in everything
+#   - the Super keys of the other window managers: see "Super keys"
+#   - our programs in the root menu, and only cwm, twm and i3 in "(Re)Start"
+# The rest is the original. Manual: fvwm(1). Reload: Super+Shift+r.
 
-# ---------------------------------------------------------------- windows
-DeskTopSize 1x1
-EdgeScroll 0 0
-OpaqueMoveSize 100
-WindowFont -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
-IconFont   -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+ModulePath /usr/X11R6/lib/X11/fvwm
+PixmapPath /usr/X11R6/include/X11/pixmaps
+IconPath   /usr/X11R6/include/X11/bitmaps
+
+EdgeResistance 250 10
+EdgeScroll 100 100
+ClickTime 750
+
+# make sure these fonts exist on your system:
+WindowFont -adobe-times-bold-r-*-*-14-*-*-*-*-*-*-*
+IconFont -adobe-helvetica-bold-r-*-*-10-*-*-*-*-*-*-*
+
 HilightColor #282828 #d79921
+MenuStyle #ebdbb2 #3c3836 #928374 -adobe-times-bold-r-*-*-12-*-*-*-*-*-*-* fvwm
 
-Style "*" Color #ebdbb2/#504945
-Style "*" BorderWidth 5, HandleWidth 6
-Style "*" SloppyFocus, RandomPlacement, SmartPlacement
-Style "*" MWMFunctions, MWMDecor, HintOverride, DecorateTransient
-Style "*" IconBox 10 -90 -300 -10, StickyIcon
-Style "Fvwm*" NoTitle, NoHandles, BorderWidth 2, Sticky, StaysOnTop
-Style "Fvwm*" WindowListSkip, CirculateSkip, CirculateSkipIcon
+DeskTopSize 3x3
 
-TitleStyle Centered
-ButtonStyle 1 Vector 5 25x40@1 75x40@1 75x60@0 25x60@0 25x40@1
-ButtonStyle 2 Vector 5 25x25@1 75x25@1 75x75@0 25x75@0 25x25@1
-ButtonStyle 4 Vector 5 42x42@1 58x42@1 58x58@0 42x58@0 42x42@1
+ColormapFocus FollowsMouse
 
-# ---------------------------------------------------------------- menus
-MenuStyle "*" MWM
-MenuStyle "*" Foreground #ebdbb2, Background #3c3836, Greyed #928374
-MenuStyle "*" HilightBack #d79921, ActiveFore #282828
-MenuStyle "*" Font -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+# default Styles:
+Style "*"           BorderWidth 7, HandleWidth 7
+Style "*"           Icon unknown1.xpm, Color #ebdbb2/#504945
+Style "*"           MWMFunctions, MWMDecor, HintOverride
+Style "*"           DecorateTransient, NoPPosition
+Style "*"           IconBox 0 -10 -280 -1
+Style "*"           FocusFollowsMouse
+Style "*"           RandomPlacement, SmartPlacement
 
-AddToMenu Main "fvwm" Title
-+ "Terminal"        Exec exec xterm
-+ "Firefox"         Exec exec firefox
-+ "Files (ranger)"  Exec exec xterm -e ranger
-+ "Music (cmus)"    Exec exec xterm -e cmus
-+ "Processes (htop)" Exec exec xterm -e htop
-+ "Calculator"      Exec exec xcalc
-+ "" Nop
-+ "Windows"         WindowList
-+ "Lock screen"     Exec exec /usr/local/bin/i3lock -c 282828
-+ "Restart fvwm"    Restart
-+ "End session"     Quit
+# Styles for various Fvwm modules:
+Style "Fvwm*"       NoTitle,  Sticky, WindowListSkip
+Style "Fvwm*"       BorderWidth 2, CirculateSkipIcon, CirculateSkip
+Style "FvwmPager"   StaysOnTop
+Style "FvwmBanner"  StaysOnTop
+Style "FvwmButtons" Icon toolbox.xpm, ClickToFocus
 
-AddToMenu WindowOps
-+ "Move"     Move
-+ "Resize"   Resize
-+ "Maximize" Maximize
-+ "Iconify"  Iconify
-+ "Stick"    Stick
-+ "" Nop
-+ "Close"    Close
+# Styles for your common terminal emulator programs:
+AddToDecor terms
++ ButtonStyle 1 Pixmap mini.xterm.xpm
++ HilightColor #282828 #d79921
+Style "XTerm"       UseDecor terms
+Style "XTerm"       Icon xterm.xpm, SloppyFocus, IconBox -70 1 -1 -140
 
-# ---------------------------------------------------------------- mouse
-Mouse 1 R A Menu Main Nop
-Mouse 2 R A WindowList
-Mouse 3 R A Menu Main Nop
-Mouse 1 1 A Menu WindowOps Close
-Mouse 1 2 A Maximize
-Mouse 1 4 A Iconify
-Mouse 1 FS N Resize
-Mouse 1 T N MoveOrRaise
-Mouse 1 I N Iconify
-Mouse 1 W 4 Move
-Mouse 3 W 4 Resize
+# Styles for various common programs:
+Style "*lock"       NoTitle, NoHandles, Sticky, WindowListSkip, ClickToFocus
+Style "xbiff"       NoTitle, Sticky, WindowListSkip, ClickToFocus
+Style "xcalc"       Icon xcalc.xpm, NoButton 2,RandomPlacement,ClickToFocus
+Style "xmh"         Icon mail1.xpm, NoIconTitle,StickyIcon
+Style "xmh"	    RandomPlacement, NoButton 2
+Style "xmag"	    Icon mag_glass.xpm, RandomPlacement, ClickToFocus
+Style "xgraph"      Icon graphs.xpm, RandomPlacement, ClickToFocus
+Style "xconsole"    Icon rterm.xpm, WindowListSkip, Sticky
 
-AddToFunc MoveOrRaise "I" Raise
-+ "M" Move
-+ "D" Maximize
 
-# ---------------------------------------------------------------- keys
-Key Return A 4  Exec exec xterm
-Key d      A 4  Exec exec dmenu_run -fn 'Go Mono:size=10' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'
-Key w      A 4  Exec exec firefox
-Key e      A 4  Exec exec xterm -e ranger
-Key o      A 4  Exec exec xterm -e cmus
-Key v      A 4  Exec exec copyq toggle
-Key q      A 4S Close
-Key f      A 4  Maximize
-Key x      A 4S Exec exec /usr/local/bin/i3lock -c 282828
-Key e      A 4S Quit
-Key r      A 4S Restart
-Key Tab    A M  Next (!Iconic CurrentDesk) Function FocusRaise
-Key Tab    A MS Prev (!Iconic CurrentDesk) Function FocusRaise
-Key 1      A 4  Desk 0 0
-Key 2      A 4  Desk 0 1
-Key 3      A 4  Desk 0 2
-Key 4      A 4  Desk 0 3
-Key 1      A 4S MoveToDesk 0 0
-Key 2      A 4S MoveToDesk 0 1
-Key 3      A 4S MoveToDesk 0 2
-Key 4      A 4S MoveToDesk 0 3
-Key Print  A N  Exec exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
-Key XF86AudioRaiseVolume  A N Exec exec sndioctl -q output.level=+0.1
-Key XF86AudioLowerVolume  A N Exec exec sndioctl -q output.level=-0.1
-Key XF86AudioMute         A N Exec exec sndioctl -q output.mute=!
-Key XF86MonBrightnessUp   A N Exec exec xbacklight -inc 10
-Key XF86MonBrightnessDown A N Exec exec xbacklight -dec 10
+# some simple default key bindings:
+Key Next         A       SCM     Next [*] Focus
+Key Prior        A       SCM     Prev [*] Focus
 
-AddToFunc FocusRaise "I" Focus
-+ "I" Raise
+# some simple default mouse bindings:
+#   for the root window:
+Mouse 1	R   	A       Menu RootMenu Nop
+Mouse 2	R    	A      	Menu Window-Ops Nop
+Mouse 3	R    	A      	WindowList
 
-# ---------------------------------------------------------------- pager, top right: click goes to a desk
-*FvwmPagerGeometry 200x44-8+8
-*FvwmPagerRows 1
-*FvwmPagerColumns 4
-*FvwmPagerFont -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
-*FvwmPagerSmallFont none
-*FvwmPagerFore #ebdbb2
+#   for the title bar buttons:
+Mouse 0	1    	A      	Menu Window-Ops2 Close
+Mouse 0	2    	A     	Maximize-Func
+Mouse 0	4    	A     	Iconify
+
+#   for other parts of the window/borders/icons:
+Mouse 1	F	A	Resize-or-Raise
+Mouse 1	TS	A	Move-or-Raise
+Mouse 1	I	A	Move-or-Iconify
+Mouse 2	I	A	Iconify
+Mouse 2	FST	A	Menu Window-Ops2 Nop
+Mouse 3	TSIF	A	RaiseLower
+
+######################## Initialization Functions ############################
+AddToFunc InitFunction 	  "I" Module FvwmPager 0 0
+#+			  "I" exec /usr/X11R6/bin/xsetroot -solid black
+
+AddToFunc RestartFunction "I" Module FvwmPager 0 0
+#+			  "I" exec /usr/X11R6/bin/xsetroot -solid black
+
+
+######################## Menus ###################
+AddToMenu RootMenu	"Root Menu"	Title
++			"XTerm%mini.xterm.xpm%"		Exec exec xterm
++			"Firefox"	Exec exec firefox
++			"Files (ranger)"	Exec exec xterm -e ranger
++			"Music (cmus)"	Exec exec xterm -e cmus
++			""		Nop
++                       "Utilities"     Popup Utilities
++			""		Nop
++			"Fvwm Modules"	          Popup Module-Popup
++                       "Fvwm Window Ops"         Popup Window-Ops
++                       "Fvwm Simple Config Ops"  Popup Misc-Ops
++			""		Nop
++                       "Refresh Screen"   Refresh
++                       "Recapture Screen" Recapture
++			"(Re)Start"	Popup Quit-Verify
++			""		Nop
++                       "Exit"  Module FvwmForm QuitVerify
+
+AddToMenu Utilities     "Utilities" Title
++			"Top"		Exec exec xterm -T Top -n Top -e top
++			"Calculator"	Exec exec xcalc
++			"Xmag"		Exec exec xmag
++                       "Editres"       Exec exec editres
++			""		Nop
+#+			"XEmacs"	Exec exec xemacs
+#+                       "Mail"          MailFunction xmh "-font fixed"
+#+			""		Nop
++                       "Lock screen%mini.xlock.xpm%"   Exec exec /usr/local/bin/i3lock -c 282828
++			""		Nop
++                       "Reset X defaults" Exec xrdb -load $HOME/.Xresources
+
+AddToMenu Misc-Ops "Misc Config Opts" Title
++                  "Sloppy Focus"        ChangeDefaultFocus SloppyFocus
++                  "Click To Focus"      ChangeDefaultFocus ClickToFocus
++                  "Focus Follows Mouse" ChangeDefaultFocus FocusFollowsMouse
++                  "" Nop
++                  "Colormap Follows Mouse" ColormapFocus FollowsMouse
++                  "Colormap Follows Focus" ColormapFocus FollowsFocus
++                  "" Nop
++                  "Full Paging ON"         EdgeScroll 100 100
++                  "All Paging OFF"         EdgeScroll 0 0
++                  "Horizontal Paging Only" EdgeScroll 100 0
++                  "Vertical Paging Only"   EdgeScroll 0 100
++                  "Partial Paging"         EdgeScroll 50 50
++                  "Full Paging && Edge Wrap" EdgeScroll 100000 100000
+
+AddToMenu Window-Ops	"Window Ops"	Title
++			"Move%mini.move.xpm%"		Move
++			"Resize%mini.resize.xpm%"	Resize
++			"Raise%mini.raise.xpm%"		Raise
++			"Lower%mini.lower.xpm%"		Lower
++		 	"(De)Iconify%mini.iconify.xpm%"	Iconify
++			"(Un)Stick%mini.stick2.xpm%"	Stick
++			"(Un)Maximize%mini.maximize.xpm%"	Maximize
++			""		Nop
++			"Delete%mini.excl.xpm%"	Delete
++			"Close%mini.cut.xpm%"		Close
++			"Destroy%mini.destroy.xpm%"	Destroy
++			""		Nop
++			"Refresh Window%mini.refresh.xpm%" RefreshWindow
+
+AddToMenu Window-Ops2	"&Move%mini.move.xpm%"		Move
++			"&Resize%mini.resize.xpm%"	Resize
++			"R&aise%mini.raise.xpm%"	Raise
++			"&Lower%mini.lower.xpm%"	Lower
++			"(De)&Iconify%mini.iconify.xpm%"	Iconify
++			"(Un)&Stick%mini.stick2.xpm%"	Stick
++                       "(Un)Ma&ximize%mini.maximize.xpm%" Maximize
++			""		Nop
++			"&Delete%mini.excl.xpm%"	Delete
++			"&Close%mini.cut.xpm%"	Close
++			"Destroy%mini.destroy.xpm%"	Destroy
++			""		Nop
++			"ScrollBar" 	Module FvwmScroll 2 2
++			"Print"         PrintFunction
+#+                       "Print Reverse" PrintReverseFunction
+
+AddToMenu Module-Popup	"FvwmModules"	Title
++			"Identify"	Module	FvwmIdent
++			"Talk"  	Module	FvwmTalk
++			""		Nop
++			"Button-Bar"	Module	FvwmButtons
++			"Pager"		Module  FvwmPager 0 0
++			"Pager (2 desks)" Module  FvwmPager 0 1
++			"WinList"	Module  FvwmWinList
++			""		Nop
++			"Banner"	Module	FvwmBanner
++                       "ScrollBar"     Module  FvwmScroll 50 50
++			"Background"	Module  FvwmBacker
++                       "AutoRaise"     Module  FvwmAuto 200 Raise Nop
++                       "Stop AutoRaise" KillModule FvwmAuto
++			""		Nop
++			"IconBox"	Module	FvwmIconBox
++                       "IconMan"       Module  FvwmIconMan
++			""		Nop
++                       "Form - Ssh"	     Module FvwmForm Ssh
++                       "Form - MyFvwmTalk"  Module FvwmForm MyFvwmTalk
++                       "Form - QuitVerify"  Module FvwmForm QuitVerify
+
+AddToMenu Quit-Verify
++		      	"Restart Fvwm%mini.refresh.xpm%"	    Restart fvwm
++		      	""		    Nop
++	      	      	"Start cwm"         Restart cwm
++		      	"Start twm"         Restart twm
++		      	"Start i3"         Restart i3
++		      	""		    Nop
++		      	"Start dummy%mini.xterm.xpm%"       Restart xterm
++		      	""		    Nop
++		      	"No, Don't Quit"    Nop
+
+######################## Sample Functions ##########################
+
+AddToFunc MailFunction	   "I" Next [$0] Iconify -1
++		           "I" Next [$0] Focus
++			   "I" None [$0] Exec $0 $1
+
+AddToFunc Move-or-Raise		"I" Raise
++				"M" Move
++  				"D" Lower
+
+AddToFunc Move-or-Raise2	"M" Raise
++				"M" Move
++  				"D" Lower
+
+AddToFunc Maximize-Func		"M" Maximize	 0 100
++				"C" Maximize	 0 80
++				"D" Maximize	 100 100
+
+AddToFunc Move-or-Iconify	"I" Raise
++				"M" Move
++				"D" Iconify
+
+AddToFunc Resize-or-Raise	"I" Raise
++				"M" Resize
++				"D" Lower
+
+AddToFunc Resize-or-Raise2	"M" Raise
++				"M" Resize
++				"D" Lower
+
+AddToFunc PrintFunction		"I" Raise
++				"I" Exec xdpr -id $w
+
+AddToFunc PrintReverseFunction  "I" Raise
++                               "I" Exec xdpr 1/2 -h -rv -id $w
+
+AddToFunc Iconify-and-Raise     "I" Iconify
++                               "I" Raise
+
+# SSH machine fg bg
+AddToFunc SSH "I" Exec xterm -fg $1 -bg $2 -e ssh $0
+
+# TELNET machine fg bg
+AddToFunc TELNET "I" Exec xterm -fg $1 -bg $2 -e telnet $0
+
+AddToFunc FocusAndWarp "I" Focus
++                      "I" WarpToWindow 2p 2p
+
+AddToFunc DeiconifyFocusAndWarp "I" Iconify -1
++                               "I" FocusAndWarp
+
+AddToFunc ChangeDefaultFocus "I" Style "*" $0
++                            "I" Recapture
+
+############################################################################
+# Now some keyboard shortcuts.
+
+# Arrow Keys
+# press arrow + control anywhere, and scroll by 1 page
+Key Left	A	C	Scroll -100 0
+Key Right	A	C	Scroll +100 +0
+Key Up		A	C	Scroll +0   -100
+Key Down	A	C	Scroll +0   +100
+
+# press arrow + meta key, and scroll by 1/10 of a page
+#Key Left	A	M	Scroll -10 +0
+#Key Right	A	M	Scroll +10 +0
+#Key Up		A	M	Scroll +0   -10
+#Key Down	A	M	Scroll +0   +10
+
+# press shift arrow + control anywhere, and move the pointer by 1% of a page
+Key Left	A	SC	CursorMove -1 0
+Key Right	A	SC	CursorMove +1 +0
+Key Up		A	SC	CursorMove +0   -1
+Key Down	A	SC	CursorMove +0   +1
+
+# press shift arrow + meta key, and move the pointer by 1/10 of a page
+Key Left	A	SM	CursorMove -10 +0
+Key Right	A	SM	CursorMove +10 +0
+Key Up		A	SM	CursorMove +0   -10
+Key Down	A	SM	CursorMove +0   +10
+
+# Keyboard accelerators
+Key F1		A	M	Menu RootMenu
+Key F2		A	M	Menu Window-Ops
+Key F3		A	M	WindowList FvwmWinList
+Key F4		A	M	Iconify
+Key F5		A	M	Move
+Key F6		A	M	Resize
+Key F7		A	M	CirculateUp
+Key F8		A	M	CirculateDown
+
+######################## Super keys (4 = Super, S = Shift) ########################
+Key Return	A	4	Exec exec xterm
+Key d		A	4	Exec exec dmenu_run -fn 'Go Mono:size=10' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'
+Key w		A	4	Exec exec firefox
+Key e		A	4	Exec exec xterm -e ranger
+Key o		A	4	Exec exec xterm -e cmus
+Key v		A	4	Exec exec copyq toggle
+Key f		A	4	Maximize
+Key q		A	4S	Close
+Key x		A	4S	Exec exec /usr/local/bin/i3lock -c 282828
+Key r		A	4S	Restart
+Key e		A	4S	Quit
+Key Tab		A	M	Next [!Iconic CurrentPage] FocusAndRaise
+Key Tab		A	SM	Prev [!Iconic CurrentPage] FocusAndRaise
+Mouse 1		W	4	Move
+Mouse 3		W	4	Resize
+
+AddToFunc FocusAndRaise "I" Focus
++                       "I" Raise
++                       "I" WarpToWindow 50 50
+
+# the nine pages, as they are in the pager: 1 2 3 on top, 7 8 9 below
+Key 1		A	4	GotoPage 0 0
+Key 2		A	4	GotoPage 1 0
+Key 3		A	4	GotoPage 2 0
+Key 4		A	4	GotoPage 0 1
+Key 5		A	4	GotoPage 1 1
+Key 6		A	4	GotoPage 2 1
+Key 7		A	4	GotoPage 0 2
+Key 8		A	4	GotoPage 1 2
+Key 9		A	4	GotoPage 2 2
+Key 1		A	4S	MoveToPage 0 0
+Key 2		A	4S	MoveToPage 1 0
+Key 3		A	4S	MoveToPage 2 0
+Key 4		A	4S	MoveToPage 0 1
+Key 5		A	4S	MoveToPage 1 1
+Key 6		A	4S	MoveToPage 2 1
+Key 7		A	4S	MoveToPage 0 2
+Key 8		A	4S	MoveToPage 1 2
+Key 9		A	4S	MoveToPage 2 2
+
+Key Print	A	N	Exec exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+Key XF86AudioRaiseVolume	A	N	Exec exec sndioctl -q output.level=+0.1
+Key XF86AudioLowerVolume	A	N	Exec exec sndioctl -q output.level=-0.1
+Key XF86AudioMute	A	N	Exec exec sndioctl -q output.mute=!
+Key XF86MonBrightnessUp	A	N	Exec exec xbacklight -inc 10
+Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
+
+#Page Up/Page Down keys are used to scroll by one desktop page
+# in any context, press page up/down + control
+# in root context, just pressing page up/down is OK
+#
+# I prefer the non-wrapping scroll. These are for example purposes only
+#Key Next	A       C       Scroll 100000 0
+#Key Next	R       N       Scroll 100000 0
+#Key Prior	A       C       Scroll -100000 0
+#Key Prior	R       N       Scroll -100000 0
+
+################## FvwmButtons button-bar ################################
+*FvwmButtonsBack #3c3836
+*FvwmButtons(Frame 2 Padding 2 2 Container(Rows 2 Frame 1 Padding 10 0 \
+                                           Swallow(Respawn)))
+*FvwmButtons(NoSize Title Close, Icon bomb.xpm, Action Close)
+*FvwmButtons(Title Resize Icon mini.resize.xpm Back #504945 Action Resize)
+*FvwmButtons(Frame -3 Swallow(Respawn,NoHints) xclock \
+       `Exec exec xclock -bg #282828 -padding 0 -geometry +2000+0`)
+*FvwmButtons(3x1 Back #282828 Fore #ebdbb2 Frame 2 Padding 2 2 \
+                 Container(Rows 1 Frame -2 Padding 1 1 Back #282828))
+*FvwmButtons(Frame 2 Title(Side,Right) Mail Fore #ebdbb2 \
+         Swallow(UseOld,NoRespawn)\
+         xbiff `Exec exec xbiff -bg #282828 -geometry +200+200`)
+*FvwmButtons(2x1 Swallow (NoHints) "FvwmTalk" "FvwmTalk")
+*FvwmButtons(End)
+*FvwmButtons(End)
+
+
+########################## Window-Identifier ###############################
+# Just choose colors and a fonts
+*FvwmIdentBack #282828
+*FvwmIdentFore #fabd2f
+*FvwmIdentFont -adobe-helvetica-medium-r-*-*-12-*-*-*-*-*-*-*
+
+########################### Pager #########################################
+*FvwmPagerFont -adobe-helvetica-bold-r-*-*-10-*-*-*-*-*-*-*
 *FvwmPagerBack #282828
-*FvwmPagerHilight #d79921
-*FvwmPagerWindowColors #ebdbb2 #665c54 #282828 #fabd2f
-*FvwmPagerLabel 0 I
-*FvwmPagerLabel 1 II
-*FvwmPagerLabel 2 III
-*FvwmPagerLabel 3 IV
+*FvwmPagerFore #ebdbb2
+*FvwmPagerHilight #665c54
+*FvwmPagerGeometry 80x60-1-1
+*FvwmPagerLabel 0 "OpenBSD"
+*FvwmPagerLabel 1 Maker
+*FvwmPagerLabel 2 Mail
+*FvwmPagerLabel 3 Matlab
+*FvwmPagerSmallFont 5x8
 
-AddToFunc InitFunction "I" Module FvwmPager 0 3
-AddToFunc RestartFunction "I" Module FvwmPager 0 3
+##########################FvwmWinList##################################
+*FvwmWinListBack #3c3836
+*FvwmWinListFore #ebdbb2
+*FvwmWinListFont -adobe-helvetica-bold-r-*-*-10-*-*-*-*-*-*-*
+*FvwmWinListAction Click1 Iconify -1,Focus
+*FvwmWinListAction Click2 Iconify
+*FvwmWinListAction Click3 Module "FvwmIdent" FvwmIdent
+*FvwmWinListUseSkipList
+*FvwmWinListGeometry +0-1
+
+
+*FvwmBackerDesk 0 -solid #282828
+*FvwmBackerDesk 1 -solid #3c3836
+
+*FvwmScrollBack #504945
+*FvwmScrollFore #d79921
+
+############################################################
+############################################################
+# Note that icons are shown in the module
+#    only if NoIcon commnand is applied.
+#Style     "*"  NoIcon
+
+############################################################
+*FvwmIconBoxIconBack    #504945
+*FvwmIconBoxIconHiFore  #282828
+*FvwmIconBoxIconHiBack  #d79921
+*FvwmIconBoxBack        #282828
+#*FvwmIconBoxFore       blue
+*FvwmIconBoxGeometry    5x1+0+0
+*FvwmIconBoxMaxIconSize 64x38
+*FvwmIconBoxFont        -adobe-helvetica-medium-r-*-*-12-*-*-*-*-*-*-*
+*FvwmIconBoxSortIcons   IconName
+*FvwmIconBoxPadding     4
+*FvwmIconBoxLines       10
+*FvwmIconBoxSBWidth     11
+*FvwmIconBoxPlacement   Left Top
+*FvwmIconBoxPixmap      fvwm.xpm
+#*FvwmIconBoxHideSC Horizontal
+*FvwmIconBoxSetWMIconSize
+*FvwmIconBoxHilightFocusWin
+#*FvwmIconBoxResolution          Desk
+*FvwmIconBoxMouse       1       Click           RaiseLower
+*FvwmIconBoxMouse       1       DoubleClick     Iconify
+*FvwmIconBoxMouse       2       Click           Iconify -1, Focus
+*FvwmIconBoxMouse       3       Click           Module FvwmIdent
+*FvwmIconBoxKey         r       RaiseLower
+*FvwmIconBoxKey         space   Iconify
+*FvwmIconBoxKey         d       Close
+*FvwmIconBoxKey         n       Next
+*FvwmIconBoxKey         p       Prev
+*FvwmIconBoxKey         h       Left
+*FvwmIconBoxKey         j       Down
+*FvwmIconBoxKey         k       Up
+*FvwmIconBoxKey         l       Right
+#
+# Icon file specifications
+#
+# Mostly, you don't have to specify icon files, as FvwmIconBox now
+# reads icon files specified in Style commands.
+#
+*FvwmIconBox            "Fvwm*"         -
+
+# FvwmForm alias - ssh or telnet to host via xterm
+*SshWarpPointer
+*SshFont         *helvetica*m*r*n*12*
+*SshButtonFont   *helvetica*m*o*n*12*
+*SshInputFont    *cour*m*r*n*12*
+*SshFore         #ebdbb2
+*SshBack         #282828
+*SshItemFore     #282828
+*SshItemBack     #d79921
+# begin items
+*SshLine         center
+*SshText         "Login to Remote Host"
+*SshLine         center
+*SshText         "Host:"
+*SshInput        HostName  30   ""
+*SshLine         center
+*SshSelection    meth single
+*SshChoice       TN TN off "telnet"
+*SshChoice       RL RL on "ssh"
+*SshSelection    UserSel   single
+#*SshChoice       Default   Default   on   "same user"
+#*SshChoice       Custom    Custom    off  "user:"
+*SshText         "(Userid:"
+*SshInput        UserName  10   ""
+*SshText         ")"
+*SshLine         center
+*SshText         "FG:"
+*SshInput        FgColor 15 ""
+*SshText         "BG:"
+*SshInput        BgColor 15 ""
+*SshLine         expand
+*SshButton       quit "Login" ^M
+*SshCommand Exec xterm  $(FgColor?-fg $(FgColor)) $(BgColor?-bg $(BgColor)) -T xterm@$(HostName) -e $(RL?ssh) $(TN?telnet) $(HostName) $(UserName?-l $(UserName))
+*SshButton       restart   "Clear"
+*SshCommand Beep
+*SshButton       quit "Cancel"
+*SshCommand Nop
+
+# FvwmForm alias - query exit ala mwm
+*QuitVerifyGrabServer
+*QuitVerifyWarpPointer
+*QuitVerifyFont          *helvetica*m*r*n*14*
+#*QuitVerifyButtonFont    *helvetica*m*o*n*14*
+*QuitVerifyButtonFont    7x13bold
+*QuitVerifyFore          #ebdbb2
+*QuitVerifyBack          #282828
+*QuitVerifyItemFore #282828
+*QuitVerifyItemBack #d79921
+# begin items
+*QuitVerifyLine          center
+*QuitVerifyText          "Do you really want to exit FVWM?"
+*QuitVerifyLine          expand
+*QuitVerifyButton   quit      " Exit "
+*QuitVerifyCommand  Quit
+*QuitVerifyButton   quit      "Cancel"
+*QuitVerifyCommand  Nop
+
+# MyTalk & MyFvwmTalk from Dave Goldberg
+# MyTalk Form - dissappears after use
+*MyTalkWarpPointer
+*MyTalkFont *helvetica*m*r*n*14*
+*MyTalkButtonFont *helvetica*m*o*n*14*
+*MyTalkInputFont *cour*m*r*n*14*
+*MyTalkFore #ebdbb2
+*MyTalkBack #282828
+*MyTalkItemFore #282828
+*MyTalkItemBack #d79921
+*MyTalkLine center
+*MyTalkText "Fvwm Function"
+*MyTalkInput Func 40 ""
+*MyTalkLine expand
+*MyTalkButton quit "Run" ^M
+*MyTalkCommand $(Func)
+*MyTalkButton restart "Clear" ^R
+*MyTalkButton quit "Cancel" ^C
+*MyTalkCommand Nop
+# MyFvwmTalk Form - sticks around
+*MyFvwmTalkWarpPointer
+*MyFvwmTalkFont *helvetica*m*r*n*14*
+*MyFvwmTalkButtonFont *helvetica*m*o*n*14*
+*MyFvwmTalkInputFont *cour*m*r*n*14*
+*MyFvwmTalkFore #ebdbb2
+*MyFvwmTalkBack #282828
+*MyFvwmTalkItemFore #282828
+*MyFvwmTalkItemBack #d79921
+*MyFvwmTalkLine center
+*MyFvwmTalkText "Fvwm Function"
+*MyFvwmTalkInput Func 40 ""
+*MyFvwmTalkLine expand
+*MyFvwmTalkButton restart "Run" ^M
+*MyFvwmTalkCommand $(Func)
+*MyFvwmTalkButton restart "Clear" ^R
+*MyFvwmTalkCommand Nop
+*MyFvwmTalkButton restart "Iconify" ^Z
+*MyFvwmTalkCommand Next [MyFvwmTalk] Iconify
+*MyFvwmTalkButton quit "Quit" ^C
+*MyFvwmTalkCommand Nop
+
+# to change banner pixmap
+#*FvwmBannerPixmap fvwm3.xpm
+#*FvwmBannerTimeout 2

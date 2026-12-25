@@ -1,26 +1,30 @@
 # fvwm
 
-The fvwm 2.2.5 that comes in OpenBSD base (`/usr/X11R6/bin/fvwm`), in Gruvbox with four desks and a pager.
-It is not the `fvwm2` or `fvwm3` package: their configs do not work here. Config: `~/.fvwmrc`; manual: `fvwm(1)`.
+The fvwm 2.2.5 of OpenBSD base (`/usr/X11R6/bin/fvwm`), with **its default config in Gruvbox dark**: same
+pager, menus, mouse and nine pages. It is not the `fvwm2` or `fvwm3` package: their configs do not work here.
+Config: `~/.fvwmrc`; the top of the file says what changed. Manual: `fvwm(1)`.
 
-| Key or mouse | Action |
+| Key | Action (added to the default ones) |
 |---|---|
-| Super+Return | terminal (xterm) |
-| Super+d | run a program (dmenu) |
-| Super+w / e / o | Firefox / ranger / cmus |
-| Super+v | clipboard history (copyq) |
-| Super+1..4 / Super+Shift+1..4 | go to desk / send the window |
-| Alt+Tab / Alt+Shift+Tab | next / previous window |
-| Super+Shift+q / Super+f | close / maximize |
-| Super+Shift+x / r / e | lock / restart fvwm / end the session |
+| Super+Return / d | terminal (xterm) / run a program (dmenu) |
+| Super+w / e / o / v | Firefox / ranger / cmus / clipboard history |
+| Super+1..9 / Super+Shift+1..9 | go to page / send the window: 1 2 3 on top, 7 8 9 below, as in the pager |
+| Alt+Tab / Alt+Shift+Tab | next / previous window of the page |
+| Super+f / Super+Shift+q | maximize / close |
+| Super+Shift+x / r / e | lock / restart fvwm / end the session, without asking |
 | Print, volume and brightness keys | screenshot to ~/Downloads, sndioctl, xbacklight |
-| left or right click on the background | main menu |
-| middle click on the background | window list |
-| Super+left / right drag | move / resize |
-| title bar: drag / double click | move / maximize |
+
+| Default ones worth knowing | Action |
+|---|---|
+| Ctrl+arrows | next page |
+| pointer against the edge of the screen | next page (root menu > Fvwm Simple Config Ops turns it off) |
+| click on the pager | go to that page |
+| background: left / middle / right click | root menu / window operations / window list |
+| Alt+F1..F8 | menus, iconify, move, resize, change window |
+| title bar: drag / double click | move / lower |
 | title buttons | left: window menu (double click closes); right: iconify, maximize |
 
 ## Limits
-- **Not run with 2.2.5 yet.** The syntax was checked against the 2.2.5 manual and sources, and the
-  session was tested on Linux with fvwm 2.7.0, which still reads the old syntax.
-- Core X fonts only, no EWMH: other programs do not know the current desk.
+- Tested on Linux with the real 2.2.5, built from the OpenBSD sources. Not tested there: lock,
+  screenshot, volume and brightness keys, and most of the modules in the menu.
+- Core X fonts only, no EWMH: other programs do not know the current page.
