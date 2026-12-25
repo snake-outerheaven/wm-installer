@@ -27,13 +27,12 @@ autogroup 0 "copyq"             # group 0 = visible in all
 
 # ---------------------------------------------------------------- program menu
 # Super+/  or  middle click on the background
-command term     alacritty    # what bind-key terminal opens
-command alacritty alacritty
+command term     xterm        # what bind-key terminal opens
 command xterm    xterm
 command firefox  firefox
-command files    "alacritty -e ranger"
-command music    "alacritty -e cmus"
-command htop     "alacritty -e htop"
+command files    "xterm -e ranger"
+command music    "xterm -e cmus"
+command htop     "xterm -e htop"
 
 # ---------------------------------------------------------------- keyboard
 unbind-key all          # start from zero: only what is below counts
@@ -44,8 +43,8 @@ bind-key 4-d            menu-exec           # cwm launcher: searches the whole $
 bind-key 4-Tab          menu-window         # open windows, with search
 bind-key 4-slash        menu-cmd            # "command" menu above
 bind-key 4-w            firefox             # web
-bind-key 4-e            "alacritty -e ranger"   # files
-bind-key 4-o            "alacritty -e cmus"     # music
+bind-key 4-e            "xterm -e ranger"   # files
+bind-key 4-o            "xterm -e cmus"     # music
 bind-key 4S-w           menu-window-hidden  # hidden windows
 bind-key 4-s            menu-ssh            # hosts from ~/.ssh/known_hosts
 bind-key 4-v            "copyq toggle"

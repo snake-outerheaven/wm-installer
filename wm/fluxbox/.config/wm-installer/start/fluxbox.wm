@@ -1,6 +1,0 @@
-# about: stacking WM with tabbed windows, a toolbar and its own key bindings
-# packages: fluxbox
-# wallpaper: 09-aurora
-# note: Super+d or right click on the background opens the menu
-command -v fluxbox >/dev/null || return
-exec fluxbox -rc "$HOME/.fluxbox/init"

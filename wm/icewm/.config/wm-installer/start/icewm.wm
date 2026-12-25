@@ -1,6 +1,0 @@
-# about: Windows 95 look in Gruvbox: Start button, quick launch and taskbar
-# packages: icewm
-# wallpaper: 03-dunas
-command -v icewm >/dev/null || return
-(sleep 2; wallpaper) &		# in case icewm paints the root on start
-exec icewm

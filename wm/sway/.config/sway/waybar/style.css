@@ -1,7 +1,0 @@
-/* Gruvbox bar */
-* { font-family: "Go Mono"; font-size: 15px; border: none; border-radius: 0; min-height: 0; }
-window#waybar { background: #282828; color: #ebdbb2; border-bottom: 2px solid #504945; }
-#workspaces button { color: #a89984; padding: 0 12px; }
-#workspaces button.focused { background: #d79921; color: #282828; }
-#mode { background: #d65d0e; color: #282828; padding: 0 12px; }
-#clock { padding: 0 14px; background: #3c3836; color: #fabd2f; }

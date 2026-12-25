@@ -17,12 +17,10 @@ fake() { printf '#!/bin/sh\n%s\n' "$2" >"$T/bin/$1"; chmod +x "$T/bin/$1"; }
 fake uname 'echo OpenBSD'
 fake id 'echo 1000'
 fake doas '"$@"'
-fake make 'echo "${2##*/}-1.0" >>"$PKGS"'
 fake xdg-user-dirs-update 'exit 0'
 fake pkg_add 'for p; do [ "$p" = "${BADPKG:-}" ] || echo "$p-1.0" >>"$PKGS"; done'
 fake pkg_info 'while read -r l; do case "$l" in $2) exit 0 ;; esac; done <"$PKGS"; exit 1'
-export PATH="$T/bin:$PATH" PKGS="$T/pkgs" PORTSDIR="$T/ports"
-mkdir -p "$PORTSDIR/x11/amiwm"
+export PATH="$T/bin:$PATH" PKGS="$T/pkgs"
 
 new() { N=$((N + 1)); HOME="$T/ho me$N"; export HOME; mkdir "$HOME"; : >"$PKGS"; }
 inst() { "${SH:-sh}" "$T/re po/install.sh" "$@" >"$T/out" 2>&1; }
@@ -37,7 +35,7 @@ rc() { want=$1; shift; inst "$@"; [ $? -eq "$want" ]; }
 same() { [ "$1" = "$2" ]; }
 
 new
-for wm in cwm i3 amiwm cwm; do
+for wm in cwm i3 fvwm twm cwm; do
 	check "install $wm" rc 0 "$wm"
 	check "$wm is the choice" same "$(cat "$HOME/.config/wm-installer/wm")" "$wm"
 done
@@ -68,16 +66,7 @@ check "a missing package fails" rc 1 cwm
 check "and is named" grep -q 'not installed: firefox' "$T/out"
 unset BADPKG
 
-new; rmdir "$PORTSDIR/x11/amiwm"
-check "amiwm without a ports tree fails" rc 1 amiwm
-check "and says where to get one" grep -q 'faq/ports' "$T/out"
-check "but the dotfiles are applied" test -L "$HOME/.amiwmrc"
-mkdir "$PORTSDIR/x11/amiwm"
-check "amiwm from ports" rc 0 amiwm
-check "second run does not build again" rc 0 amiwm
-check "only one build" same "$(grep -c amiwm "$PKGS")" 1
-
-for args in "" dwm -n "cwm i3" -x ../x11 .; do
+for args in "" dwm amiwm -n "cwm i3" -x ../x11 .; do
 	# shellcheck disable=SC2086 # split on purpose
 	check "usage error: '$args'" rc 2 $args
 done
@@ -90,7 +79,23 @@ check "old links: dry run" rc 0 -n cwm
 check "old links: dry run changes nothing" same "$before" "$(state)"
 check "old links: install" rc 0 cwm
 check "old links: this WM's are renewed" test -e "$HOME/.cwmrc"
-check "old links: the other WM's too" test -e "$HOME/.config/i3/config"
+check "old links: the other WM's are in the backup" test ! -L "$HOME/.config/i3/config"
+check "old links: and it can be installed again" rc 0 i3
+
+# links to what the repo no longer has, and links that are not ours
+new; mkdir -p "$HOME/.config/alacritty" "$HOME/.local/bin"
+ln -s "../../../re po/alacritty/.config/alacritty/alacritty.toml" "$HOME/.config/alacritty/alacritty.toml"
+ln -s "../re po/wm/amiwm/.amiwmrc" "$HOME/.amiwmrc"
+ln -s "../re po/README.md" "$HOME/.works"; ln -s /nowhere/x "$HOME/.local/bin/other"
+before=$(state)
+check "stale links: dry run" rc 0 -n fvwm
+check "stale links: dry run changes nothing" same "$before" "$(state)"
+check "stale links: install" rc 0 fvwm
+check "stale links: gone from ~" test ! -L "$HOME/.amiwmrc" -a ! -L "$HOME/.config/alacritty/alacritty.toml"
+check "stale links: in the backup" test -L "$(echo "$HOME"/.wm-installer-backup-*/.amiwmrc)"
+check "stale links: one that works stays" test -L "$HOME/.works"
+check "stale links: one that is not ours stays" test -L "$HOME/.local/bin/other"
+before=$(state); check "stale links: once" rc 0 fvwm; check "stale links: not again" same "$before" "$(state)"
 
 # a conflict in the base, after the WM's own files were linked
 new; mkdir "$HOME/.config"; echo file >"$HOME/.config/zathura"
@@ -98,30 +103,14 @@ check "conflict in the base fails" rc 1 i3
 check "conflict in the base leaves no links" same "$(find "$HOME" -type l)" ""
 
 # the same with a setup that works: it stays as it was, choice included
-new; inst amiwm; echo mine >"$HOME/.local/bin/wm2-menu"
+new; inst cwm; echo mine >"$HOME/.twmrc"
 mv "$HOME/.config/zathura" "$HOME/moved"; echo file >"$HOME/.config/zathura"
 before=$(state)
-check "a failed switch fails" rc 1 wm2
+check "a failed switch fails" rc 1 twm
 check "a failed switch changes nothing" same "$before" "$(state)"
-
-# seeds: yours stay, a dry run writes none, a failed one leaves nothing, any character in $HOME
-new; mkdir -p "$HOME/.icewm"; echo mine >"$HOME/.icewm/theme"
-check "a seed" rc 0 icewm
-check "does not touch your file" same "$(cat "$HOME/.icewm/theme")" mine
-new; before=$(state); inst -n afterstep
-check "a dry run writes no seed" same "$before" "$(state)"
-fake sed 'case "$*" in *@HOME@*) exit 1 ;; esac; PATH=${PATH#*:} exec sed "$@"'
-check "a seed that cannot be written fails" rc 1 afterstep
-check "and is not there" test ! -e "$HOME/.afterstep/non-configurable/0_background"
-mv "$T/bin/sed" "$T/sed-off"
-HOME="$HOME/a&b|c"; mkdir "$HOME"
-check "odd characters in \$HOME" rc 0 afterstep
-check "are kept in the seeds" grep -qF "\"$HOME/" "$HOME/.afterstep/non-configurable/0_background"
 
 new; fake id 'echo 0'; check "root is refused" rc 1 cwm; fake id 'echo 1000'
 fake uname 'echo Linux'; check "another system is refused" rc 1 cwm; fake uname 'echo OpenBSD'
-fake make 'exit 1'; check "a port that does not build fails" rc 1 amiwm
-fake make 'echo "${2##*/}-1.0" >>"$PKGS"'
 
 # ~/.xinitrc: what it starts
 new; inst i3
@@ -142,35 +131,33 @@ mv "$HOME/.fehbg" "$HOME/fehbg.off"; echo fake >"$wm"; start >/dev/null
 check "the wallpaper of the start file" grep -q 'wallpapers/03-dunas.png' "$HOME/feh"
 
 # every window manager: its description, and one after the other in the same $HOME
-new; inst -l; names=$(awk '{ print $1 ":" $2 }' "$T/out")
-check "-l lists them" test -n "$names"
-for x in $names; do
-	n=${x%:*} kind=${x#*:} p="$T/re po/wm/${x%:*}" s="$T/re po/seed/${x%:*}"
-	start="$p/.config/wm-installer/start/$n.$kind"
+new; inst -l; names=$(awk '{ print $1 }' "$T/out" | xargs)
+check "-l lists them" same "$names" "cwm fvwm i3 twm"
+for n in $names; do
+	p="$T/re po/wm/$n"
+	start="$p/.config/wm-installer/start/$n.wm"
 	field() { sed -n "s/^# $1: *//p" "$start"; }
-	case "$kind" in wm|wayland) ;; *) check "$n: the kind is wm or wayland" false ;; esac
 	check "$n: about" test -n "$(field about)"
 	check "$n: start file syntax" sh -n "$start"
 	check "$n: docs/$n.md" test -s "$T/re po/docs/$n.md"
 	w=$(field wallpaper)
 	[ -z "$w" ] || check "$n: wallpaper $w" test -f "$T/re po/x11/.local/share/wm-installer/wallpapers/$w.png"
-	check "$n: no paths of another machine" same "$(grep -rIlE '/home/|/usr/share/|/usr/bin/' "$p" "$s" 2>/dev/null)" ""
-	check "$n: no spaces in file names" same "$(cd "$T/re po" && find "wm/$n" "seed/$n" -name '* *' 2>/dev/null)" ""
-	: >"$PKGS"; [ -z "$(field ports)" ] || mkdir -p "$PORTSDIR/$(field ports)"
-	last=$(cat "$HOME/.config/wm-installer/wm" 2>/dev/null)
+	check "$n: no paths of another machine" same "$(grep -rIlE '/home/|/usr/share/|/usr/bin/' "$p" 2>/dev/null)" ""
+	check "$n: no spaces in file names" same "$(cd "$T/re po" && find "wm/$n" -name '* *' 2>/dev/null)" ""
+	: >"$PKGS"
 	check "$n: dry run" rc 0 -n "$n"
 	check "$n: install" rc 0 "$n"
-	[ "$kind" = wayland ] || last=$n
-	check "$n: choice" same "$(cat "$HOME/.config/wm-installer/wm" 2>/dev/null)" "$last"
+	check "$n: choice" same "$(cat "$HOME/.config/wm-installer/wm" 2>/dev/null)" "$n"
 	# shellcheck disable=SC2046 # a list
 	check "$n: packages" sh -c 'for p; do grep -q "^$p-" "$PKGS" || exit 1; done' sh $(field packages)
 	before=$(state)
 	check "$n: second run" rc 0 "$n"
 	check "$n: second run changes nothing" same "$before" "$(state)"
 done
-check "no file belongs to two packages" same "$(cd "$T/re po" && for d in wm/* seed/* x11 alacritty dunst copyq gtk tmux cmus mpv zathura; do
+check "no file belongs to two packages" same "$(cd "$T/re po" && for d in wm/* x11 dunst copyq gtk tmux cmus mpv zathura; do
 	[ -d "$d" ] && (cd "$d" && find . -type f); done | sort | uniq -d)" ""
 check "nothing of ours was backed up" same "$(ls -d "$HOME"/.wm-installer-backup-* 2>/dev/null)" ""
-check "the settings have no @HOME@ left" same "$(grep -rl '@HOME@' "$HOME"/.[a-z]* 2>/dev/null | grep -v wm-installer)" ""
+check "nothing asks for alacritty" same "$(cd "$T/re po" && grep -rlE "(exec|command|\")[[:space:]]*alacritty" wm x11 install.sh)" ""
+check "xterm is Go Mono 8" same "$(sed -n 's/^XTerm\*face[NS][a-z]*:  *//p' "$T/re po/x11/.Xresources" | xargs)" "Go Mono 8"
 
 [ "$FAILS" -eq 0 ] || { echo "$FAILS failed" >&2; exit 1; }

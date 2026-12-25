@@ -3,7 +3,8 @@
 An OpenBSD desktop: pick one window manager, on one shared base.
 
 Everything uses the **Gruvbox dark** palette (`#ebdbb2` on `#282828`) with a yellow accent (`#d79921`), the same
-keys wherever the program allows it, and pixel art wallpapers. The main terminal is Alacritty; xterm stays as a fallback.
+keys wherever the program allows it, and pixel art wallpapers. The terminal is xterm
+(Go Mono 8; copy and paste with Ctrl+Shift+C and Ctrl+Shift+V).
 
 **Rule:** everything lives in `$HOME` and is applied with `stow`. Nothing is installed outside `$HOME`
 except packages (`doas pkg_add`); `/etc`, `doas.conf`, services and network are yours.
@@ -23,79 +24,39 @@ sh install.sh cwm       # install and apply
 To switch, run it again with another name and restart X. To update: `git pull`, then run it again with your name.
 The choice goes to `~/.config/wm-installer/wm`; if that program is missing, the session starts cwm, which is in base.
 
-## What there is
+## Window managers
 
-"Ran on" is honest about the tests: *Linux* means a real session on a virtual screen there, with the version
-that Linux had, not on OpenBSD yet. Each page lists the keys and the limits.
+The three that come in OpenBSD base, and i3.
 
-### Window managers
-
-| Name | What it is | Ran on |
-|---|---|---|
-| [`afterstep`](docs/afterstep.md) | a NeXTSTEP-style desktop with a wharf, a window list and a pager | Linux |
-| [`amiwm`](docs/amiwm.md) | an Amiga Workbench look with four sliding screens | OpenBSD |
-| [`awesome`](docs/awesome.md) | Lua tiling WM with its own bar, menu and title bars | Linux |
-| [`blackbox`](docs/blackbox.md) | small, flat stacking WM with a toolbar; keys come from xbindkeys | Linux |
-| [`bspwm`](docs/bspwm.md) | binary tree tiling, keys in sxhkd, floating polybar | Linux |
-| [`cde`](docs/cde.md) | CDE, the classic Unix desktop, with a Gruvbox palette | **never run** |
-| [`ctwm`](docs/ctwm.md) | twm with four workspaces and 3D borders, in Gruvbox | Linux |
-| [`cwm`](docs/cwm.md) | floating, from base: no bar, every key in ~/.cwmrc | OpenBSD |
-| [`emwm`](docs/emwm.md) | enhanced Motif window manager: icon box and a hand-written root menu | **never run** |
-| [`enlightenment`](docs/enlightenment.md) | Enlightenment E16 (DR16), themed floating window manager | **never run** |
-| [`evilwm`](docs/evilwm.md) | minimal floating WM: colored frames only, no bar, no menu | Linux |
-| [`fluxbox`](docs/fluxbox.md) | stacking WM with tabbed windows, a toolbar and its own key bindings | Linux |
-| [`flwm`](docs/flwm.md) | a tiny window manager with sideways title bars, in Gruvbox | Linux |
-| [`fvwm2`](docs/fvwm2.md) | CDE look: front panel, four workspaces and Motif frames | Linux |
-| [`fvwm3`](docs/fvwm3.md) | flat floating fvwm3 with a side panel, pager and clock | Linux |
-| [`herbstluftwm`](docs/herbstluftwm.md) | manual tiling: visible frames, tabs and a lemonbar panel | Linux |
-| [`i3`](docs/i3.md) | manual tiling: the stock OpenBSD config with minimal changes and i3status | OpenBSD |
-| [`icewm`](docs/icewm.md) | Windows 95 look in Gruvbox: Start button, quick launch and taskbar | Linux |
-| [`jwm`](docs/jwm.md) | top panel with pager and load meter, launcher dock, flat Gruvbox windows | Linux |
-| [`notion`](docs/notion.md) | static tiling with tabbed frames (Ion3 heir), Gruvbox dark | Linux |
-| [`openbox`](docs/openbox.md) | stacking WM with a tint2 panel and a dynamic system menu | Linux |
-| [`pekwm`](docs/pekwm.md) | stacking with tabbed frames, solid Gruvbox theme, no panel | Linux |
-| [`ratpoison`](docs/ratpoison.md) | keyboard-only tiling in frames, no decorations, Gruvbox dark | Linux |
-| [`sawfish`](docs/sawfish.md) | floating WM scripted in Lisp, with its own Gruvbox theme | Linux |
-| [`spectrwm`](docs/spectrwm.md) | tiling, master on top of the stack, its own bar at the bottom | Linux |
-| [`stumpwm`](docs/stumpwm.md) | keyboard tiling in Common Lisp, mode line, Gruvbox dark | Linux |
-| [`twm`](docs/twm.md) | the classic X window manager, in Gruvbox | Linux |
-| [`windowlab`](docs/windowlab.md) | floating WM with one top bar that is both taskbar and menu | Linux |
-| [`wm2`](docs/wm2.md) | minimal sideways tabs, configured only when compiled | Linux |
-| [`wmaker`](docs/wmaker.md) | a NeXTSTEP desktop with a dock, a clip and miniwindows | Linux |
-| [`xmonad`](docs/xmonad.md) | three columns, gaps, grid menu and lemonbar; configured in Haskell | Linux |
-
-### Wayland
-
-Started from the console with xenodm stopped, not by `startx`: installing one leaves your X choice as it was.
-
-| Name | What it is | Ran on |
-|---|---|---|
-| [`labwc`](docs/labwc.md) | stacking compositor like Openbox: root menu and taskbar | Linux |
-| [`sway`](docs/sway.md) | i3 in Wayland: tabbed tiling, waybar, keys as in cwm | Linux |
-| [`wayfire`](docs/wayfire.md) | 3D compositor: cube, expo and scale, with decorations and taskbar | **never run** |
+| Name | What it is | From | Ran on |
+|---|---|---|---|
+| [`cwm`](docs/cwm.md) | floating, no bar, every key in `~/.cwmrc` | base | OpenBSD |
+| [`fvwm`](docs/fvwm.md) | fvwm 2.2.5: Motif frames, four desks and a pager | base | Linux, with fvwm 2.7 |
+| [`twm`](docs/twm.md) | the classic one: window list and menus | base | OpenBSD |
+| [`i3`](docs/i3.md) | manual tiling: the stock config with minimal changes and i3status | package | OpenBSD |
 
 ## The base
 
 | Group | Packages |
 |---|---|
-| Session | `alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
+| Session | `stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs` |
 | Fonts | `go-fonts` (Go Mono), `noto-fonts noto-cjk noto-emoji` (accents, CJK and emoji in Firefox) |
 | Theme | `gnome-themes-extra papirus-icon-theme` |
 | Apps | `firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice` |
 | Extras | `vim fastfetch curl lsblk` |
 
-`cwm`, `twm`, `xterm`, `xidle`, `xsetroot`, `xbacklight` and `sndioctl` are already in base. The packages of each
+`cwm`, `fvwm`, `twm`, `xterm`, `xidle`, `xsetroot`, `xbacklight` and `sndioctl` are already in base. The packages of each
 window manager are in the `# packages:` line of its start file.
 A file of yours where a link should go is moved to `~/.wm-installer-backup-DATE`; nothing is deleted.
+The repo once had many more window managers: links left from them go to that folder too.
 
 ## Layout
 
 | Folder | What it is |
 |---|---|
 | `x11` | The session: `~/.xinitrc`, `~/.xsession`, `~/.Xresources` and the wallpapers |
-| `alacritty dunst copyq gtk tmux cmus mpv zathura` | The shared programs, one stow package each |
+| `dunst copyq gtk tmux cmus mpv zathura` | The shared programs, one stow package each |
 | `wm/NAME` | A window manager: a stow package that describes itself |
-| `seed/NAME` | Settings that the program itself rewrites: copied once, never overwritten |
 | `docs/NAME.md` | Its keys and limits. To add one: [docs/README.md](docs/README.md) |
 | `tests/NAME.sh` | Its own checks |
 
@@ -106,7 +67,7 @@ By hand, without the installer:
 
 ```sh
 cd ~/wm-installer
-stow --no-folding -t ~ x11 alacritty           # the base packages you want
+stow --no-folding -t ~ x11 dunst gtk tmux      # the base packages you want
 stow --no-folding -d wm -t ~ cwm               # the window manager
 mkdir -p ~/.config/wm-installer && echo cwm > ~/.config/wm-installer/wm
 ```
@@ -122,7 +83,7 @@ CopyQ's theme is applied once with `copyq loadTheme ~/.config/copyq/calm.ini`.
 (1920x1080, Gruvbox colors) are in `~/.local/share/wm-installer/wallpapers`.
 Don't use graphical theme tools (lxappearance): they write over the stow links, inside the repo.
 
-**Auto lock:** xidle runs `i3lock` after 5 idle minutes in every X11 window manager.
+**Auto lock:** xidle runs `i3lock` after 5 idle minutes in every window manager.
 To lock before suspending too (lid closed, `zzz`), that needs `/etc`, so it is optional and by hand:
 
 ```sh

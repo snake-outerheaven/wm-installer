@@ -1,0 +1,121 @@
+# ~/.fvwmrc - fvwm 2.2.5 (OpenBSD base) in Gruvbox dark. Manual: fvwm(1).
+# Only 2.2.5 syntax: no Colorset, no xft fonts, no EWMH. Reload: menu > Restart fvwm.
+# Modifiers: 4 = Super, S = Shift, M = Alt, N = none, A = any. Contexts: R root, W window,
+# T title, F frame, S side, I icon, 1 left button, 2 and 4 right buttons, A all.
+
+# ---------------------------------------------------------------- windows
+DeskTopSize 1x1
+EdgeScroll 0 0
+OpaqueMoveSize 100
+WindowFont -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+IconFont   -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+HilightColor #282828 #d79921
+
+Style "*" Color #ebdbb2/#504945
+Style "*" BorderWidth 5, HandleWidth 6
+Style "*" SloppyFocus, RandomPlacement, SmartPlacement
+Style "*" MWMFunctions, MWMDecor, HintOverride, DecorateTransient
+Style "*" IconBox 10 -90 -300 -10, StickyIcon
+Style "Fvwm*" NoTitle, NoHandles, BorderWidth 2, Sticky, StaysOnTop
+Style "Fvwm*" WindowListSkip, CirculateSkip, CirculateSkipIcon
+
+TitleStyle Centered
+ButtonStyle 1 Vector 5 25x40@1 75x40@1 75x60@0 25x60@0 25x40@1
+ButtonStyle 2 Vector 5 25x25@1 75x25@1 75x75@0 25x75@0 25x25@1
+ButtonStyle 4 Vector 5 42x42@1 58x42@1 58x58@0 42x58@0 42x42@1
+
+# ---------------------------------------------------------------- menus
+MenuStyle "*" MWM
+MenuStyle "*" Foreground #ebdbb2, Background #3c3836, Greyed #928374
+MenuStyle "*" HilightBack #d79921, ActiveFore #282828
+MenuStyle "*" Font -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+
+AddToMenu Main "fvwm" Title
++ "Terminal"        Exec exec xterm
++ "Firefox"         Exec exec firefox
++ "Files (ranger)"  Exec exec xterm -e ranger
++ "Music (cmus)"    Exec exec xterm -e cmus
++ "Processes (htop)" Exec exec xterm -e htop
++ "Calculator"      Exec exec xcalc
++ "" Nop
++ "Windows"         WindowList
++ "Lock screen"     Exec exec /usr/local/bin/i3lock -c 282828
++ "Restart fvwm"    Restart
++ "End session"     Quit
+
+AddToMenu WindowOps
++ "Move"     Move
++ "Resize"   Resize
++ "Maximize" Maximize
++ "Iconify"  Iconify
++ "Stick"    Stick
++ "" Nop
++ "Close"    Close
+
+# ---------------------------------------------------------------- mouse
+Mouse 1 R A Menu Main Nop
+Mouse 2 R A WindowList
+Mouse 3 R A Menu Main Nop
+Mouse 1 1 A Menu WindowOps Close
+Mouse 1 2 A Maximize
+Mouse 1 4 A Iconify
+Mouse 1 FS N Resize
+Mouse 1 T N MoveOrRaise
+Mouse 1 I N Iconify
+Mouse 1 W 4 Move
+Mouse 3 W 4 Resize
+
+AddToFunc MoveOrRaise "I" Raise
++ "M" Move
++ "D" Maximize
+
+# ---------------------------------------------------------------- keys
+Key Return A 4  Exec exec xterm
+Key d      A 4  Exec exec dmenu_run -fn 'Go Mono:size=10' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'
+Key w      A 4  Exec exec firefox
+Key e      A 4  Exec exec xterm -e ranger
+Key o      A 4  Exec exec xterm -e cmus
+Key v      A 4  Exec exec copyq toggle
+Key q      A 4S Close
+Key f      A 4  Maximize
+Key x      A 4S Exec exec /usr/local/bin/i3lock -c 282828
+Key e      A 4S Quit
+Key r      A 4S Restart
+Key Tab    A M  Next (!Iconic CurrentDesk) Function FocusRaise
+Key Tab    A MS Prev (!Iconic CurrentDesk) Function FocusRaise
+Key 1      A 4  Desk 0 0
+Key 2      A 4  Desk 0 1
+Key 3      A 4  Desk 0 2
+Key 4      A 4  Desk 0 3
+Key 1      A 4S MoveToDesk 0 0
+Key 2      A 4S MoveToDesk 0 1
+Key 3      A 4S MoveToDesk 0 2
+Key 4      A 4S MoveToDesk 0 3
+Key Print  A N  Exec exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+Key XF86AudioRaiseVolume  A N Exec exec sndioctl -q output.level=+0.1
+Key XF86AudioLowerVolume  A N Exec exec sndioctl -q output.level=-0.1
+Key XF86AudioMute         A N Exec exec sndioctl -q output.mute=!
+Key XF86MonBrightnessUp   A N Exec exec xbacklight -inc 10
+Key XF86MonBrightnessDown A N Exec exec xbacklight -dec 10
+
+AddToFunc FocusRaise "I" Focus
++ "I" Raise
+
+# ---------------------------------------------------------------- pager, top right: click goes to a desk
+*FvwmPagerGeometry -8+8
+*FvwmPagerRows 1
+*FvwmPagerColumns 4
+*FvwmPagerDeskTopScale 20
+*FvwmPagerFont -misc-fixed-bold-r-normal--15-140-75-75-c-90-iso8859-1
+*FvwmPagerSmallFont none
+*FvwmPagerFore #ebdbb2
+*FvwmPagerBack #282828
+*FvwmPagerHilight #d79921
+*FvwmPagerWindowColors #ebdbb2 #665c54 #282828 #fabd2f
+*FvwmPagerLabel 0 I
+*FvwmPagerLabel 1 II
+*FvwmPagerLabel 2 III
+*FvwmPagerLabel 3 IV
+
+AddToFunc InitFunction "I" Module FvwmPager 0 3
+AddToFunc RestartFunction "I" Module FvwmPager 0 3

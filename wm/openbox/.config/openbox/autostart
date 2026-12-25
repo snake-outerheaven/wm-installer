@@ -1,2 +1,0 @@
-# run by openbox when it starts (see the start file), with sh
-command -v tint2 >/dev/null && tint2 -c "$HOME/.config/openbox/tint2rc" &

@@ -1,8 +1,0 @@
-! CDE only (other programs ignore these names): dtsession reads ~/.Xdefaults at login
-*0*ColorPalette: Gruvbox.dp
-Dtwm*0*workspaceCount: 4
-! no CDE backdrop, so that the wallpaper shows
-Dtwm*0*ws0*backdrop*image: NoBackdrop
-Dtwm*0*ws1*backdrop*image: NoBackdrop
-Dtwm*0*ws2*backdrop*image: NoBackdrop
-Dtwm*0*ws3*backdrop*image: NoBackdrop

@@ -1,2 +1,0 @@
-#!/bin/sh
-exec dmenu_run -fn 'Go Mono:size=11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'

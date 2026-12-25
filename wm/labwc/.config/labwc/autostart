@@ -1,6 +1,0 @@
-# wallpaper, bar, notifications, clipboard, idle lock
-swaybg -i "$HOME/.local/share/wm-installer/wallpapers/03-dunas.png" -m fill >/dev/null 2>&1 &
-command -v waybar >/dev/null && waybar -c "$HOME/.config/labwc/waybar/config" -s "$HOME/.config/labwc/waybar/style.css" >/dev/null 2>&1 &
-command -v dunst >/dev/null && dunst >/dev/null 2>&1 &
-command -v copyq >/dev/null && copyq >/dev/null 2>&1 &
-command -v swayidle >/dev/null && swayidle -w timeout 300 '/usr/local/bin/swaylock -f -c 282828' >/dev/null 2>&1 &

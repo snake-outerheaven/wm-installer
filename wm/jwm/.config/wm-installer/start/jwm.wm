@@ -1,6 +1,0 @@
-# about: top panel with pager and load meter, launcher dock, flat Gruvbox windows
-# packages: jwm
-# wallpaper: 05-farol
-command -v jwm >/dev/null || return
-(sleep 2; wallpaper) &		# in case jwm paints the root on start
-exec jwm

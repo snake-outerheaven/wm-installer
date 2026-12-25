@@ -2,10 +2,10 @@
 # test-session.sh - installs each one in a temporary $HOME and starts the real ~/.xinitrc
 # on a virtual screen
 #   sh test-session.sh              every one whose program is installed; the others are skipped
-#   sh test-session.sh amiwm jwm    only these
+#   sh test-session.sh cwm fvwm     only these
 #   SHOTS=dir sh test-session.sh    also saves dir/NAME.png (needs ImageMagick)
 # Needs stow, Xvfb, xterm and xwininfo; xdotool and ImageMagick for some of tests/*.sh.
-# It does not touch your session. Wayland ones run headless, by their own tests/NAME.sh.
+# It does not touch your session.
 #
 # tests/NAME.sh, if there is one, is read before that session and may set
 #   ignore='regex'   lines of the log that are not errors
@@ -22,7 +22,6 @@ stop() { [ -z "$PIDS" ] || kill $PIDS 2>/dev/null; PIDS=""; }
 trap 'stop; rm -rf "$T"' EXIT
 trap 'exit 1' HUP INT TERM
 unset XDG_CONFIG_HOME XAUTHORITY
-# (xbindkeys is the real one, when installed)
 export DISPLAY="${TEST_DISPLAY:-:93}" DBUS_SESSION_BUS_ADDRESS=none
 FAILS=0
 
@@ -34,7 +33,8 @@ fake fake/id 'echo 1000'
 for c in doas pkg_info xdg-user-dirs-update; do fake "fake/$c" 'exit 0'; done
 # programs that would talk to the running session, or that only need to be seen starting
 for c in dunst copyq xidle i3status; do fake "bin/$c" 'exit 0'; done
-fake bin/alacritty 'echo started >>"$HOME/terminal"'
+# fvwm 2.2.5 is only in OpenBSD: elsewhere, 2.x, which still reads the old syntax
+[ "$(uname -s)" = OpenBSD ] || ! command -v fvwm2 >/dev/null || fake bin/fvwm 'exec fvwm2 -f "$HOME/.fvwmrc"'
 fake bin/feh 'for a; do :; done; [ -f "$a" ] && echo "$a" >"$HOME/feh"
 command -v display >/dev/null && display -window root "$a"'
 PATH="$T/bin:$PATH"
@@ -45,11 +45,8 @@ check() {	# $1 = description, the rest = a command that must succeed
 }
 waitfor() { i=0; until "$@"; do i=$((i + 1)); [ "$i" -lt 15 ] || return 1; sleep 1; done; }
 screen_up() { xdpyinfo >/dev/null 2>&1; }
-# the session's own process, because every start file ends in exec; CDE's starts dtwm as another
-running() {
-	case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) return ;; esac
-	[ "$name" = cde ] && ps -A -o comm= | grep -q "^$1"
-}
+# the session's own process, because every start file ends in exec
+running() { case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) ;; *) return 1 ;; esac; }
 visible() { xwininfo -name "$1" 2>/dev/null | grep -q 'Map State: IsViewable'; }
 framed() { xwininfo -name "$1" -tree 2>/dev/null | grep 'Parent window id' | grep -qv 'root window'; }
 colors() { [ "$(import -window root "$T/s.png" && identify -format %k "$T/s.png")" -gt 20 ]; }
@@ -57,6 +54,35 @@ paper() { grep -q "/$1\$" "$HOME/feh" 2>/dev/null; }
 same() { [ "$1" = "$2" ]; }
 ended() { ! kill -0 "$SESSION" 2>/dev/null; }
 terminal() { [ -s "$HOME/terminal" ]; }
+new_xterm() {	# the id of the xterm that is not probe
+	xdotool search --onlyvisible --class XTerm | grep -vx "$(xdotool search --name '^probe$')" | tail -1
+}
+close_new() { xdotool windowkill "$(new_xterm)"; sleep 1; }
+on_probe() { xdotool mousemove --window "$(xdotool search --name '^probe$')" 40 40; sleep 1; }
+gone() { ! visible "$1"; }
+xterms() { [ "$(xdotool search --onlyvisible --class XTerm | wc -l)" -eq "$1" ]; }
+# $1 = the key of the second workspace, $2 = of the first, $3 = sends a window to the second
+workspaces() {
+	key "$1"; check "$name: $1 leaves the windows behind" waitfor gone probe
+	key "$2"; check "$name: $2 brings them back" waitfor visible probe
+	close_new; on_probe; key "$3"; check "$name: $3 sends the window" waitfor gone probe
+	key "$1"; check "$name: and it is there" waitfor visible probe
+	on_probe; key super+shift+q; check "$name: Super+Shift+q closes it" waitfor gone probe
+	key "$2"
+}
+has_xterm() { [ -n "$(new_xterm)" ]; }
+# Super+Enter opens a real xterm; typing, and pasting with Ctrl+Shift+V, reach its shell
+terminal_works() {
+	key super+Return
+	check "$name: Super+Enter opens a terminal" waitfor has_xterm || return
+	xdotool mousemove --window "$(new_xterm)" 100 60; sleep 1
+	xdotool type "echo typed >$HOME/terminal"; xdotool key Return
+	check "$name: and it takes the keyboard" waitfor terminal
+	command -v xclip >/dev/null || return
+	: >"$HOME/terminal"; printf 'echo pasted >%s' "$HOME/terminal" | xclip -selection clipboard
+	key ctrl+shift+v; xdotool key Return
+	check "$name: Ctrl+Shift+V pastes" waitfor terminal
+}
 
 field() { sed -n "s/^# $1: *//p" "$START"; }
 key() { xdotool key "$1"; sleep 1; }
@@ -76,12 +102,8 @@ session() {	# $1 = the name; $2 = the process that must run
 
 [ $# -gt 0 ] || set -- $(sh "$SRC/install.sh" -l | awk '{ print $1 }')
 for name; do
-	START=$(echo "$SRC/wm/$name/.config/wm-installer/start/$name".*)
+	START=$(echo "$SRC/wm/$name/.config/wm-installer/start/$name.wm")
 	[ -f "$START" ] || { echo "FAIL  $name: there is no such name"; FAILS=$((FAILS + 1)); continue; }
-	if [ "${START##*.}" = wayland ]; then	# X cannot run it: its test is a program of its own
-		check "$name: tests/$name.sh" sh "$SRC/tests/$name.sh"
-		continue
-	fi
 	# every start file has the line: command -v PROGRAM >/dev/null || return
 	prog=$(sed -n 's/^command -v \([^ ]*\) .*|| return.*/\1/p' "$START" | head -1)
 	command -v "$prog" >/dev/null || { echo "skip  $name: $prog is not installed"; continue; }
@@ -89,15 +111,13 @@ for name; do
 	extra() { :; }
 	# shellcheck disable=SC1090 # one per name
 	[ -f "$SRC/tests/$name.sh" ] && . "$SRC/tests/$name.sh"
-	process=$(field process)	# when it is not called like the program
-	if session "$name" "${process:-$prog}"; then
-		if [ "$name" != amiwm ]; then
-			w=$(field wallpaper); w=${w:+wallpapers/$w}
-			check "$name: the wallpaper is set" waitfor paper "wm-installer/${w:-wallpaper}.png"
-		fi
+	if session "$name" "$prog"; then
+		w=$(field wallpaper); w=${w:+wallpapers/$w}
+		check "$name: the wallpaper is set" waitfor paper "wm-installer/${w:-wallpaper}.png"
+		command -v xdotool >/dev/null && terminal_works
 		if [ -n "${SHOTS:-}" ]; then mkdir -p "$SHOTS"; sleep 3; import -window root "$SHOTS/$name.png"; fi
 		extra
-		ended || check "$name: still running" running "${process:-$prog}"
+		ended || check "$name: still running" running "$prog"
 		if grep -iE 'syntax|parse|unknown|no such|not found' "$HOME/log" | grep -vE "$ignore"; then
 			check "$name: no errors in the log" false
 		fi

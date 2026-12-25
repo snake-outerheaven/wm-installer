@@ -1,9 +1,0 @@
-# about: minimal floating WM: colored frames only, no bar, no menu
-# packages: evilwm xbindkeys xdotool dmenu
-# wallpaper: 07-vulcao
-# note: there is no menu: Super+d runs a program, Super+Shift+e ends the session
-command -v evilwm >/dev/null || return
-export SESSION_PID=$$	# Super+Shift+e kills it: exec keeps the number
-# the keys evilwm cannot bind; it goes to the background
-command -v xbindkeys >/dev/null && xbindkeys -f "$HOME/.config/evilwm/xbindkeysrc"
-exec evilwm	# options: ~/.evilwmrc

@@ -1,9 +1,0 @@
-# pager: four desks, top right
-*PagerGeometry       400x110-8+40
-*PagerDecoration  DeskBorderWidth 1, DeskBorderColor BaseDark, GridColor Inactive2Light, SelectionColor HighActiveLight
-*PagerLabel          0       Main
-*PagerLabel          1       Web
-*PagerLabel          2       Code
-*PagerLabel          3       Media
-*PagerRows	     1
-*PagerColumns        4

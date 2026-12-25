@@ -1,5 +1,6 @@
 extra() {
 	command -v xdotool >/dev/null || return
-	key super+Return
-	check "cwm: Super+Enter starts the terminal" waitfor terminal
+	workspaces super+2 super+1 super+shift+2
+	key super+shift+e
+	check "cwm: Super+Shift+e ends the session" waitfor ended
 }

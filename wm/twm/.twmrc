@@ -75,8 +75,7 @@ Button2 = : title : f.raiselower
 Button1 = : icon : f.iconify
 Button1 = : iconmgr : f.iconify
 
-# keys (xterm, not alacritty: twm gives the keyboard only to windows with the WM_HINTS input
-# hint, and alacritty has none, so it opens but ignores what you type)
+# keys (twm gives the keyboard only to windows with the WM_HINTS input hint: alacritty has none)
 "Return" = mod4 : all : f.exec "xterm &"
 "d" = mod4 : all : f.exec "dmenu_run -fn 'Go Mono:size=11' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828' &"
 "w" = mod4 : all : f.exec "firefox &"

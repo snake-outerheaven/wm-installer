@@ -1,7 +1,0 @@
-# about: an Amiga Workbench look with four sliding screens
-# packages: ImageMagick xbindkeys
-# ports: x11/amiwm
-command -v amiwm >/dev/null || return
-amiwm-wallpaper &	# amiwm covers the root window: see ~/.local/bin/amiwm-wallpaper
-command -v xbindkeys >/dev/null && xbindkeys	# global keys; it goes to the background
-exec amiwm

@@ -1,5 +1,0 @@
-# quick launch
-prog "Terminal" term alacritty
-prog "Firefox" web env firefox
-prog "Files" files alacritty -e ranger
-prog "Music" music alacritty -e cmus

@@ -1,6 +1,0 @@
-# about: stacking with tabbed frames, solid Gruvbox theme, no panel
-# packages: pekwm
-# wallpaper: 12-estacao
-command -v pekwm >/dev/null || return
-(sleep 2; wallpaper) &		# in case pekwm paints the root on start
-exec pekwm

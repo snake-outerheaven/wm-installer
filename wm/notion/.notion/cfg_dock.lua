@@ -1,1 +1,0 @@
--- No dock: the bottom corner belongs to the status bar

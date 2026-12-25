@@ -5,7 +5,7 @@
 # if the program is not installed, and then cwm (in base) starts.
 # Every optional program is guarded: if it is missing, the session starts anyway.
 
-export PATH="$HOME/.local/bin:$PATH"	# amiwm-wallpaper and other scripts of the packages
+export PATH="$HOME/.local/bin:$PATH"
 
 # session D-Bus bus (dunst and copyq need it)
 if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && command -v dbus-launch >/dev/null; then

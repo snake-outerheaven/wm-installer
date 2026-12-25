@@ -1,9 +1,0 @@
-# about: minimal sideways tabs, configured only when compiled
-# packages: wm2 xbindkeys dmenu
-# wallpaper: 11-lua-com-base
-# note: wm2 keeps its own gray tabs and menu; its menu has no quit: use Super+d or Super+Shift+e
-command -v wm2 >/dev/null || return
-[ -r "$HOME/.config/wm2/Xresources" ] && xrdb -merge "$HOME/.config/wm2/Xresources"	# Gruvbox clients
-export WM2_PID=$$	# wm2 takes over this process: ending the session stops it
-command -v xbindkeys >/dev/null && xbindkeys -f "$HOME/.config/wm2/xbindkeysrc"	# goes to the background
-exec wm2

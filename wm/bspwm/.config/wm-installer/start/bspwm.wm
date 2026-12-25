@@ -1,6 +1,0 @@
-# about: binary tree tiling, keys in sxhkd, floating polybar
-# packages: bspwm sxhkd polybar dmenu
-# wallpaper: 05-farol
-command -v bspwm >/dev/null || return
-# sxhkd and polybar are started by ~/.config/bspwm/bspwmrc
-exec bspwm

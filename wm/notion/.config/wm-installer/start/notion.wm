@@ -1,6 +1,0 @@
-# about: static tiling with tabbed frames (Ion3 heir), Gruvbox dark
-# packages: notion
-# wallpaper: 04-floresta
-# note: frames are fixed and hold tabs; F12 opens the menu
-command -v notion >/dev/null || return
-exec notion

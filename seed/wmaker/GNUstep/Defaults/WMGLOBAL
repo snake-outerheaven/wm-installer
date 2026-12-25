@@ -1,9 +1,0 @@
-{
-  MouseWheelDown = Button5;
-  AntialiasedText = Yes;
-  BoldSystemFont = "Go Mono:bold:pixelsize=12";
-  DefaultFontSize = 12;
-  DoubleClickTime = 250;
-  MouseWheelUp = Button4;
-  SystemFont = "Go Mono:pixelsize=12";
-}

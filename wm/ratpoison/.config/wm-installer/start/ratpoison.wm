@@ -1,6 +1,0 @@
-# about: keyboard-only tiling in frames, no decorations, Gruvbox dark
-# packages: ratpoison dmenu
-# wallpaper: 02-cidade
-# note: Super+m opens the menu; C-t ? lists ratpoison's own keys
-command -v ratpoison >/dev/null || return
-exec ratpoison

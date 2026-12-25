@@ -1,6 +1,0 @@
-Terminal:alacritty
-Firefox:firefox
-Files:alacritty -e ranger
-Music:alacritty -e cmus
-Lock:/usr/local/bin/i3lock -c 282828
-End session:kill $SESSION_PID

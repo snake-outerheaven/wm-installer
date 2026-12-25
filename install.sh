@@ -5,9 +5,8 @@
 #   sh install.sh cwm       install what is missing and apply everything, with cwm
 #   sh install.sh -n cwm    only show what it would do (nothing changes)
 #
-# Each one is a folder in wm/ that describes itself in .config/wm-installer/start/NAME.KIND:
-# comment lines (about, packages, ports, wallpaper, note) and the commands that start it.
-# KIND is wm (X11) or wayland (started from the console, not by X).
+# Each one is a folder in wm/ that describes itself in .config/wm-installer/start/NAME.wm:
+# comment lines (about, packages, wallpaper, note) and the commands that start it.
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
 # Run it again with the other name to switch; the others' files stay linked (harmless).
@@ -35,21 +34,18 @@ field() { sed -n "s/^# $1: *//p" "$2"; }
 if [ "$1" = -l ]; then
 	for f in "$REPO"/wm/*/.config/wm-installer/start/*; do
 		n=${f##*/}
-		printf '%-15s %-8s %s\n' "${n%.*}" "${n##*.}" "$(field about "$f")"
+		printf '%-6s %s\n' "${n%.wm}" "$(field about "$f")"
 	done
 	exit 0
 fi
 
 WM=$1
 case "$WM" in ''|-*|.*|*/*) usage ;; esac
-START=""
-for f in "$REPO/wm/$WM/.config/wm-installer/start/$WM".*; do [ -f "$f" ] && START=$f; done
-[ -n "$START" ] || usage
-KIND=${START##*.}
+START="$REPO/wm/$WM/.config/wm-installer/start/$WM.wm"
+[ -f "$START" ] || usage
 
 BACKUP="$HOME/.wm-installer-backup-$(date +%Y%m%d-%H%M%S)"
 WMFILE="${XDG_CONFIG_HOME:-$HOME/.config}/wm-installer/wm"
-PORTSDIR="${PORTSDIR:-/usr/ports}"
 
 msg()  { printf '==> %s\n' "$*"; }
 warn() { printf '!!  %s\n' "$*" >&2; }
@@ -72,9 +68,9 @@ checks() {
 
 # ---------------------------------------------------------------------------
 # 2. packages: one program per job (names checked on openports.pl)
-#    cwm, xterm, xidle, xsetroot, xprop, xbacklight and sndioctl are already in base
+#    cwm, fvwm, twm, xterm, xidle, xsetroot, xprop, xbacklight and sndioctl are already in base
 # ---------------------------------------------------------------------------
-P_SESSION="alacritty stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
+P_SESSION="stow git dbus dunst libnotify copyq xclip i3lock scrot feh xdg-utils xdg-user-dirs"
 P_FONTS="go-fonts noto-fonts noto-cjk noto-emoji"
 P_THEME="gnome-themes-extra papirus-icon-theme"
 P_APPS="firefox ranger cmus htop mpv zathura zathura-pdf-mupdf libreoffice"
@@ -111,46 +107,37 @@ packages() {
 	done
 }
 
-# a "# ports:" line: no package on the mirrors (the license forbids it), so build it from ports.
-# Without a ports tree this only says how to get one; ~/.xinitrc starts cwm meanwhile.
-port() {
-	dir=$(field ports "$START")
-	[ -n "$dir" ] || return 0
-	pkg_info -e "${dir##*/}-*" >/dev/null 2>&1 && { msg "$dir: installed"; return; }
-	if [ ! -d "$PORTSDIR/$dir" ]; then
-		warn "$dir has no package and $PORTSDIR is missing: see https://www.openbsd.org/faq/ports/ports.html"
-		FAILED="$FAILED $dir"
-		return
-	fi
-	msg "$dir: building it from $PORTSDIR"
-	run doas make -C "$PORTSDIR/$dir" install || { warn "$dir did not build"; FAILED="$FAILED $dir"; }
-}
-
 # ---------------------------------------------------------------------------
 # 3. dotfiles: each folder is a stow package: the shared base at the top of the repo, and
 #    one per window manager in wm/
 #    --no-folding: only files become links; folders stay real in $HOME,
 #    so what programs write (history, cache) does not end up inside the repo
 # ---------------------------------------------------------------------------
-BASE="x11 alacritty dunst copyq gtk tmux cmus mpv zathura"
-WMS=$WM		# more than one only when there are old links to renew, see renew()
+BASE="x11 dunst copyq gtk tmux cmus mpv zathura"
 MOVED=0
 MOVEDLIST=""	# files moved to the backup, to undo if stow fails
 
 files() { (cd "$1" && find . -type f | sed 's|^\./||'); }
 
-# wm/ did not exist once, and every WM was at the top of the repo: another WM with links from
-# that time is linked again too (the old links, that point nowhere now, go to the backup)
-renew() {
-	for d in "$REPO"/wm/*; do
-		[ "${d##*/}" = "$WM" ] && continue
-		for f in $(files "$d"); do
-			[ -L "$HOME/$f" ] && [ ! -e "$HOME/$f" ] || continue
-			case "$(readlink "$HOME/$f")" in
-			*/"${REPO##*/}"/*|"${REPO##*/}"/*) WMS="$WMS ${d##*/}"; break ;;
-			esac
-		done
-	done
+# moves ~/$1 to the backup
+away() {
+	msg "backup: ~/$1"
+	run mkdir -p "$BACKUP/$(dirname "$1")" && run mv "$HOME/$1" "$BACKUP/$1" || return
+	MOVED=$((MOVED + 1))
+	MOVEDLIST="$MOVEDLIST $1"
+}
+
+# links to files that the repo no longer has (it once had many more window managers) point
+# nowhere: they go to the backup too
+stale() {
+	while IFS= read -r f; do
+		[ -L "$HOME/$f" ] && [ ! -e "$HOME/$f" ] || continue
+		case "$(readlink "$HOME/$f")" in
+		*/"${REPO##*/}"/*|"${REPO##*/}"/*) away "$f" ;;
+		esac
+	done <<-EOF
+	$(cd "$HOME" && find .[!.]* \( -name .cache -o -name .mozilla -o -name '.wm-installer-backup-*' \) -prune -o -type l -print 2>/dev/null)
+	EOF
 }
 
 # a file of yours where a link should go is moved to the backup; nothing is deleted
@@ -163,11 +150,7 @@ aside() {	# $1 = the package's folder
 			case "$(readlink "$target")" in /*) ;; *) continue ;; esac
 		fi
 		if [ -e "$target" ] || [ -L "$target" ]; then
-			msg "backup: ~/$f"
-			run mkdir -p "$BACKUP/$(dirname "$f")" &&
-			    run mv "$target" "$BACKUP/$f" || continue
-			MOVED=$((MOVED + 1))
-			MOVEDLIST="$MOVEDLIST $f"
+			away "$f"
 		fi
 	done
 }
@@ -177,7 +160,7 @@ aside() {	# $1 = the package's folder
 # shellcheck disable=SC2086 # the lists are lists
 link() {	# $@ = more options for stow
 	out=$(stow -n "$@" --no-folding -d "$REPO" -t "$HOME" $BASE 2>&1) || { echo "$out" >&2; return 1; }
-	stow "$@" --no-folding -d "$REPO/wm" -t "$HOME" $WMS || return 1
+	stow "$@" --no-folding -d "$REPO/wm" -t "$HOME" $WM || return 1
 	[ "$DRYRUN" -eq 1 ] || stow --no-folding -d "$REPO" -t "$HOME" $BASE
 }
 
@@ -186,10 +169,10 @@ dotfiles() {
 		[ "$DRYRUN" -eq 1 ] && { msg "dotfiles: stow will be installed first"; return; }
 		warn "stow is missing: the dotfiles were not applied"; FAILED="$FAILED (dotfiles)"; return
 	}
-	renew
+	stale
 	for d in $BASE; do aside "$REPO/$d"; done
-	for d in $WMS; do aside "$REPO/wm/$d"; done
-	msg "dotfiles: $WMS $BASE"
+	aside "$REPO/wm/$WM"
+	msg "dotfiles: $WM $BASE"
 	if [ "$DRYRUN" -eq 1 ]; then
 		set -- -n	# what would be in the backup by then is not a conflict
 		for f in $MOVEDLIST; do set -- "$@" "--ignore=$f"; done
@@ -205,35 +188,10 @@ dotfiles() {
 	fi
 }
 
-# settings that the program itself rewrites cannot be links: seed/NAME is copied once,
-# only where there is nothing yet, and is yours from then on (@HOME@ becomes your $HOME)
-seed() {
-	[ -d "$REPO/seed/$WM" ] || return 0
-	home=$(printf '%s\n' "$HOME" | sed 's/[&|\\]/\\&/g')	# as sed wants it
-	for f in $(files "$REPO/seed/$WM"); do
-		if [ -e "$HOME/$f" ] || [ -L "$HOME/$f" ]; then
-			cmp -s "$REPO/seed/$WM/$f" "$HOME/$f" || msg "settings: keeping your ~/$f"
-			continue
-		fi
-		msg "settings: ~/$f"
-		[ "$DRYRUN" -eq 1 ] && continue
-		# written next to it and then renamed: a full disk leaves no half file to be kept
-		if ! { mkdir -p "$(dirname "$HOME/$f")" && cp -p "$REPO/seed/$WM/$f" "$HOME/$f.part" &&
-		    sed "s|@HOME@|$home|g" "$REPO/seed/$WM/$f" >"$HOME/$f.part" &&
-		    mv "$HOME/$f.part" "$HOME/$f"; }; then
-			warn "could not write ~/$f"; FAILED="$FAILED (settings)"
-		fi
-	done
-}
-
 # ---------------------------------------------------------------------------
 # 4. window manager choice: ~/.xinitrc reads this file
 # ---------------------------------------------------------------------------
 choice() {
-	if [ "$KIND" = wayland ]; then
-		msg "$WM is Wayland: ~/.xinitrc does not start it, and your X choice stays as it was"
-		return
-	fi
 	case "$FAILED" in *"(dotfiles)"*) warn "the window manager choice stays as it was"; return ;; esac
 	msg "window manager: $WM (in ${WMFILE#"$HOME"/})"
 	[ "$DRYRUN" -eq 1 ] && { printf '    [dry run] echo %s > %s\n' "$WM" "$WMFILE"; return; }
@@ -279,9 +237,7 @@ summary() {
 
 checks
 packages
-port
 dotfiles
-seed
 choice
 folders
 summary

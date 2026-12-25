@@ -5,7 +5,7 @@
 XTerm*termName:        xterm-256color
 XTerm*renderFont:      true
 XTerm*faceName:        Go Mono
-XTerm*faceSize:        10
+XTerm*faceSize:        8
 XTerm*internalBorder:  8
 XTerm*scrollBar:       false
 XTerm*saveLines:       5000
@@ -13,6 +13,10 @@ XTerm*bellIsUrgent:    true
 XTerm*selectToClipboard: true
 XTerm*metaSendsEscape: true
 XTerm*cursorBlink:     false
+! Ctrl+Shift+C / Ctrl+Shift+V: copy and paste
+XTerm*VT100.translations: #override \n\
+	Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+	Ctrl Shift <Key>V: insert-selection(CLIPBOARD)
 
 ! --- colors (Gruvbox dark) ---
 *.background:  #282828

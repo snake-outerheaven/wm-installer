@@ -1,4 +1,0 @@
-# mouse: click to focus, system defaults for the rest
-$CLIENT_CLICK = "Focus; Raise"
-INCLUDE = "$_PEKWM_ETC_PATH/mouse_system"
-INCLUDE = "$_PEKWM_ETC_PATH/mouse_click"

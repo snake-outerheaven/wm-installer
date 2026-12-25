@@ -1,0 +1,5 @@
+# about: the old fvwm 2.2.5 of base: Motif frames, four desks and a pager
+# packages: dmenu
+# wallpaper: 12-estacao
+command -v fvwm >/dev/null || return
+exec fvwm

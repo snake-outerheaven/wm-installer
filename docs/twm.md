@@ -4,7 +4,7 @@ The classic X window manager (in base, /usr/X11R6/bin/twm), in Gruvbox with a wi
 
 | Key or mouse | Action |
 |---|---|
-| Super+Return | terminal (xterm: alacritty opens but takes no keys here) |
+| Super+Return | terminal (xterm) |
 | Super+d | run a program (dmenu) |
 | Super+w / e / o | Firefox / ranger / cmus |
 | Super+v | clipboard history (copyq) |
@@ -20,7 +20,7 @@ The classic X window manager (in base, /usr/X11R6/bin/twm), in Gruvbox with a wi
 | drag the title bar | move |
 
 ## Limits
-- No workspaces (see ctwm).
+- No workspaces. Alacritty opens but takes no keys here (it has no WM_HINTS input hint).
 - Focus follows the pointer: window keys act on the window under it.
 - Title colors go by program name; only some have their own.
 - In a UTF-8 locale twm logs "font for charset ... is lacking" warnings; harmless here.

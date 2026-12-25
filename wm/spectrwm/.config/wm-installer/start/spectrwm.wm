@@ -1,6 +1,0 @@
-# about: tiling, master on top of the stack, its own bar at the bottom
-# packages: spectrwm dmenu
-# wallpaper: 13-desfiladeiro
-command -v spectrwm >/dev/null || return
-# -c: without it spectrwm looks in the home of /etc/passwd, not in $HOME
-exec spectrwm -c "$HOME/.spectrwm.conf"
