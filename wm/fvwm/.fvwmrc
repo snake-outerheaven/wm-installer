@@ -333,6 +333,7 @@ Key 8		A	4S	MoveToPage 1 2
 Key 9		A	4S	MoveToPage 2 2
 
 Key Print	A	N	Exec exec scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+Key Print	A	4	Exec exec scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
 Key XF86AudioRaiseVolume	A	N	Exec exec sndioctl -q output.level=+0.1
 Key XF86AudioLowerVolume	A	N	Exec exec sndioctl -q output.level=-0.1
 Key XF86AudioMute	A	N	Exec exec sndioctl -q output.mute=!

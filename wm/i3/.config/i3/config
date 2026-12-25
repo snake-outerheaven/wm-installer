@@ -252,6 +252,7 @@ bindsym $mod+Shift+x exec --no-startup-id /usr/local/bin/i3lock -c 282828
 # Print: whole screen; Super+Print: pick an area with the mouse (scrot -s).
 # Same commands as .cwmrc: the file goes to ~/Downloads.
 bindsym Print exec --no-startup-id scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
-bindsym $mod+Print exec --no-startup-id scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
+# --release: scrot -s needs the keyboard, and i3 holds it while the key is down
+bindsym --release $mod+Print exec --no-startup-id scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/'
 
 # dunst, copyq, the wallpaper and the auto lock start from ~/.xinitrc (shared with cwm)

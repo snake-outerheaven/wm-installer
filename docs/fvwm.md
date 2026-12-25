@@ -12,7 +12,8 @@ Config: `~/.fvwmrc`; the top of the file says what changed. Manual: `fvwm(1)`.
 | Alt+Tab / Alt+Shift+Tab | next / previous window of the page |
 | Super+f / Super+Shift+q | maximize / close |
 | Super+Shift+x / r / e | lock / restart fvwm / end the session, without asking |
-| Print, volume and brightness keys | screenshot to ~/Downloads, sndioctl, xbacklight |
+| Print / Super+Print | screenshot of the screen / of an area picked with the mouse, to ~/Downloads |
+| volume and brightness keys | sndioctl, xbacklight |
 
 | Default ones worth knowing | Action |
 |---|---|
@@ -26,5 +27,5 @@ Config: `~/.fvwmrc`; the top of the file says what changed. Manual: `fvwm(1)`.
 
 ## Limits
 - Tested on Linux with the real 2.2.5, built from the OpenBSD sources. Not tested there: lock,
-  screenshot, volume and brightness keys, and most of the modules in the menu.
+  volume and brightness keys, and most of the modules in the menu.
 - Core X fonts only, no EWMH: other programs do not know the current page.

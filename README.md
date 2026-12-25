@@ -31,7 +31,7 @@ The three that come in OpenBSD base, and i3.
 | Name | What it is | From | Ran on |
 |---|---|---|---|
 | [`cwm`](docs/cwm.md) | floating, no bar, every key in `~/.cwmrc` | base | OpenBSD |
-| [`fvwm`](docs/fvwm.md) | fvwm 2.2.5: its default config, pager and nine pages, in Gruvbox | base | Linux |
+| [`fvwm`](docs/fvwm.md) | fvwm 2.2.5: its default config, pager and nine pages, in Gruvbox | base | OpenBSD |
 | [`twm`](docs/twm.md) | the classic one: window list and menus | base | OpenBSD |
 | [`i3`](docs/i3.md) | manual tiling: the stock config with minimal changes and i3status | package | OpenBSD |
 

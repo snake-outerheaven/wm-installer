@@ -71,6 +71,17 @@ workspaces() {
 	on_probe; key super+shift+q; check "$name: Super+Shift+q closes it" waitfor gone probe
 	key "$2"
 }
+shots() { [ "$(ls "$HOME/Downloads" 2>/dev/null | wc -l)" -eq "$1" ]; }
+# Print takes the screen; Super+Print, held for a while as a person does, waits for an area
+screenshots() {
+	key Print; check "$name: Print saves the screen" waitfor shots 1
+	xdotool keydown super keydown Print; sleep 0.5; xdotool keyup Print keyup super; sleep 1
+	xdotool mousemove 300 200 mousedown 1; sleep 0.3; xdotool mousemove 400 260; sleep 0.3
+	xdotool mousemove 500 300; sleep 0.3; xdotool mouseup 1
+	check "$name: Super+Print saves an area" waitfor shots 2
+	command -v identify >/dev/null && check "$name: and only the area" \
+	    same "$(identify -format '%w ' "$HOME"/Downloads/*.png | tr ' ' '\n' | sort -n | sed -n '/./p' | head -1)" 200
+}
 has_xterm() { [ -n "$(new_xterm)" ]; }
 # Super+Enter opens a real xterm; typing, and pasting with Ctrl+Shift+V, reach its shell
 terminal_works() {
@@ -119,6 +130,7 @@ for name; do
 		w=$(field wallpaper); w=${w:+wallpapers/$w}
 		check "$name: the wallpaper is set" waitfor paper "wm-installer/${w:-wallpaper}.png"
 		command -v xdotool >/dev/null && terminal_works
+		command -v xdotool >/dev/null && command -v scrot >/dev/null && screenshots
 		if [ -n "${SHOTS:-}" ]; then mkdir -p "$SHOTS"; sleep 3; import -window root "$SHOTS/$name.png"; fi
 		extra
 		ended || check "$name: still running" running "$prog"

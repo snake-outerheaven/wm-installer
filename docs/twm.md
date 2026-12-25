@@ -9,7 +9,7 @@ The classic X window manager (in base, /usr/X11R6/bin/twm), in Gruvbox with a wi
 | Super+w / e / o | Firefox / ranger / cmus |
 | Super+v | clipboard history (copyq) |
 | Super+Shift+x | lock |
-| Print | screenshot to ~/Downloads |
+| Print / Super+Print | screenshot of the screen / of an area picked with the mouse, to ~/Downloads |
 | volume and brightness keys | sndioctl, xbacklight |
 | Super+Shift+q | close the window under the pointer |
 | Super+f | maximize |

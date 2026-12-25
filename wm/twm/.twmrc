@@ -87,6 +87,7 @@ Button1 = : iconmgr : f.iconify
 "x" = s | mod4 : all : f.exec "/usr/local/bin/i3lock -c 282828 &"
 "e" = s | mod4 : all : f.quit
 "Print" = : all : f.exec "scrot -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/' &"
+"Print" = mod4 : all : f.exec "scrot -s -e 'mkdir -p ~/Downloads && mv $f ~/Downloads/' &"
 "XF86AudioRaiseVolume" = : all : f.exec "sndioctl -q output.level=+0.1 &"
 "XF86AudioLowerVolume" = : all : f.exec "sndioctl -q output.level=-0.1 &"
 "XF86AudioMute" = : all : f.exec "sndioctl -q output.mute=! &"
