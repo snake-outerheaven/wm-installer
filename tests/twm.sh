@@ -9,8 +9,8 @@ extra() {
 	check "twm: the window list is up" waitfor visible "TWM Icon Manager"
 	close_new; on_probe; key super+shift+q
 	check "twm: Super+Shift+q closes the window" waitfor gone probe
-	twm_menu 219
+	twm_menu 214
 	check "twm: root menu > Terminal opens one" waitfor xterms 1
-	twm_menu 428
+	twm_menu 368
 	check "twm: root menu > End session ends it" waitfor ended
 }

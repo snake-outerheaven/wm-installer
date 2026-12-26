@@ -9,7 +9,7 @@
     notification_limit = 0
 
     ### Gruvbox dark palette, yellow accent ###
-    font = Go Mono 10
+    font = Go Mono 8
     frame_width = 1
     frame_color = "#d79921"
     separator_color = frame

@@ -23,9 +23,9 @@ extra() {
 	check "fvwm: Super+Shift+5 sends the window to the middle page" waitfor probe_at right-below
 	key super+5; check "fvwm: and it is there" waitfor probe_at here
 	on_probe; key super+shift+q; check "fvwm: Super+Shift+q closes it" waitfor gone probe
-	key super+1; fvwm_menu 417
+	key super+1; fvwm_menu 414
 	check "fvwm: root menu > XTerm opens one" waitfor xterms 1
-	fvwm_menu 630
+	fvwm_menu 597
 	check "fvwm: root menu > Exit asks first" waitfor visible QuitVerify
 	xdotool mousemove $(xwininfo -name QuitVerify | awk '/Absolute/ { print $4 + (/X/ ? 36 : 45) }')
 	sleep 2; xdotool click 1; sleep 1; xdotool click 1

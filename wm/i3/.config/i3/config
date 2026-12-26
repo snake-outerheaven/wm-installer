@@ -14,7 +14,7 @@ set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:Go Mono 10
+font pango:Go Mono 8
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
@@ -73,7 +73,7 @@ bindsym $mod+Return exec xterm
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id dmenu_run -fn "Go Mono:size=10" -nb "#282828" -nf "#ebdbb2" -sb "#d79921" -sf "#282828"
+bindsym $mod+d exec --no-startup-id dmenu_run -fn "Go Mono:size=8" -nb "#282828" -nf "#ebdbb2" -sb "#d79921" -sf "#282828"
 # A more modern dmenu replacement is rofi:
 # bindsym $mod+d exec "rofi -modi drun,run -show drun"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -215,7 +215,7 @@ bar {
         strip_workspace_numbers yes   # show only the roman numeral (workspaces are named "1:I" ... "10:X")
         position top
         status_command i3status
-        font pango:Go Mono 10
+        font pango:Go Mono 8
         colors {
                 background #282828
                 statusline #ebdbb2

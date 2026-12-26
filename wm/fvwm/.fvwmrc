@@ -13,11 +13,11 @@ EdgeScroll 100 100
 ClickTime 750
 
 # make sure these fonts exist on your system:
-WindowFont -adobe-times-bold-r-*-*-14-*-*-*-*-*-*-*
-IconFont -adobe-helvetica-bold-r-*-*-10-*-*-*-*-*-*-*
+WindowFont -adobe-times-bold-r-*-*-*-80-100-100-*-*-*-*
+IconFont -adobe-helvetica-bold-r-*-*-*-80-100-100-*-*-*-*
 
 HilightColor #282828 #d79921
-MenuStyle #ebdbb2 #3c3836 #928374 -adobe-times-bold-r-*-*-12-*-*-*-*-*-*-* fvwm
+MenuStyle #ebdbb2 #3c3836 #928374 -adobe-times-bold-r-*-*-*-80-100-100-*-*-*-* fvwm
 
 DeskTopSize 3x3
 
@@ -293,7 +293,7 @@ Key F8		A	M	CirculateDown
 
 ######################## Super keys (4 = Super, S = Shift) ########################
 Key Return	A	4	Exec exec xterm
-Key d		A	4	Exec exec dmenu_run -fn 'Go Mono:size=10' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'
+Key d		A	4	Exec exec dmenu_run -fn 'Go Mono:size=8' -nb '#282828' -nf '#ebdbb2' -sb '#d79921' -sf '#282828'
 Key w		A	4	Exec exec firefox
 Key e		A	4	Exec exec xterm -e ranger
 Key o		A	4	Exec exec xterm -e cmus
@@ -372,10 +372,10 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 # Just choose colors and a fonts
 *FvwmIdentBack #282828
 *FvwmIdentFore #fabd2f
-*FvwmIdentFont -adobe-helvetica-medium-r-*-*-12-*-*-*-*-*-*-*
+*FvwmIdentFont -adobe-helvetica-medium-r-*-*-*-80-100-100-*-*-*-*
 
 ########################### Pager #########################################
-*FvwmPagerFont -adobe-helvetica-bold-r-*-*-10-*-*-*-*-*-*-*
+*FvwmPagerFont -adobe-helvetica-bold-r-*-*-*-80-100-100-*-*-*-*
 *FvwmPagerBack #282828
 *FvwmPagerFore #ebdbb2
 *FvwmPagerHilight #665c54
@@ -389,7 +389,7 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 ##########################FvwmWinList##################################
 *FvwmWinListBack #3c3836
 *FvwmWinListFore #ebdbb2
-*FvwmWinListFont -adobe-helvetica-bold-r-*-*-10-*-*-*-*-*-*-*
+*FvwmWinListFont -adobe-helvetica-bold-r-*-*-*-80-100-100-*-*-*-*
 *FvwmWinListAction Click1 Iconify -1,Focus
 *FvwmWinListAction Click2 Iconify
 *FvwmWinListAction Click3 Module "FvwmIdent" FvwmIdent
@@ -417,7 +417,7 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 #*FvwmIconBoxFore       blue
 *FvwmIconBoxGeometry    5x1+0+0
 *FvwmIconBoxMaxIconSize 64x38
-*FvwmIconBoxFont        -adobe-helvetica-medium-r-*-*-12-*-*-*-*-*-*-*
+*FvwmIconBoxFont        -adobe-helvetica-medium-r-*-*-*-80-100-100-*-*-*-*
 *FvwmIconBoxSortIcons   IconName
 *FvwmIconBoxPadding     4
 *FvwmIconBoxLines       10
@@ -451,9 +451,9 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 
 # FvwmForm alias - ssh or telnet to host via xterm
 *SshWarpPointer
-*SshFont         *helvetica*m*r*n*12*
-*SshButtonFont   *helvetica*m*o*n*12*
-*SshInputFont    *cour*m*r*n*12*
+*SshFont         -*-helvetica-medium-r-normal-*-*-80-100-100-*-*-*-*
+*SshButtonFont   -*-helvetica-medium-o-normal-*-*-80-100-100-*-*-*-*
+*SshInputFont    -*-courier-medium-r-normal-*-*-80-100-100-*-*-*-*
 *SshFore         #ebdbb2
 *SshBack         #282828
 *SshItemFore     #282828
@@ -490,9 +490,9 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 # FvwmForm alias - query exit ala mwm
 *QuitVerifyGrabServer
 *QuitVerifyWarpPointer
-*QuitVerifyFont          *helvetica*m*r*n*14*
-#*QuitVerifyButtonFont    *helvetica*m*o*n*14*
-*QuitVerifyButtonFont    7x13bold
+*QuitVerifyFont          -*-helvetica-medium-r-normal-*-*-80-100-100-*-*-*-*
+#*QuitVerifyButtonFont    -*-helvetica-medium-o-normal-*-*-80-100-100-*-*-*-*
+*QuitVerifyButtonFont    -*-helvetica-medium-o-normal-*-*-80-100-100-*-*-*-*
 *QuitVerifyFore          #ebdbb2
 *QuitVerifyBack          #282828
 *QuitVerifyItemFore #282828
@@ -509,9 +509,9 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 # MyTalk & MyFvwmTalk from Dave Goldberg
 # MyTalk Form - dissappears after use
 *MyTalkWarpPointer
-*MyTalkFont *helvetica*m*r*n*14*
-*MyTalkButtonFont *helvetica*m*o*n*14*
-*MyTalkInputFont *cour*m*r*n*14*
+*MyTalkFont -*-helvetica-medium-r-normal-*-*-80-100-100-*-*-*-*
+*MyTalkButtonFont -*-helvetica-medium-o-normal-*-*-80-100-100-*-*-*-*
+*MyTalkInputFont -*-courier-medium-r-normal-*-*-80-100-100-*-*-*-*
 *MyTalkFore #ebdbb2
 *MyTalkBack #282828
 *MyTalkItemFore #282828
@@ -527,9 +527,9 @@ Key XF86MonBrightnessDown	A	N	Exec exec xbacklight -dec 10
 *MyTalkCommand Nop
 # MyFvwmTalk Form - sticks around
 *MyFvwmTalkWarpPointer
-*MyFvwmTalkFont *helvetica*m*r*n*14*
-*MyFvwmTalkButtonFont *helvetica*m*o*n*14*
-*MyFvwmTalkInputFont *cour*m*r*n*14*
+*MyFvwmTalkFont -*-helvetica-medium-r-normal-*-*-80-100-100-*-*-*-*
+*MyFvwmTalkButtonFont -*-helvetica-medium-o-normal-*-*-80-100-100-*-*-*-*
+*MyFvwmTalkInputFont -*-courier-medium-r-normal-*-*-80-100-100-*-*-*-*
 *MyFvwmTalkFore #ebdbb2
 *MyFvwmTalkBack #282828
 *MyFvwmTalkItemFore #282828

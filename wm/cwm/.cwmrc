@@ -5,7 +5,7 @@
 # No scripts: everything here is a direct command (packages: see install.sh).
 
 # ---------------------------------------------------------------- appearance
-fontname "Go Mono:pixelsize=12"
+fontname "Go Mono:size=8"
 borderwidth 1
 gap 6 6 6 6             # top bottom left right (no bar)
 snapdist 10

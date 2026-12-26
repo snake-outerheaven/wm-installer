@@ -1,5 +1,5 @@
 # zathurarc - PDF reader in the Gruvbox dark palette, yellow accent
-set font                   "Go Mono 10"
+set font                   "Go Mono 8"
 set selection-clipboard    clipboard
 set recolor                true
 set recolor-keephue        true
