@@ -19,13 +19,10 @@ start="$HOME/.config/wm-installer/start/${wm:-cwm}"
 [ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
 
 # wallpaper: the ~/.fehbg that feh writes when you pick one (feh --bg-fill image);
-# without it, ~/.wallpaper.png (feh writes ~/.fehbg then); with neither, or without feh,
-# plain Gruvbox gray. A WM that paints the root when it starts calls it again.
+# without it, or without feh, plain Gruvbox gray. A WM that paints the root when it starts calls it again.
 wallpaper() {
 	if command -v feh >/dev/null && [ -f "$HOME/.fehbg" ]; then
 		sh "$HOME/.fehbg"
-	elif command -v feh >/dev/null && [ -f "$HOME/.wallpaper.png" ]; then
-		feh --bg-fill "$HOME/.wallpaper.png"
 	else
 		xsetroot -solid "#282828"
 	fi

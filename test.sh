@@ -125,9 +125,11 @@ mv "$wm" "$wm.off"; check "no choice starts cwm" same "$(start)" cwm
 echo 'echo mine >"$HOME/feh"' >"$HOME/.fehbg"; start >/dev/null
 check "~/.fehbg wins" same "$(cat "$HOME/feh")" mine
 
-# without ~/.fehbg: ~/.wallpaper.png
-mv "$HOME/.fehbg" "$HOME/fehbg.off"; : >"$HOME/.wallpaper.png"; start >/dev/null
-check "~/.wallpaper.png next" grep -q '/.wallpaper.png$' "$HOME/feh"
+# without ~/.fehbg: the gray of Gruvbox, even with an image lying around
+fake xsetroot 'echo "$*" >"$HOME/root"'
+mv "$HOME/.fehbg" "$HOME/fehbg.off"; : >"$HOME/.wallpaper.png"; rm -f "$HOME/feh" "$HOME/root"; start >/dev/null
+check "no ~/.fehbg: plain gray" same "$(cat "$HOME/root" 2>/dev/null)" "-solid #282828"
+check "and no other image" test ! -e "$HOME/feh"
 rm -f "$HOME/.wallpaper.png"
 
 # every window manager: its description, and one after the other in the same $HOME

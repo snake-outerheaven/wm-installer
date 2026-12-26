@@ -78,8 +78,8 @@ CopyQ's theme is applied once with `copyq loadTheme ~/.config/copyq/calm.ini`.
 ## Session
 
 **Wallpaper:** pick one once with `feh --bg-fill path/to/image`. feh writes `~/.fehbg`
-(outside the repo) and `.xinitrc` runs it on every `startx`. Without `~/.fehbg` it uses
-`~/.wallpaper.png` if present; with neither, a plain Gruvbox gray. The repo has no images.
+(outside the repo) and `.xinitrc` runs it on every `startx`. Without `~/.fehbg` the
+background is a plain Gruvbox gray. The repo has no images.
 Don't use graphical theme tools (lxappearance): they write over the stow links, inside the repo.
 
 **Auto lock:** xidle runs `i3lock` after 5 idle minutes in every window manager.
