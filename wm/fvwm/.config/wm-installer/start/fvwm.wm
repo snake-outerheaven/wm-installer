@@ -1,5 +1,4 @@
 # about: the fvwm 2.2.5 of base: its default config, pager and nine pages, in Gruvbox
 # packages: dmenu
-# wallpaper: 12-estacao
 command -v fvwm >/dev/null || return
 exec fvwm

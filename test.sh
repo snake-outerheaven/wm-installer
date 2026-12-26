@@ -125,10 +125,10 @@ mv "$wm" "$wm.off"; check "no choice starts cwm" same "$(start)" cwm
 echo 'echo mine >"$HOME/feh"' >"$HOME/.fehbg"; start >/dev/null
 check "~/.fehbg wins" same "$(cat "$HOME/feh")" mine
 
-# the start file can call wallpaper(), and names its image
-printf '# wallpaper: 03-dunas\nwallpaper\nexec cwm\n' >"$HOME/.config/wm-installer/start/fake.wm"
-mv "$HOME/.fehbg" "$HOME/fehbg.off"; echo fake >"$wm"; start >/dev/null
-check "the wallpaper of the start file" grep -q 'wallpapers/03-dunas.png' "$HOME/feh"
+# without ~/.fehbg: ~/.wallpaper.png
+mv "$HOME/.fehbg" "$HOME/fehbg.off"; : >"$HOME/.wallpaper.png"; start >/dev/null
+check "~/.wallpaper.png next" grep -q '/.wallpaper.png$' "$HOME/feh"
+rm -f "$HOME/.wallpaper.png"
 
 # every window manager: its description, and one after the other in the same $HOME
 new; inst -l; names=$(awk '{ print $1 }' "$T/out" | xargs)
@@ -140,8 +140,6 @@ for n in $names; do
 	check "$n: about" test -n "$(field about)"
 	check "$n: start file syntax" sh -n "$start"
 	check "$n: docs/$n.md" test -s "$T/re po/docs/$n.md"
-	w=$(field wallpaper)
-	[ -z "$w" ] || check "$n: wallpaper $w" test -f "$T/re po/x11/.local/share/wm-installer/wallpapers/$w.png"
 	check "$n: no paths of another machine" same "$(grep -rIlE '/home/|/usr/share/|/usr/bin/' "$p" 2>/dev/null)" ""
 	check "$n: no spaces in file names" same "$(cd "$T/re po" && find "wm/$n" -name '* *' 2>/dev/null)" ""
 	: >"$PKGS"

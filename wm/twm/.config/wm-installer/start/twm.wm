@@ -1,5 +1,4 @@
 # about: the classic X window manager, in Gruvbox
 # packages: dmenu
-# wallpaper: 05-farol
 command -v twm >/dev/null || return
 exec twm

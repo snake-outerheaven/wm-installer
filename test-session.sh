@@ -51,7 +51,6 @@ running() { case "$(ps -o comm= -p "$SESSION" 2>/dev/null)" in "$1"*) ;; *) retu
 visible() { xwininfo -name "$1" 2>/dev/null | grep -q 'Map State: IsViewable'; }
 framed() { xwininfo -name "$1" -tree 2>/dev/null | grep 'Parent window id' | grep -qv 'root window'; }
 colors() { [ "$(import -window root "$T/s.png" && identify -format %k "$T/s.png")" -gt 20 ]; }
-paper() { grep -q "/$1\$" "$HOME/feh" 2>/dev/null; }
 same() { [ "$1" = "$2" ]; }
 ended() { ! kill -0 "$SESSION" 2>/dev/null; }
 terminal() { [ -s "$HOME/terminal" ]; }
@@ -127,8 +126,6 @@ for name; do
 	# shellcheck disable=SC1090 # one per name
 	[ -f "$SRC/tests/$name.sh" ] && . "$SRC/tests/$name.sh"
 	if session "$name" "$prog"; then
-		w=$(field wallpaper); w=${w:+wallpapers/$w}
-		check "$name: the wallpaper is set" waitfor paper "wm-installer/${w:-wallpaper}.png"
 		command -v xdotool >/dev/null && terminal_works
 		command -v xdotool >/dev/null && command -v scrot >/dev/null && screenshots
 		if [ -n "${SHOTS:-}" ]; then mkdir -p "$SHOTS"; sleep 3; import -window root "$SHOTS/$name.png"; fi

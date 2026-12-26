@@ -6,7 +6,7 @@
 #   sh install.sh -n cwm    only show what it would do (nothing changes)
 #
 # Each one is a folder in wm/ that describes itself in .config/wm-installer/start/NAME.wm:
-# comment lines (about, packages, wallpaper, note) and the commands that start it.
+# comment lines (about, packages, note) and the commands that start it.
 #
 # The choice is written to ~/.config/wm-installer/wm and ~/.xinitrc runs it.
 # Run it again with the other name to switch; the others' files stay linked (harmless).

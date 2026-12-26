@@ -14,7 +14,6 @@ The start file is read by `~/.xinitrc` with `.` and looks like this:
 ```sh
 # about: one line, shown by install.sh -l
 # packages: names for pkg_add, separated by spaces
-# wallpaper: 03-dunas        one of ~/.local/share/wm-installer/wallpapers
 # note: one line, shown at the end of the installation
 command -v PROGRAM >/dev/null || return
 helper &

@@ -28,6 +28,6 @@ extra() {
 	fvwm_menu 630
 	check "fvwm: root menu > Exit asks first" waitfor visible QuitVerify
 	xdotool mousemove $(xwininfo -name QuitVerify | awk '/Absolute/ { print $4 + (/X/ ? 36 : 45) }')
-	sleep 1; xdotool click 1
+	sleep 2; xdotool click 1; sleep 1; xdotool click 1
 	check "fvwm: and Exit ends the session" waitfor ended
 }

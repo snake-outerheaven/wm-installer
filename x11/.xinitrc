@@ -19,21 +19,15 @@ start="$HOME/.config/wm-installer/start/${wm:-cwm}"
 [ -f "$HOME/.Xresources" ] && xrdb -merge "$HOME/.Xresources"
 
 # wallpaper: the ~/.fehbg that feh writes when you pick one (feh --bg-fill image);
-# without it, ~/.wallpaper.png (feh writes ~/.fehbg then); with neither, the one named in the
-# "# wallpaper:" line of the start file, or the installer's (--no-fehbg: a default, not your
-# choice); without feh, plain gray. A WM that paints the root when it starts calls it again.
+# without it, ~/.wallpaper.png (feh writes ~/.fehbg then); with neither, or without feh,
+# plain Gruvbox gray. A WM that paints the root when it starts calls it again.
 wallpaper() {
-	share="$HOME/.local/share/wm-installer"
-	img="$share/wallpapers/$(sed -n 's/^# wallpaper: *//p' "$start.wm" 2>/dev/null).png"
-	[ -f "$img" ] || img="$share/wallpaper.png"
-	if ! command -v feh >/dev/null; then
-		xsetroot -solid "#282828"
-	elif [ -f "$HOME/.fehbg" ]; then
+	if command -v feh >/dev/null && [ -f "$HOME/.fehbg" ]; then
 		sh "$HOME/.fehbg"
-	elif [ -f "$HOME/.wallpaper.png" ]; then
+	elif command -v feh >/dev/null && [ -f "$HOME/.wallpaper.png" ]; then
 		feh --bg-fill "$HOME/.wallpaper.png"
-	elif [ -f "$img" ]; then
-		feh --no-fehbg --bg-fill "$img"
+	else
+		xsetroot -solid "#282828"
 	fi
 }
 wallpaper
